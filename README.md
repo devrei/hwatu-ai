@@ -165,7 +165,10 @@ claude mcp add hwatu -- "$PWD/bin/hwatu-mcp"
 ```
 
 Then ask Claude to play a game of Hwatu. `-bot random` gives an easier
-opponent.
+opponent. Each finished game is verified and saved to `engine/data/arena.db`
+with every lookup and reason, so it can be exported and replayed like any
+other. MCP clients report their program's name but not their model, so the
+player's name is marked as self-reported.
 
 Tests: `go test ./...` in `engine/` and `npm test` in `web/`.
 
