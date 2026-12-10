@@ -1,16 +1,14 @@
 import { getTranslations } from "next-intl/server";
 
-import { routing } from "@/i18n/routing";
 import { sortByKind } from "@/lib/cards";
-import { monthCards } from "@/lib/load";
-import { MONTH_PAGES } from "@/lib/months";
+import { monthCards, monthParams } from "@/lib/load";
 import { cardImage, OgFrame, ogColours, ogResponse, WRAP } from "@/lib/og";
 
 // A month's share image: its name and flower, and its four cards side by side.
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => MONTH_PAGES.map((month) => ({ locale, month: String(month) })));
+  return monthParams();
 }
 
 export async function GET(_: Request, { params }: RouteContext<"/[locale]/months/[month]/og.png">) {

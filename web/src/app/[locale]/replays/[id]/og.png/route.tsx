@@ -1,8 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
-import { routing } from "@/i18n/routing";
 import { sortByKind } from "@/lib/cards";
-import { loadReplay, replayIds } from "@/lib/load";
+import { loadReplay, replayParams } from "@/lib/load";
 import { CardFan, cardImage, OgFrame, ogColours, ogResponse, WRAP } from "@/lib/og";
 import { replayFacts } from "@/lib/replay";
 
@@ -11,7 +10,7 @@ import { replayFacts } from "@/lib/replay";
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => replayIds().map((id) => ({ locale, id })));
+  return replayParams();
 }
 
 export async function GET(_: Request, { params }: RouteContext<"/[locale]/replays/[id]/og.png">) {

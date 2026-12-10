@@ -3,9 +3,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Card } from "@/components/Card";
-import { routing } from "@/i18n/routing";
 import { parseCard, RAIN_BRIGHT, sortByKind, SWING_ANIMAL } from "@/lib/cards";
-import { monthCards } from "@/lib/load";
+import { monthCards, monthParams } from "@/lib/load";
 import { pageMetadata } from "@/lib/meta";
 import {
   CHECKED,
@@ -22,9 +21,7 @@ import styles from "./page.module.css";
 
 /** One page per month that has its story written, in each language. */
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) =>
-    MONTH_PAGES.map((m) => ({ locale, month: String(m) })),
-  );
+  return monthParams();
 }
 
 export async function generateMetadata({

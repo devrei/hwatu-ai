@@ -1,14 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ReplayViewer } from "@/components/ReplayViewer";
-import { routing } from "@/i18n/routing";
-import { loadReplay, replayIds } from "@/lib/load";
+import { loadReplay, replayParams } from "@/lib/load";
 import { pageMetadata } from "@/lib/meta";
 import { replayFacts } from "@/lib/replay";
 
 /** One page per replay file and language, written when the site is built. */
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => replayIds().map((id) => ({ locale, id })));
+  return replayParams();
 }
 
 /** "gogo vs imo": who won, on a card showing the winner's best captures. */
