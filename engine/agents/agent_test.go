@@ -108,3 +108,103 @@ func TestPromptShowsOnlyVisibleCards(t *testing.T) {
 		t.Error("prompt lists no moves")
 	}
 }
+
+// scriptedOllama answers request i with replies[i], given as the raw JSON of
+// an Ollama message, and keeps every request for the test to inspect.
+func scriptedOllama(t *testing.T, replies ...string) (*Ollama, *[]chatRequest) {
+	t.Helper()
+	var seen []chatRequest
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var req chatRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			t.Errorf("bad request: %v", err)
+		}
+		seen = append(seen, req)
+		w.Write([]byte(`{"message":` + replies[min(len(seen)-1, len(replies)-1)] + `}`))
+	}))
+	t.Cleanup(srv.Close)
+	return &Ollama{BaseURL: srv.URL, HTTP: srv.Client()}, &seen
+}
+
+func call(name, args string) string {
+	return `{"function":{"name":"` + name + `","arguments":` + args + `}}`
+}
+
+func TestChooseWithTools(t *testing.T) {
+	v, legal := position(t)
+	client, seen := scriptedOllama(t,
+		`{"role":"assistant","content":"","tool_calls":[`+call("unseen_cards", `{"month":3}`)+`,`+call("score_if", `{"move":"m2"}`)+`]}`,
+		`{"role":"assistant","content":"","tool_calls":[`+call("play_move", `{"move":"m99","reason":"x"}`)+`]}`,
+		`{"role":"assistant","content":"","tool_calls":[`+call("play_move", `"{\"move\":\"m2\",\"reason\":\"counted the cherries\"}"`)+`]}`,
+	)
+	a := New(Personas["professor"], "test", client)
+	a.Tools = true
+	if got := a.Choose(v, legal); got != legal[1] {
+		t.Fatalf("got %+v, want %+v", got, legal[1])
+	}
+	if !strings.Contains(a.Name(), ", tools)") {
+		t.Errorf("name %q does not say tools", a.Name())
+	}
+	want := map[string]int{"unseen_cards": 1, "score_if": 1, "play_move": 2}
+	for k, n := range want {
+		if a.Stats.ToolCalls[k] != n {
+			t.Errorf("tool calls %v, want %v", a.Stats.ToolCalls, want)
+		}
+	}
+	if a.Stats.UnknownMove != 1 || a.Stats.Retries != 1 || a.Stats.Failed != 0 {
+		t.Errorf("stats %+v", a.Stats)
+	}
+
+	// The second request carries both tool results back to the model.
+	req := (*seen)[1]
+	last := req.Messages[len(req.Messages)-1]
+	if last.Role != "tool" || last.ToolName != "score_if" || !strings.Contains(last.Content, "score_after") {
+		t.Errorf("tool result message %+v", last)
+	}
+	if len(req.Tools) != len(GameTools) || req.Format != nil {
+		t.Errorf("request offered %d tools, format %v", len(req.Tools), req.Format)
+	}
+	// The refused move is explained to the model as an error.
+	if got := (*seen)[2].Messages; !strings.Contains(got[len(got)-1].Content, "not one of the offered moves") {
+		t.Errorf("refusal not sent back: %+v", got[len(got)-1])
+	}
+
+	ex := a.Explain()
+	if len(ex.Attempts) != 3 || ex.Reason != "counted the cherries" {
+		t.Fatalf("explanation %+v", ex)
+	}
+	if u := ex.Attempts[0].Tools; len(u) != 2 || u[0].Result == "" || ex.Attempts[1].Tools[0].Error == "" {
+		t.Errorf("tool uses %+v / %+v", u, ex.Attempts[1].Tools)
+	}
+}
+
+func TestToolLoopEndsWithOnlyPlayMove(t *testing.T) {
+	v, legal := position(t)
+	look := `{"role":"assistant","content":"","tool_calls":[` + call("pile_breakdown", `{"player":"me"}`) + `]}`
+	client, seen := scriptedOllama(t, look) // never decides on its own
+	a := New(Personas["gogo"], "test", client)
+	a.Tools = true
+	if got := a.Choose(v, legal); got != (game.Move{}) {
+		t.Errorf("got %+v, want no move", got)
+	}
+	if len(*seen) != maxToolSteps || a.Stats.Failed != 1 {
+		t.Fatalf("%d requests, stats %+v", len(*seen), a.Stats)
+	}
+	final := (*seen)[maxToolSteps-1].Tools
+	if len(final) != 1 || final[0].Function.Name != PlayMove {
+		t.Errorf("last step offered %+v", final)
+	}
+}
+
+func TestToolLoopAcceptsAWrittenAnswer(t *testing.T) {
+	v, legal := position(t)
+	client, _ := scriptedOllama(t, `{"role":"assistant","content":"I decided:\n`+"```json"+`\n{\"move\":\"m2\",\"reason\":\"safe\"}\n`+"```"+`"}`)
+	a := New(Personas["halmeoni"], "test", client)
+	a.Tools = true
+	if got := a.Choose(v, legal); got != legal[1] {
+		t.Fatalf("got %+v", got)
+	}
+	if a.Stats.TextAnswers != 1 || a.Stats.Retries != 0 {
+		t.Errorf("stats %+v", a.Stats)
+	}
+}

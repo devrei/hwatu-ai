@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -13,13 +14,15 @@ import (
 
 // Stats counts how an agent behaved, for the evaluators.
 type Stats struct {
-	Decisions   int           // times the model was asked
-	Retries     int           // extra attempts after a bad answer
-	BadJSON     int           // answers that were not valid JSON
-	UnknownMove int           // answers naming a move that was not offered
-	Failed      int           // decisions with no valid answer after all attempts
-	Errors      int           // network or server errors
-	Thinking    time.Duration // total time waiting for the model
+	Decisions   int            // times the model was asked
+	Retries     int            // extra attempts after a bad answer
+	BadJSON     int            // answers that were not valid JSON
+	UnknownMove int            // answers naming a move that was not offered
+	Failed      int            // decisions with no valid answer after all attempts
+	Errors      int            // network or server errors
+	Thinking    time.Duration  // total time waiting for the model
+	ToolCalls   map[string]int // with Tools on: calls of each tool, play_move included
+	TextAnswers int            // with Tools on: moves written as JSON text instead of calling play_move
 }
 
 // Agent is a language model playing as a persona. It satisfies arena.Player
@@ -31,6 +34,7 @@ type Agent struct {
 	Client   *Ollama
 	Think    any  // reasoning effort, e.g. "low"; nil for models without it
 	Strict   bool // constrain answers to the legal move IDs with a JSON schema
+	Tools    bool // offer GameTools; the model answers by calling play_move
 	Attempts int  // tries per decision, including the first
 	Timeout  time.Duration
 	Stats    Stats
@@ -55,7 +59,11 @@ func New(p Persona, model string, client *Ollama) *Agent {
 // Name is unique per persona, persona version and model, so results never mix,
 // e.g. "halmeoni (v2, gpt-oss:20b)". Version 1 results were saved without a
 // version, as "halmeoni (gpt-oss:20b)".
+// With Tools on, ", tools" is added: playing with tools is a different player.
 func (a *Agent) Name() string {
+	if a.Tools {
+		return fmt.Sprintf("%s (v%d, %s, tools)", a.Persona.Name, a.Persona.Version, a.Model)
+	}
 	return fmt.Sprintf("%s (v%d, %s)", a.Persona.Name, a.Persona.Version, a.Model)
 }
 
@@ -96,9 +104,15 @@ func (a *Agent) Choose(v game.View, legal []game.Move) game.Move {
 	}
 	// The system message sets who the model is (rules + persona); the user
 	// message is this particular situation.
+	if a.Tools {
+		return a.chooseWithTools(v, legal, []Message{
+			{Role: "system", Content: rulesSummary + "\n\n" + a.Persona.Prompt()},
+			{Role: "user", Content: buildPrompt(v, legal) + toolsReply},
+		})
+	}
 	msgs := []Message{
 		{Role: "system", Content: rulesSummary + "\n\n" + a.Persona.Prompt()},
-		{Role: "user", Content: buildPrompt(v, legal)},
+		{Role: "user", Content: buildPrompt(v, legal) + jsonReply},
 	}
 
 	for attempt := range a.Attempts {
@@ -146,4 +160,122 @@ func (a *Agent) Choose(v game.View, legal []game.Move) game.Move {
 	}
 	a.Stats.Failed++
 	return game.Move{}
+}
+
+// maxToolSteps bounds one decision: each step is one model reply, which may
+// call several tools. On the last step only play_move is offered.
+const maxToolSteps = 6
+
+// chooseWithTools is the agent loop: ask the model → run the tools it calls
+// → send back the results → repeat, until it calls play_move with a move
+// that was offered. Every reply and every tool call is kept in a.last.
+func (a *Agent) chooseWithTools(v game.View, legal []game.Move, msgs []Message) game.Move {
+	if a.Stats.ToolCalls == nil {
+		a.Stats.ToolCalls = map[string]int{}
+	}
+	tools := GameTools
+	for step := range maxToolSteps {
+		if step == maxToolSteps-1 {
+			tools = []Tool{GameTools[len(GameTools)-1]} // play_move only: time to decide
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), a.Timeout)
+		start := time.Now()
+		reply, err := a.Client.ChatTools(ctx, a.Model, msgs, tools, a.Think)
+		took := time.Since(start)
+		a.Stats.Thinking += took
+		cancel()
+		if err != nil {
+			a.Stats.Errors++
+			a.Stats.Retries++
+			a.last.Attempts = append(a.last.Attempts, arena.Attempt{Problem: "no reply: " + err.Error(), Ms: took.Milliseconds()})
+			continue
+		}
+		att := arena.Attempt{Reply: reply.Content, Ms: took.Milliseconds()}
+		if len(reply.ToolCalls) == 0 {
+			// Models sometimes write the answer instead of calling play_move.
+			// A valid one is accepted, and counted, rather than asked again.
+			if ans, i, ok := textAnswer(reply.Content, len(legal)); ok {
+				a.Stats.TextAnswers++
+				a.last.Attempts = append(a.last.Attempts, att)
+				a.last.Reason = ans.Reason
+				a.Reasons = append(a.Reasons, ans.Reason)
+				return legal[i]
+			}
+			a.Stats.Retries++
+			att.Problem = "no tool was called"
+			a.last.Attempts = append(a.last.Attempts, att)
+			msgs = append(msgs, Message{Role: "assistant", Content: reply.Content},
+				Message{Role: "user", Content: "Call " + PlayMove + " now with one move id from the list."})
+			continue
+		}
+
+		msgs = append(msgs, Message{Role: "assistant", Content: reply.Content, ToolCalls: reply.ToolCalls})
+		for _, call := range reply.ToolCalls {
+			name, args := call.Function.Name, argsObject(call.Function.Arguments)
+			a.Stats.ToolCalls[name]++
+			use := arena.ToolUse{Name: name, Args: args}
+			if name == PlayMove {
+				var ans answer
+				if err := json.Unmarshal(args, &ans); err != nil {
+					a.Stats.BadJSON++
+					use.Error = "the arguments were not a JSON object with move and reason"
+				} else if i := moveIndex(ans.Move, len(legal)); i < 0 {
+					a.Stats.UnknownMove++
+					use.Error = fmt.Sprintf("%q is not one of the offered moves", ans.Move)
+				} else {
+					att.Tools = append(att.Tools, use)
+					a.last.Attempts = append(a.last.Attempts, att)
+					a.last.Reason = ans.Reason
+					a.Reasons = append(a.Reasons, ans.Reason)
+					return legal[i]
+				}
+			} else if result, err := runTool(name, args, v, legal); err != nil {
+				use.Error = err.Error()
+			} else {
+				use.Result = result
+			}
+			att.Tools = append(att.Tools, use)
+			content := use.Result
+			if use.Error != "" {
+				b, _ := json.Marshal(map[string]string{"error": use.Error})
+				content = string(b)
+			}
+			msgs = append(msgs, Message{Role: "tool", ToolName: name, Content: content})
+		}
+		if slices.ContainsFunc(att.Tools, func(u arena.ToolUse) bool { return u.Error != "" }) {
+			att.Problem = "a tool call was refused"
+			a.Stats.Retries++
+		}
+		a.last.Attempts = append(a.last.Attempts, att)
+	}
+	a.Stats.Failed++
+	return game.Move{}
+}
+
+// textAnswer reads a {"move", "reason"} object out of reply text, even one
+// wrapped in words or a code block, and finds its move among n offered.
+func textAnswer(text string, n int) (answer, int, bool) {
+	start, end := strings.Index(text, "{"), strings.LastIndex(text, "}")
+	if start < 0 || end < start {
+		return answer{}, -1, false
+	}
+	var ans answer
+	if json.Unmarshal([]byte(text[start:end+1]), &ans) != nil {
+		return answer{}, -1, false
+	}
+	i := moveIndex(ans.Move, n)
+	return ans, i, i >= 0
+}
+
+// argsObject accepts tool arguments as a JSON object, or as a string holding
+// one, which some models send instead.
+func argsObject(raw json.RawMessage) json.RawMessage {
+	var s string
+	if json.Unmarshal(raw, &s) == nil {
+		return json.RawMessage(s)
+	}
+	if len(raw) == 0 {
+		return json.RawMessage("{}")
+	}
+	return raw
 }

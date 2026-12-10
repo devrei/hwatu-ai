@@ -100,6 +100,12 @@ func buildPrompt(v game.View, legal []game.Move) string {
 	for i, m := range legal {
 		fmt.Fprintf(&b, "  %s: %s\n", moveID(i), explain(v, m))
 	}
-	b.WriteString("\nReply with JSON only: {\"move\": \"<one move id from the list>\", \"reason\": \"<one short sentence>\"}")
 	return b.String()
 }
+
+// How the agent is asked to answer: JSON text, or a call to the play_move tool.
+const (
+	jsonReply  = "\nReply with JSON only: {\"move\": \"<one move id from the list>\", \"reason\": \"<one short sentence>\"}"
+	toolsReply = "\nYou may use the tools to count unseen cards, preview a move or check a pile's points. " +
+		"When you have decided, call " + PlayMove + " with one move id from the list and a short reason in character."
+)
