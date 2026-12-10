@@ -39,6 +39,32 @@ model (`gpt-oss:20b` on one laptop, December 2026), never simulated output.
    recorded answer through the engine and refuses to write the file if the
    result differs, so a published replay cannot have been edited.
 
+## Tools: function calling and MCP
+
+A player can also be given **tools** that answer questions a strong player
+works out in their head. Each tool reads only that player's own view of the
+game, so none can reveal the opponent's hand or the draw pile:
+
+| Tool | Answers |
+|---|---|
+| `unseen_cards(month)` | Which of the month's 4 cards are still unseen (in the opponent's hand or the draw pile) |
+| `score_if(move)` | What a move captures and the score afterwards, before the flip |
+| `pile_breakdown(me \| opponent)` | Points by category, and how many more are needed to reach 7 |
+| `play_move(move, reason)` | Makes the move and ends the decision |
+
+The same tools are offered two ways:
+
+- **Function calling** (`-tools`): our agent offers them to the model through
+  Ollama. The model asks for a tool, the agent runs it and sends back the
+  result, until the model calls `play_move`. Every call and its result is
+  saved with the decision.
+- **MCP** (`cmd/mcp`): a Model Context Protocol server publishes the same
+  tools, plus `new_game` and `my_turn`, so any MCP client, such as Claude
+  Code, can play against the greedy bot.
+
+The model never runs code in either case. It only asks, and this program
+decides what to answer.
+
 ## Results so far
 
 Small samples from one model; read them as a first look, not a ranking.
@@ -111,6 +137,12 @@ go run ./cmd/replay                  # list the match's games
 go run ./cmd/replay -game 12 -out ../replays/my-game.json
 ```
 
+With tools (function calling):
+
+```sh
+go run ./cmd/arena -games 1 -a professor -b greedy -tools
+```
+
 Games are saved in `engine/data/arena.db` (SQLite, not committed). A whole match
 can be exported with `go run ./cmd/replay -match 0`, which writes to
 `engine/data/scenes/`.
@@ -124,6 +156,17 @@ npm run dev        # http://localhost:3000/en/
 npm run build      # static site in web/out/, for any static host
 ```
 
+To play from Claude Code over MCP, build the server and add it, from
+`engine/`:
+
+```sh
+go build -o bin/hwatu-mcp ./cmd/mcp
+claude mcp add hwatu -- "$PWD/bin/hwatu-mcp"
+```
+
+Then ask Claude to play a game of Hwatu. `-bot random` gives an easier
+opponent.
+
 Tests: `go test ./...` in `engine/` and `npm test` in `web/`.
 
 ## How the code is organised
@@ -134,12 +177,14 @@ Tests: `go test ./...` in `engine/` and `npm test` in `web/`.
 | `engine/hwatu/` | The 48-card deck and Go-Stop pile scoring |
 | `engine/game/` | The two-player (Matgo) engine; emits events such as `ppeok` and `go`, never sentences |
 | `engine/arena/` | Bots, matches, the referee, decision logs, replay checks and board frames |
-| `engine/agents/` | The characters and the Ollama client; prompts, answer parsing, retries |
+| `engine/agents/` | The characters, the Ollama client and the game tools; prompts, answer parsing, retries |
 | `engine/lobby/` | Role choice, checked like a move |
 | `engine/commentary/` | Moments, the fact checker, the judge and the commentator |
 | `engine/spectate/` | Winner forecasts and Brier scores |
 | `engine/store/` | SQLite storage and the replay export |
-| `engine/cmd/` | Command-line tools: `arena`, `lobby`, `commentate`, `predict`, `replay` |
+| `engine/table/` | One game an outside player drives a move at a time, against a bot |
+| `engine/mcpserver/` | The MCP server: the game tools for any MCP client |
+| `engine/cmd/` | Command-line tools: `arena`, `lobby`, `commentate`, `predict`, `replay`, `mcp` |
 | `web/` | The replay viewer (Next.js, static export; English and Korean) |
 | `replays/` | Published recorded games: written by the engine, read by the web |
 | `assets/cards/` | The card art, shared by the web and the docs |
