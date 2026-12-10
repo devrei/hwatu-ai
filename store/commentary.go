@@ -20,8 +20,16 @@ func (s *Store) SaveCommentary(ctx context.Context, gameID int64, c commentary.C
 	if err != nil {
 		return 0, err
 	}
-	res, err := tx.ExecContext(ctx, `INSERT INTO commentary_runs (game_id, commentator, model, created, calls)
-		VALUES (?, ?, ?, ?, ?)`, gameID, c.Commentator, c.Model, now(), string(calls))
+	var judgeModel, judgeCalls any // NULL when no judge was used
+	if c.JudgeModel != "" {
+		b, err := json.Marshal(c.JudgeCalls)
+		if err != nil {
+			return 0, err
+		}
+		judgeModel, judgeCalls = c.JudgeModel, string(b)
+	}
+	res, err := tx.ExecContext(ctx, `INSERT INTO commentary_runs (game_id, commentator, model, created, calls, judge_model, judge_calls)
+		VALUES (?, ?, ?, ?, ?, ?, ?)`, gameID, c.Commentator, c.Model, now(), string(calls), judgeModel, judgeCalls)
 	if err != nil {
 		return 0, err
 	}
@@ -55,8 +63,9 @@ func (s *Store) SaveCommentary(ctx context.Context, gameID int64, c commentary.C
 func (s *Store) LatestCommentary(ctx context.Context, gameID int64) (c commentary.Commentary, ok bool, err error) {
 	var runID int64
 	var calls string
-	err = s.db.QueryRowContext(ctx, `SELECT id, commentator, model, calls FROM commentary_runs
-		WHERE game_id = ? ORDER BY id DESC LIMIT 1`, gameID).Scan(&runID, &c.Commentator, &c.Model, &calls)
+	var judgeModel, judgeCalls sql.NullString
+	err = s.db.QueryRowContext(ctx, `SELECT id, commentator, model, calls, judge_model, judge_calls FROM commentary_runs
+		WHERE game_id = ? ORDER BY id DESC LIMIT 1`, gameID).Scan(&runID, &c.Commentator, &c.Model, &calls, &judgeModel, &judgeCalls)
 	if err == sql.ErrNoRows {
 		return c, false, nil
 	} else if err != nil {
@@ -64,6 +73,12 @@ func (s *Store) LatestCommentary(ctx context.Context, gameID int64) (c commentar
 	}
 	if err := json.Unmarshal([]byte(calls), &c.Calls); err != nil {
 		return c, false, err
+	}
+	if judgeModel.Valid {
+		c.JudgeModel = judgeModel.String
+		if err := json.Unmarshal([]byte(judgeCalls.String), &c.JudgeCalls); err != nil {
+			return c, false, err
+		}
 	}
 	rows, err := s.db.QueryContext(ctx, `SELECT beat, event_seq, en, ko, status, facts, problems
 		FROM commentary WHERE run_id = ? ORDER BY seq`, runID)

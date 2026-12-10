@@ -258,7 +258,8 @@ func TestCommentaryRoundTrip(t *testing.T) {
 		t.Fatalf("no commentary yet, got ok=%v err=%v", ok, err)
 	}
 	want := commentary.Commentary{Commentator: "neighbor", Model: "test",
-		Calls: []arena.Attempt{{Reply: `{"lines":[]}`, Ms: 900}},
+		Calls:      []arena.Attempt{{Reply: `{"lines":[]}`, Ms: 900}},
+		JudgeModel: "judge", JudgeCalls: []arena.Attempt{{Reply: `{"verdicts":[]}`, Ms: 400}},
 		Results: []commentary.Result{
 			{Line: commentary.Line{Beat: "b1", En: "Steady.", Ko: "차분하네요."}, EventSeq: 4, Facts: []string{"f"}, Status: commentary.OK},
 			{Line: commentary.Line{Beat: "b2"}, EventSeq: 9, Facts: []string{"g"}, Status: commentary.Dropped, Problems: []string{"no line was written"}},

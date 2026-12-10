@@ -111,6 +111,10 @@ CREATE TABLE commentary (
 	problems  TEXT,          -- JSON: why it was rewritten or dropped
 	PRIMARY KEY (run_id, seq)
 );
+`, `
+-- The judge that read each line against its facts; NULL when none was used.
+ALTER TABLE commentary_runs ADD COLUMN judge_model TEXT;
+ALTER TABLE commentary_runs ADD COLUMN judge_calls TEXT;
 `}
 
 // Store wraps the database connection.
