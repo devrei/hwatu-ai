@@ -817,5 +817,8 @@
         "body": "Esta página muestra su contenido como una columna junto al texto."
       }
     }
+  },
+  "og": {
+    "foot": "Cada jugada y cada línea es una ejecución grabada de un modelo real, con el modelo y la fecha."
   }
 }

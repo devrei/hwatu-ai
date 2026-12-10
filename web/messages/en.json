@@ -817,5 +817,8 @@
         "body": "This page shows its contents as a column beside the text."
       }
     }
+  },
+  "og": {
+    "foot": "Every move and line is a recorded run of a real model, labelled with the model and the date."
   }
 }
