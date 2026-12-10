@@ -1,0 +1,19 @@
+.card {
+  display: block;
+  width: var(--card-w);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+}
+
+.small {
+  width: var(--card-w-small);
+  border-radius: 3px;
+}
+
+/* A card that moved in the current step. */
+.lit {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
