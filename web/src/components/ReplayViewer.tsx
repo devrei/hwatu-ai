@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { modelOf, reached, type Replay, shortName, shownLines } from "@/lib/replay";
 
@@ -19,8 +19,12 @@ const STEP_MS = 1600;
  * Plays a recorded game one decision at a time. Step 0 is the deal; step n
  * is the board after the n-th decision. Everything shown comes from the
  * replay file: no move, line or forecast is generated here.
+ *
+ * embedded: shown inside another page (the landing page's demo). Then the
+ * arrow keys work only while the player has focus, so they never take over
+ * the page's scrolling, and a link leads to the full page.
  */
-export function ReplayViewer({ replay }: { replay: Replay }) {
+export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay; id: string; embedded?: boolean }) {
   const t = useTranslations("replay");
   const tl = useTranslations("lobby");
   const locale = useLocale();
@@ -28,6 +32,7 @@ export function ReplayViewer({ replay }: { replay: Replay }) {
   const last = replay.frames.length - 1;
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const root = useRef<HTMLElement>(null);
 
   const go = useCallback((n: number) => setStep(Math.max(0, Math.min(last, n))), [last]);
 
@@ -40,10 +45,16 @@ export function ReplayViewer({ replay }: { replay: Replay }) {
   }, [isPlaying, step]);
 
   // Keyboard: arrows step, space plays or pauses, Home and End jump.
+  // A full page listens everywhere; an embedded player only inside itself.
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
+    const target: HTMLElement | Window | null = embedded ? root.current : window;
+    if (!target) return;
+    function onKey(e: Event) {
+      if (!(e instanceof KeyboardEvent)) return;
       const tag = (e.target as HTMLElement).tagName;
-      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      // A focused button already answers space; the arrows still step.
+      if (tag === "BUTTON" && e.key === " ") return;
       if (e.key === "ArrowRight") go(step + 1);
       else if (e.key === "ArrowLeft") go(step - 1);
       else if (e.key === "Home") go(0);
@@ -52,9 +63,9 @@ export function ReplayViewer({ replay }: { replay: Replay }) {
       else return;
       e.preventDefault();
     }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [go, step, last, isPlaying]);
+    target.addEventListener("keydown", onKey);
+    return () => target.removeEventListener("keydown", onKey);
+  }, [go, step, last, isPlaying, embedded]);
 
   const frame = replay.frames[step];
   const isLast = step === last;
@@ -74,19 +85,38 @@ export function ReplayViewer({ replay }: { replay: Replay }) {
   const current = predictions.filter((p) => p.eventSeq === moment);
   const momentTurn = moment ? replay.events[moment]?.turn ?? null : null;
 
-  const model = modelOf(replay.seats[0]);
+  const model = replay.seats.map(modelOf).find(Boolean) ?? "";
+  const Root = embedded ? "section" : "main";
   return (
-    <main className={styles.page}>
+    <Root
+      ref={root}
+      className={embedded ? styles.embedded : styles.page}
+      tabIndex={embedded ? -1 : undefined}
+      aria-label={embedded ? `${names[0]} vs ${names[1]}` : undefined}
+    >
       <div className={styles.top}>
         <div>
-          <Link href={`/${locale}/`} className={styles.back}>
-            ← {t("back")}
-          </Link>
-          <h1 className={styles.title}>
-            {names[0]} vs {names[1]}
-          </h1>
+          {!embedded && (
+            <Link href={`/${locale}/`} className={styles.back}>
+              ← {t("back")}
+            </Link>
+          )}
+          {embedded ? (
+            <h3 className={styles.title}>
+              {names[0]} vs {names[1]}
+            </h3>
+          ) : (
+            <h1 className={styles.title}>
+              {names[0]} vs {names[1]}
+            </h1>
+          )}
         </div>
         <span className={styles.recorded}>{t("recorded", { model, date: replay.recorded.slice(0, 10) })}</span>
+        {embedded && (
+          <Link href={`/${locale}/replays/${id}/`} className={styles.fullPage}>
+            {t("fullPage")} →
+          </Link>
+        )}
       </div>
 
       <div className={styles.layout}>
@@ -126,7 +156,7 @@ export function ReplayViewer({ replay }: { replay: Replay }) {
             />
             <span className={styles.step}>{t("step", { n: step, total: last })}</span>
           </div>
-          <p className={styles.keys}>{t("keys")}</p>
+          <p className={styles.keys}>{embedded ? t("keysEmbedded") : t("keys")}</p>
           {isLast && <ResultBanner replay={replay} names={names} />}
         </div>
 
@@ -160,7 +190,7 @@ export function ReplayViewer({ replay }: { replay: Replay }) {
           )}
         </aside>
       </div>
-    </main>
+    </Root>
   );
 }
 

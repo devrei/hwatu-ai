@@ -12,5 +12,5 @@ export function generateStaticParams() {
 export default async function ReplayPage({ params }: PageProps<"/[locale]/replays/[id]">) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  return <ReplayViewer replay={loadReplay(id)} />;
+  return <ReplayViewer replay={loadReplay(id)} id={id} />;
 }
