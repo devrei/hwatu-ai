@@ -138,6 +138,51 @@
         "swing": "This September animal can count as double junk instead, whichever scores more.",
         "set": "Part of the {set} ribbon set: capture all three for 3 more points."
       }
+    },
+    "matching": {
+      "title": "Matching months",
+      "lead": "On your turn you play one card from your hand. Point at a card to see which table cards share its month, then play it: this is a real game against the greedy bot, and the engine shows you each step.",
+      "loading": "Loading the engine…",
+      "failed": "The engine could not load in this browser.",
+      "rule": {
+        "none": "No table card of that month: your card stays on the table.",
+        "one": "One: you capture both cards.",
+        "two": "Two: you choose which one to take.",
+        "three": "Three: you capture all four.",
+        "flip": "Then the top card of the draw pile is flipped, and it matches the same way."
+      },
+      "table": "Table",
+      "drawLeft": "{n} cards left to draw",
+      "hand": "Your hand",
+      "flipped": "flipped",
+      "chooseTarget": "Two table cards match your {card}: choose which to take.",
+      "chooseFlip": "The flipped card matches two table cards: choose which it takes.",
+      "go": "Go",
+      "stop": "Stop",
+      "happened": "What happened",
+      "start": "Play a card from your hand.",
+      "you": "You",
+      "them": "The opponent",
+      "score": "Score: you {me}, opponent {them}",
+      "over": "{winner} won {points} points.",
+      "again": "Deal again",
+      "steps": {
+        "play": "{who} played {cards}.",
+        "playStays": "{who} played {cards}. No table card matched, so it stays on the table.",
+        "flip": "{who} flipped {cards} from the draw pile.",
+        "flipStays": "{who} flipped {cards} from the draw pile. No table card matched, so it stays there.",
+        "flipChoice": "{who} flipped {cards}, which matches two table cards.",
+        "capture": "{who} captured {cards}.",
+        "jjok": "Jjok (쪽): the flipped card matched the card just played, so both are captured.",
+        "ppeok": "Ppeok (뻑): the flipped card matched the pair just made, so all three stay on the table until someone plays the fourth.",
+        "ttadak": "Ttadak (따닥): the played and flipped cards both matched, so all four cards of the month are captured.",
+        "ppeokTaken": "{who} took a ppeok stack with its fourth card.",
+        "sseul": "Sweep (쓸): {who} cleared the table.",
+        "steal": "{who} took {cards} from the other player's pile.",
+        "go": "{who} called go at {score} points.",
+        "stop": "{who} stopped at {score} points.",
+        "nagari": "The cards ran out: nagari (나가리), nobody wins."
+      }
     }
   }
 }
