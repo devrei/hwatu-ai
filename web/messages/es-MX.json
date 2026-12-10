@@ -136,7 +136,8 @@
     "checked": "Cada línea se comprueba contra la partida: los números y los hechos, con código; el sentido, con un modelo juez ({judge}). Los comentarios se grabaron en inglés y coreano.",
     "korean": "Mostrar la línea en coreano",
     "waiting": "Los comentarios empiezan con el primer gran momento.",
-    "rewritten": "reescrita después de no pasar la revisión"
+    "rewritten": "reescrita después de no pasar la revisión",
+    "english": "Mostrar la línea en inglés"
   },
   "predictions": {
     "title": "Pronósticos",

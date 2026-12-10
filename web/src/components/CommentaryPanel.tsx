@@ -29,7 +29,7 @@ export function CommentaryPanel(props: { lines: CommentaryLine[]; commentator: s
       </div>
       <label className={styles.toggle}>
         <input type="checkbox" checked={both} onChange={(e) => setBoth(e.target.checked)} />
-        {korean ? "English" : t("korean")}
+        {korean ? t("english") : t("korean")}
       </label>
       <div className={panel.list} aria-live="polite">
         {lines.length === 0 && <p className={panel.note}>{t("waiting")}</p>}

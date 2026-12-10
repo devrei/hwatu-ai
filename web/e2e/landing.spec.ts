@@ -102,3 +102,10 @@ test.describe("Mexican Spanish", () => {
     }
   });
 });
+
+test.describe("keyboard and screen readers", () => {
+  test("the Korean commentary toggle names the English line in Korean", async ({ page }) => {
+    await page.goto("/ko/replays/2026-12-10-gogo-vs-imo/");
+    await expect(page.getByText("영어 해설도 보기")).toBeVisible();
+  });
+});
