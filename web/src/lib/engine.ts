@@ -59,20 +59,29 @@ export type GameState = {
   result?: Result;
 };
 
+/** One game against the greedy bot. A page may hold several at once. */
+export type Game = {
+  /** The state right after dealing, including the bot's first turn if it moved first. */
+  start: GameState;
+  play(moveId: string): GameState;
+  tool(name: "unseen_cards" | "score_if" | "pile_breakdown", args: object): unknown;
+  /** Lets the engine forget the game. */
+  end(): void;
+};
+
 export type Engine = {
   deck(): DeckCard[];
   score(ids: string[]): Points;
-  newGame(seed: number, goFirst: boolean): GameState;
-  play(moveId: string): GameState;
-  tool(name: "unseen_cards" | "score_if" | "pile_breakdown", args: object): unknown;
+  newGame(seed: number, goFirst: boolean): Game;
 };
 
 type Raw = {
   deck(): string;
   score(ids: string): string;
   newGame(seed: number, goFirst: boolean): string;
-  play(id: string): string;
-  tool(name: string, args: string): string;
+  play(game: number, id: string): string;
+  tool(game: number, name: string, args: string): string;
+  endGame(game: number): string;
 };
 
 declare global {
@@ -94,9 +103,15 @@ function wrap(raw: Raw): Engine {
   return {
     deck: () => parse(raw.deck()),
     score: (ids) => parse(raw.score(JSON.stringify(ids))),
-    newGame: (seed, goFirst) => parse(raw.newGame(seed, goFirst)),
-    play: (id) => parse(raw.play(id)),
-    tool: (name, args) => parse(raw.tool(name, JSON.stringify(args))),
+    newGame: (seed, goFirst) => {
+      const { game, state } = parse<{ game: number; state: GameState }>(raw.newGame(seed, goFirst));
+      return {
+        start: state,
+        play: (id) => parse(raw.play(game, id)),
+        tool: (name, args) => parse(raw.tool(game, name, JSON.stringify(args))),
+        end: () => void raw.endGame(game),
+      };
+    },
   };
 }
 

@@ -6,9 +6,13 @@
 //
 //	hwatu.deck()                  all 48 cards
 //	hwatu.score('["01-bright"]')  a pile's points by category
-//	hwatu.newGame(seed, goFirst)  deal a practice game against greedy
-//	hwatu.play("m2")              make a move; the bot answers
-//	hwatu.tool(name, argsJSON)    unseen_cards, score_if or pile_breakdown
+//	hwatu.newGame(seed, goFirst)  deal a game against greedy: {"game": n, "state": ...}
+//	hwatu.play(n, "m2")           make a move in game n; the bot answers
+//	hwatu.tool(n, name, argsJSON) unseen_cards, score_if or pile_breakdown
+//	hwatu.endGame(n)              forget game n
+//
+// A page may run several games at once (a demo and a practice game), so
+// each has a number.
 //
 // Build it with scripts/build-wasm.sh. The work is done by package bridge,
 // which is tested natively; this file only connects it to JavaScript.
@@ -22,7 +26,18 @@ import (
 	"hwatu-ai/bridge"
 )
 
-var current *bridge.Game
+var (
+	games = map[int]*bridge.Game{}
+	next  = 1
+)
+
+func game(v js.Value) (*bridge.Game, error) {
+	g, ok := games[v.Int()]
+	if !ok {
+		return nil, errNoGame
+	}
+	return g, nil
+}
 
 // reply turns a Go value, or an error, into the JSON text JavaScript gets.
 func reply(v any, err error) any {
@@ -37,7 +52,7 @@ func reply(v any, err error) any {
 	return string(b)
 }
 
-var errNoGame = errors.New("no game yet: call newGame first")
+var errNoGame = errors.New("no such game: call newGame first")
 
 func main() {
 	api := map[string]any{
@@ -51,20 +66,28 @@ func main() {
 		}),
 		"newGame": js.FuncOf(func(_ js.Value, args []js.Value) any {
 			g, st := bridge.NewGame(uint64(args[0].Int()), args[1].Bool())
-			current = g
-			return reply(st, nil)
+			id := next
+			next++
+			games[id] = g
+			return reply(map[string]any{"game": id, "state": st}, nil)
 		}),
 		"play": js.FuncOf(func(_ js.Value, args []js.Value) any {
-			if current == nil {
-				return reply(nil, errNoGame)
+			g, err := game(args[0])
+			if err != nil {
+				return reply(nil, err)
 			}
-			return reply(current.Play(args[0].String()))
+			return reply(g.Play(args[1].String()))
 		}),
 		"tool": js.FuncOf(func(_ js.Value, args []js.Value) any {
-			if current == nil {
-				return reply(nil, errNoGame)
+			g, err := game(args[0])
+			if err != nil {
+				return reply(nil, err)
 			}
-			return reply(current.Tool(args[0].String(), json.RawMessage(args[1].String())))
+			return reply(g.Tool(args[1].String(), json.RawMessage(args[2].String())))
+		}),
+		"endGame": js.FuncOf(func(_ js.Value, args []js.Value) any {
+			delete(games, args[0].Int())
+			return reply(true, nil)
 		}),
 	}
 	js.Global().Set("hwatu", js.ValueOf(api))
