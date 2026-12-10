@@ -21,6 +21,14 @@ export function cardName(id: string, locale: string): string {
   return `${MONTHS_EN[month] ?? month} ${KIND_EN[kind] ?? kind}`;
 }
 
+/**
+ * The two cards with a scoring rule of their own. The engine knows them
+ * (its deck marks them rain and swing); pages built without the engine use
+ * these ids, and a test checks they still match the engine.
+ */
+export const RAIN_BRIGHT = "12-bright";
+export const SWING_ANIMAL = "09-animal";
+
 /** Display order inside a captured pile: brights, animals, ribbons, junk. */
 export const KIND_ORDER: CardKind[] = ["bright", "animal", "ribbon", "double-junk", "junk"];
 

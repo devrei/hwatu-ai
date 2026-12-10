@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Card } from "@/components/Card";
 import { routing } from "@/i18n/routing";
-import { KIND_ORDER, parseCard } from "@/lib/cards";
+import { KIND_ORDER, parseCard, RAIN_BRIGHT, SWING_ANIMAL } from "@/lib/cards";
 import { monthCards } from "@/lib/load";
 import {
   CHECKED,
@@ -102,14 +102,14 @@ export default async function MonthPage({
                 <li key={id} className={styles.card}>
                   <Card id={id} locale={locale} large />
                   <div className={styles.cardText}>
-                    <p>
-                      {m(`cards.${kind === "double-junk" ? "junk" : kind}`)}
-                    </p>
+                    <p>{m(`cards.${kind}`)}</p>
                     <p className={styles.counts}>
                       <span className={styles.countsLabel}>
                         {t("months.counts")}
                       </span>{" "}
                       {t(`rules.deck.about.${kind}`)}
+                      {id === RAIN_BRIGHT && <> {t("rules.deck.about.rain")}</>}
+                      {id === SWING_ANIMAL && <> {t("rules.deck.about.swing")}</>}
                     </p>
                   </div>
                 </li>
@@ -162,7 +162,10 @@ export default async function MonthPage({
       {(prev || next) && (
         <nav aria-label={t("months.nav")} className={styles.months}>
           {prev ? (
-            <Link href={`/${locale}/months/${prev}/`} className={styles.monthLink}>
+            <Link
+              href={`/${locale}/months/${prev}/`}
+              className={styles.monthLink}
+            >
               <span className={styles.monthDir}>← {t("months.prev")}</span>
               {t(`months.${prev}.name`)} · {t(`months.${prev}.flower`)}
             </Link>
@@ -170,7 +173,10 @@ export default async function MonthPage({
             <span />
           )}
           {next && (
-            <Link href={`/${locale}/months/${next}/`} className={`${styles.monthLink} ${styles.monthNext}`}>
+            <Link
+              href={`/${locale}/months/${next}/`}
+              className={`${styles.monthLink} ${styles.monthNext}`}
+            >
               <span className={styles.monthDir}>{t("months.next")} →</span>
               {t(`months.${next}.name`)} · {t(`months.${next}.flower`)}
             </Link>

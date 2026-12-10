@@ -7,13 +7,14 @@ import { HISTORY, MONTH_PAGES, MONTH_STORY, SOURCES, citedSources } from "./mont
 
 const messages = (loc: string) => JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${loc}.json`), "utf8"));
 
-// The kinds of card a month has, from the art files ("02-junk-1" → "junk").
+// The kinds of card a month has, from the art files ("02-junk-1" → "junk",
+// "11-double-junk" → "double-junk": it looks different, so it has its own line).
 const monthKinds = (n: number) => {
   const dir = path.join(process.cwd(), "..", "assets", "cards", "small");
   const prefix = `${String(n).padStart(2, "0")}-`;
   const kinds = readdirSync(dir)
     .filter((f) => f.startsWith(prefix))
-    .map((f) => f.slice(3, -5).replace(/-\d$/, "").replace("double-junk", "junk"));
+    .map((f) => f.slice(3, -5).replace(/-\d$/, ""));
   return [...new Set(kinds)];
 };
 
