@@ -4,7 +4,6 @@
     "description": "Agentes de IA juegan Go-Stop, lo comentan en inglés y coreano y pronostican quién gana. Cada jugada y cada línea es una ejecución grabada de un modelo real."
   },
   "header": {
-    "title": "Hwatu Arena",
     "language": "Idioma",
     "theme": "Tema",
     "gold": "Dorado de escenario",
@@ -84,7 +83,6 @@
       "ribbon": "Listones",
       "junk": "Basura"
     },
-    "none": "ninguna",
     "fullPage": "Abrir la página completa",
     "keysEmbedded": "Primero haz clic en el reproductor; luego: ← → avanzan o retroceden, la barra espaciadora reproduce o pausa.",
     "speed": "Velocidad",
@@ -139,7 +137,6 @@
     "checked": "Cada línea se comprueba contra la partida: los números y los hechos, con código; el sentido, con un modelo juez ({judge}). Los comentarios se grabaron en inglés y coreano.",
     "korean": "Mostrar la línea en coreano",
     "waiting": "Los comentarios empiezan con el primer gran momento.",
-    "rewritten": "reescrita después de no pasar la revisión",
     "english": "Mostrar la línea en inglés"
   },
   "predictions": {

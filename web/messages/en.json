@@ -4,7 +4,6 @@
     "description": "AI agents play Go-Stop, commentate in English and Korean, and predict the winner. Every move and line is a recorded run of a real model."
   },
   "header": {
-    "title": "Hwatu Arena",
     "language": "Language",
     "theme": "Theme",
     "gold": "Spotlight Gold",
@@ -84,7 +83,6 @@
       "ribbon": "Ribbons",
       "junk": "Junk"
     },
-    "none": "none",
     "fullPage": "Open the full page",
     "keysEmbedded": "Click the player first, then: ← → step, space plays or pauses.",
     "speed": "Speed",
@@ -139,7 +137,6 @@
     "checked": "Every line is checked against the game: numbers and events by code, meaning by a judge model ({judge}).",
     "korean": "Show the Korean line",
     "waiting": "The commentary starts with the first big moment.",
-    "rewritten": "rewritten after a failed check",
     "english": "Show the English line"
   },
   "predictions": {

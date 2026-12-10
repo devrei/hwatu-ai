@@ -65,7 +65,6 @@ export type Game = {
   /** The state right after dealing, including the bot's first turn if it moved first. */
   start: GameState;
   play(moveId: string): GameState;
-  tool(name: "unseen_cards" | "score_if" | "pile_breakdown", args: object): unknown;
   /** Lets the engine forget the game. */
   end(): void;
 };
@@ -81,7 +80,6 @@ type Raw = {
   score(ids: string): string;
   newGame(seed: number, goFirst: boolean): string;
   play(game: number, id: string): string;
-  tool(game: number, name: string, args: string): string;
   endGame(game: number): string;
 };
 
@@ -109,7 +107,6 @@ function wrap(raw: Raw): Engine {
       return {
         start: state,
         play: (id) => parse(raw.play(game, id)),
-        tool: (name, args) => parse(raw.tool(game, name, JSON.stringify(args))),
         end: () => void raw.endGame(game),
       };
     },
