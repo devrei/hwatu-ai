@@ -2,7 +2,7 @@
 // from. Text lives in messages/*.json under "months"; this file only says
 // which paragraphs there are and which sources back each one.
 
-export type SourceKey = "encyHwatu" | "encySipjangsaeng" | "encySagunja" | "wikiHanafuda" | "wikiHwatuKo" | "wiktGodori";
+export type SourceKey = "encyHwatu" | "encySipjangsaeng" | "encySagunja" | "wikiHanafuda" | "wikiHwatuKo" | "wiktGodori" | "wikiGostopKo";
 
 export type Source = { title: string; work: string; url: string };
 
@@ -35,6 +35,11 @@ export const SOURCES: Record<SourceKey, Source> = {
     work: "Wikipedia (Korean, 위키백과)",
     url: "https://ko.wikipedia.org/wiki/%ED%99%94%ED%88%AC",
   },
+  wikiGostopKo: {
+    title: "고스톱",
+    work: "Wikipedia (Korean, 위키백과)",
+    url: "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%8A%A4%ED%86%B1",
+  },
   wiktGodori: {
     title: "고도리",
     work: "Wiktionary (Korean, 위키낱말사전)",
@@ -59,6 +64,16 @@ export const MONTH_STORY: Record<number, Paragraph[]> = {
   3: [
     { key: "p1", sources: ["wikiHwatuKo"] },
     { key: "p2", sources: ["wikiHanafuda", "wikiHwatuKo"] },
+  ],
+  4: [
+    { key: "p1", sources: ["wikiHwatuKo", "wikiHanafuda"] },
+    { key: "p2", sources: ["wikiHwatuKo", "wikiHanafuda"] },
+    { key: "p3", sources: ["wikiGostopKo"] },
+  ],
+  5: [
+    { key: "p1", sources: ["wikiHwatuKo"] },
+    { key: "p2", sources: ["wikiHwatuKo"] },
+    { key: "p3", sources: ["encySagunja"] },
   ],
 };
 

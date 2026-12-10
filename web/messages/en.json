@@ -355,6 +355,40 @@
         "p1": "The curtain on the bright card is a 만마쿠 (幔幕), a long cloth hung around the place of a ceremony or gathering.",
         "p2": "On hanafuda the March ribbon reads みよしの (mi-Yoshino), “beautiful Yoshino”: Yoshino, in Nara, is known for its cherry trees. On a Korean deck it reads 홍단, like the other two red ribbons. Our ribbon has brush strokes with no words."
       }
+    },
+    "4": {
+      "name": "April",
+      "flower": "Black bush clover",
+      "korean": "흑싸리, “black bush clover”",
+      "lead": "April is called 흑싸리, “black bush clover”. On a traditional card the plant is in fact wisteria.",
+      "storyTitle": "A wisteria called bush clover",
+      "cards": {
+        "animal": "A cuckoo flies past a thin crescent moon above hanging leaves. It is one of the three bird cards of 고도리 (godori).",
+        "ribbon": "A plain red ribbon, with no writing, hangs among the leaves. With May's and July's it makes 초단 (chodan), worth 3 more points.",
+        "junk": "Hanging leaves on a black sky, and nothing else. April has two of these."
+      },
+      "story": {
+        "p1": "On Japanese hanafuda, April's plant is wisteria (藤), its branches hanging down. In Korea it is usually called 흑싸리, “black bush clover”, because it looks like July's red bush clover (홍싸리) and is drawn in black. Our cards were drawn from the Korean name: hanging leaves, in green rather than black, without wisteria's long flower clusters.",
+        "p2": "The bird on the animal card is a lesser cuckoo (두견새).",
+        "p3": "The ribbons of April, May and July carry no writing. Together they make 초단 (chodan), the third ribbon set after 홍단 and 청단, and like them it is worth 3 points. December's ribbon has no writing either, but belongs to no set."
+      }
+    },
+    "5": {
+      "name": "May",
+      "flower": "Orchid",
+      "korean": "난초 (蘭草), “orchid”",
+      "lead": "May is called 난초, “orchid”. On a traditional card the flower is in fact an iris.",
+      "storyTitle": "An iris called orchid",
+      "cards": {
+        "animal": "Purple flowers and long leaves beside a small wooden plank bridge. It counts as an animal card, though it shows no animal.",
+        "ribbon": "A plain red ribbon among the flowers: the second of the three ribbons of 초단 (chodan).",
+        "junk": "Purple flowers and long leaves, and nothing else. May has two of these."
+      },
+      "story": {
+        "p1": "On Japanese hanafuda, May's flower is an iris (菖蒲, 창포). The Korean deck calls it 난초, orchid, and our cards were drawn from the Korean name, so they show orchids.",
+        "p2": "The bridge on the animal card is a 야쓰하시 (八橋): planks laid in a zigzag across a pond, as in Japanese gardens. Ours is a simpler plank bridge.",
+        "p3": "The orchid is one of the 사군자 (sagunja), the “four gentlemen” of ink painting, prized for spreading a faint scent far from deep in the mountains. The sources do not say whether this is why the Korean deck took the name."
+      }
     }
   }
 }
