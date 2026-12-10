@@ -3,14 +3,17 @@
 //
 //	go run ./cmd/arena -games 1000 -a greedy -b random
 //	go run ./cmd/arena -games 4 -a halmeoni -b greedy -model gpt-oss:20b
+//	go run ./cmd/arena -games 4 -a professor -b greedy -tools   # the agent may call tools
 package main
 
 import (
 	"context"
 	"flag"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"hwatu-ai/agents"
@@ -23,6 +26,7 @@ import (
 type agentConfig struct {
 	model  string
 	strict bool
+	tools  bool
 	client *agents.Ollama
 }
 
@@ -36,6 +40,7 @@ func player(name string, seed uint64, cfg agentConfig) (arena.Player, string, er
 	if p, ok := agents.Personas[name]; ok {
 		a := agents.New(p, cfg.model, cfg.client)
 		a.Strict = cfg.strict
+		a.Tools = cfg.tools
 		return a, "agent", nil
 	}
 	return nil, "", fmt.Errorf("unknown player %q (try random, greedy or one of %s)", name, strings.Join(agents.PersonaNames, ", "))
@@ -57,8 +62,9 @@ func run() error {
 	note := flag.String("note", "", "note saved with the tournament")
 	model := flag.String("model", "gpt-oss:20b", "Ollama model for AI players")
 	strict := flag.Bool("strict", false, "constrain AI answers to legal moves with a JSON schema")
+	tools := flag.Bool("tools", false, "give AI players tools (unseen cards, move preview, pile points); they answer by calling play_move")
 	flag.Parse()
-	cfg := agentConfig{model: *model, strict: *strict, client: agents.NewOllama()}
+	cfg := agentConfig{model: *model, strict: *strict, tools: *tools, client: agents.NewOllama()}
 
 	if *aName == *bName {
 		return fmt.Errorf("players need different names; got %q twice", *aName)
@@ -126,6 +132,14 @@ func run() error {
 			fmt.Printf("\n%s: %d decisions, %d retries, %d bad JSON, %d unknown moves, %d failed, %d errors, %.1fs per decision\n",
 				ag.Name(), st.Decisions, st.Retries, st.BadJSON, st.UnknownMove, st.Failed, st.Errors,
 				st.Thinking.Seconds()/float64(max(st.Decisions, 1)))
+			if len(st.ToolCalls) > 0 {
+				names := slices.Sorted(maps.Keys(st.ToolCalls))
+				fmt.Print("tool calls:")
+				for _, n := range names {
+					fmt.Printf(" %s %d", n, st.ToolCalls[n])
+				}
+				fmt.Printf(" · %d moves written as text instead\n", st.TextAnswers)
+			}
 		}
 	}
 	return nil
