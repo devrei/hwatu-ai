@@ -82,4 +82,19 @@ describe("ReplayViewer", () => {
     expect(screen.getByRole("link", { name: /Open the full page/ }).getAttribute("href")).toMatch(new RegExp(`^/en/replays/${ID}/?$`));
     expect(screen.queryByRole("link", { name: /All games/ })).toBeNull();
   });
+  test("space on the lobby's summary opens it, and does not start playback", () => {
+    renderIn(<ReplayViewer replay={replay} id={ID} />);
+    const summary = document.querySelector("summary");
+    expect(summary).toBeTruthy();
+    fireEvent.keyDown(summary!, { key: " " });
+    expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
+  });
+
+  test("space at the last move plays again from the deal, like the button", () => {
+    renderIn(<ReplayViewer replay={replay} id={ID} />);
+    fireEvent.click(screen.getByRole("button", { name: "End" }));
+    fireEvent.keyDown(document.body, { key: " " });
+    expect(position()).toBe(`Move 0 of ${total}`);
+    expect(screen.getByRole("button", { name: "Pause" })).toBeTruthy();
+  });
 });

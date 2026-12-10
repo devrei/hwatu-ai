@@ -59,6 +59,13 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
     return () => clearTimeout(id);
   }, [isPlaying, step, speed]);
 
+  // Play or pause; at the last move, play again from the deal.
+  const togglePlay = useCallback(() => {
+    const atEnd = step === last;
+    if (atEnd) go(0);
+    setPlaying(atEnd || !isPlaying);
+  }, [step, last, isPlaying, go]);
+
   // Keyboard: arrows step, space plays or pauses, Home and End jump.
   // A full page listens everywhere; an embedded player only inside itself.
   useEffect(() => {
@@ -66,21 +73,21 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
     if (!target) return;
     function onKey(e: Event) {
       if (!(e instanceof KeyboardEvent)) return;
-      const tag = (e.target as HTMLElement).tagName;
-      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
-      // A focused button already answers space; the arrows still step.
-      if (tag === "BUTTON" && e.key === " ") return;
+      const el = e.target instanceof Element ? e.target : null;
+      if (el?.closest("input, select, textarea")) return;
+      // A focused button, link or <summary> already answers space; the arrows still step.
+      if (e.key === " " && el?.closest("button, a, summary")) return;
       if (e.key === "ArrowRight") go(step + 1);
       else if (e.key === "ArrowLeft") go(step - 1);
       else if (e.key === "Home") go(0);
       else if (e.key === "End") go(last);
-      else if (e.key === " ") setPlaying(!isPlaying);
+      else if (e.key === " ") togglePlay();
       else return;
       e.preventDefault();
     }
     target.addEventListener("keydown", onKey);
     return () => target.removeEventListener("keydown", onKey);
-  }, [go, step, last, isPlaying, embedded]);
+  }, [go, step, last, togglePlay, embedded]);
 
   const frame = replay.frames[step];
   const isLast = step === last;
@@ -146,10 +153,7 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
           <button
             type="button"
             className={`${styles.button} ${styles.primary}`}
-            onClick={() => {
-              if (isLast) go(0); // play again from the deal
-              setPlaying(isLast || !isPlaying);
-            }}
+            onClick={togglePlay}
           >
             {isPlaying ? t("pause") : t("play")}
           </button>
