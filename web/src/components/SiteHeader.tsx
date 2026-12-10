@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useSyncExternalStore } from "react";
 
@@ -29,6 +29,9 @@ export function SiteHeader() {
   const t = useTranslations("header");
   const locale = useLocale();
   const router = useRouter();
+  const pathname = usePathname();
+  // The tab for the section this page is in, e.g. a month page is under Cards.
+  const current = (section: string) => (pathname.startsWith(`/${locale}/${section}/`) ? ("page" as const) : undefined);
   const theme = useSyncExternalStore(subscribe, readTheme, () => "gold" as Theme);
 
   // Switching language swaps the whole <html>, and with it the default
@@ -71,17 +74,17 @@ export function SiteHeader() {
         <span className={styles.brandKo}>화투</span>
         <span className={styles.brandEn}>Hwatu Arena</span>
       </Link>
-      <nav className={styles.nav}>
-        <Link href={`/${locale}/games/`} className={styles.navLink}>
+      <nav className={styles.nav} aria-label={t("nav")}>
+        <Link href={`/${locale}/games/`} className={styles.navLink} aria-current={current("games")}>
           {t("games")}
         </Link>
-        <Link href={`/${locale}/rules/`} className={styles.navLink}>
+        <Link href={`/${locale}/rules/`} className={styles.navLink} aria-current={current("rules")}>
           {t("rules")}
         </Link>
-        <Link href={`/${locale}/months/`} className={styles.navLink}>
+        <Link href={`/${locale}/months/`} className={styles.navLink} aria-current={current("months")}>
           {t("cards")}
         </Link>
-        <Link href={`/${locale}/how/`} className={styles.navLink}>
+        <Link href={`/${locale}/how/`} className={styles.navLink} aria-current={current("how")}>
           {t("how")}
         </Link>
       </nav>

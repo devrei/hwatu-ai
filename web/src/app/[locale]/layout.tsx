@@ -38,6 +38,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const t = await getTranslations({ locale });
   return (
     <html lang={locale} data-theme="gold" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
@@ -45,7 +46,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       </head>
       <body>
         <NextIntlClientProvider>
+          <a href="#content" className="skip-link">
+            {t("header.skip")}
+          </a>
           <SiteHeader />
+          {/* Where the skip link lands: just before the page's own content. */}
+          <span id="content" tabIndex={-1} />
           {children}
           <SiteFooter />
         </NextIntlClientProvider>

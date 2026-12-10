@@ -8,7 +8,8 @@ import { SiteHeader } from "./SiteHeader";
 // The header changes language through the router; here we only need to see
 // where it would go.
 const push = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+let pathname = "/en/";
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => pathname }));
 
 const html = document.documentElement;
 
@@ -64,5 +65,13 @@ describe("SiteHeader", () => {
     renderIn(<SiteHeader />);
     fireEvent.change(screen.getByLabelText("Language"), { target: { value: "es-MX" } });
     expect(push).toHaveBeenCalledWith("/es-MX/replays/x/?move=12#top");
+  });
+
+  test("the tab for the current section is marked, on its sub-pages too", () => {
+    pathname = "/en/months/8/";
+    renderIn(<SiteHeader />);
+    const nav = screen.getByRole("navigation", { name: "Sections" });
+    expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe("Cards");
+    pathname = "/en/";
   });
 });

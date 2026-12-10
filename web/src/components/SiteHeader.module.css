@@ -71,6 +71,13 @@
   text-decoration: underline;
 }
 
+/* The tab for the section you are in. */
+.navLink[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 /* On a phone the links get a row of their own under the brand. */
 @media (max-width: 40rem) {
   /* The rows wrap here: keep them close so the header stays short. */

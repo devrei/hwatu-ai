@@ -104,6 +104,17 @@ test.describe("Mexican Spanish", () => {
 });
 
 test.describe("keyboard and screen readers", () => {
+  test("the first Tab offers Skip to content, which jumps past the header", async ({ page, isMobile }) => {
+    test.skip(isMobile, "phones have no Tab key");
+    await page.goto("/en/rules/");
+    await page.keyboard.press("Tab");
+    const skip = page.getByRole("link", { name: "Skip to content" });
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#content")).toBeFocused();
+  });
+
   test("the Korean commentary toggle names the English line in Korean", async ({ page }) => {
     await page.goto("/ko/replays/2026-12-10-gogo-vs-imo/");
     await expect(page.getByText("영어 해설도 보기")).toBeVisible();
