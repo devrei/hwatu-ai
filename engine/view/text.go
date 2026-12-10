@@ -60,6 +60,12 @@ At 7 points you may stop and win, or go for more points; if you go and the oppon
 // MoveID is how a move is named to a player: m1, m2, ...
 func MoveID(i int) string { return fmt.Sprintf("m%d", i+1) }
 
+// MonthName is a month's flower, as players name it: 1 is pine.
+func MonthName(month int) string { return monthNames[month] }
+
+// MoveText says what a legal move does, in the words the agents see.
+func MoveText(v game.View, m game.Move) string { return explain(v, m) }
+
 // explain says what a legal move does, using only information the player can see.
 func explain(v game.View, m game.Move) string {
 	switch m.Action {

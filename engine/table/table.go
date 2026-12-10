@@ -128,3 +128,10 @@ func (t *Table) botMoves() {
 
 // Name is the outside player's name, as it appears in the record.
 func (t *Table) Name() string { return t.name }
+
+// Events is everything that has happened in the game so far, in order.
+func (t *Table) Events() []game.Event {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	return t.g.Events()
+}
