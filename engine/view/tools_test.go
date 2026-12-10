@@ -93,7 +93,7 @@ func TestToolsAgreeWithTheEngine(t *testing.T) {
 				}
 			}
 
-			b := breakdown(v.MyPile)
+			b := breakdown(v.MyPile, v.StopAt)
 			if b.Total != v.MyScore {
 				t.Fatalf("breakdown total %d, score %d", b.Total, v.MyScore)
 			}

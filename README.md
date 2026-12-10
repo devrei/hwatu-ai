@@ -49,7 +49,7 @@ game, so none can reveal the opponent's hand or the draw pile:
 |---|---|
 | `unseen_cards(month)` | Which of the month's 4 cards are still unseen (in the opponent's hand or the draw pile) |
 | `score_if(move)` | What a move captures and the score afterwards, before the flip |
-| `pile_breakdown(me \| opponent)` | Points by category, and how many more are needed to reach 7 |
+| `pile_breakdown(me \| opponent)` | Points by category, and how many more are needed before stopping (7) |
 | `play_move(move, reason)` | Makes the move and ends the decision |
 
 The same tools are offered two ways:

@@ -58,7 +58,7 @@ var GameTools = []Tool{
 		map[string]any{"move": map[string]any{"type": "string", "description": "a move id from the list, e.g. m2"}},
 		"move"),
 	tool("pile_breakdown",
-		"Points by category (brights, animals, ribbons, junk, sets) for your captured pile or your opponent's, and how many more points they need to reach 7.",
+		"Points by category (brights, animals, ribbons, junk, sets) for your captured pile or your opponent's, and how many more points they need before they could stop (7 in Matgo).",
 		map[string]any{"player": map[string]any{"type": "string", "enum": []string{"me", "opponent"}}},
 		"player"),
 	tool(PlayMove,
@@ -101,7 +101,7 @@ func RunTool(name string, args json.RawMessage, v game.View, legal []game.Move) 
 		if a.Player == "opponent" {
 			pile = v.TheirPile
 		}
-		out = breakdown(pile)
+		out = breakdown(pile, v.StopAt)
 	default:
 		return "", fmt.Errorf("there is no tool %q", name)
 	}
@@ -210,14 +210,16 @@ type pileScore struct {
 	Counts       map[string]int `json:"counts"` // cards of each kind
 	Points       map[string]int `json:"points"` // only categories that score
 	Total        int            `json:"total"`
-	NeededFor7   int            `json:"needed_for_7"`
+	NeededToStop int            `json:"needed_to_stop"`
 	SwingCounted string         `json:"september_animal,omitempty"`
 }
 
-func breakdown(pile []hwatu.Card) pileScore {
+// breakdown scores a pile by category, and how far it is from stopAt, the
+// score that lets a player stop.
+func breakdown(pile []hwatu.Card, stopAt int) pileScore {
 	s := hwatu.ScorePile(pile)
 	b := pileScore{Cards: len(pile), Counts: map[string]int{}, Points: map[string]int{}, Total: s.Total(),
-		NeededFor7: max(0, 7-s.Total())}
+		NeededToStop: max(0, stopAt-s.Total())}
 	for _, c := range pile {
 		b.Counts[c.Kind.String()]++
 	}

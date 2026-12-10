@@ -19,6 +19,7 @@ type View struct {
 	MyGos          int          `json:"myGos"`
 	TheirGos       int          `json:"theirGos"`
 	Flipped        *hwatu.Card  `json:"flipped,omitempty"` // set while choosing after a flip
+	StopAt         int          `json:"stopAt"`            // the score that lets a player stop: 7 in Matgo
 }
 
 // ViewFor returns what the given player can see right now.
@@ -36,6 +37,7 @@ func (g *Game) ViewFor(player int) View {
 		TheirScore:     g.Score(other),
 		MyGos:          g.gos[player],
 		TheirGos:       g.gos[other],
+		StopAt:         g.rules.StopAt,
 	}
 	if g.phase == FlipChoice {
 		f := g.flipped
