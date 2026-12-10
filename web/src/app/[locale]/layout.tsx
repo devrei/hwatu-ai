@@ -3,6 +3,7 @@ import "../globals.css";
 import type { Metadata } from "next";
 import { Black_Han_Sans, Noto_Sans_KR } from "next/font/google";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -41,9 +42,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations({ locale });
   return (
     <html lang={locale} data-theme="gold" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body>
         <NextIntlClientProvider>
           <a href="#content" className="skip-link">
@@ -56,6 +54,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <SiteFooter />
         </NextIntlClientProvider>
       </body>
+      <Script id="hwatu-theme" strategy="beforeInteractive">
+        {themeScript}
+      </Script>
     </html>
   );
 }

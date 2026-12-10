@@ -63,6 +63,12 @@ test.describe("themes", () => {
   });
 
   test("a chosen theme survives reloads and switching language", async ({ page }) => {
+    const scriptWarnings: string[] = [];
+    page.on("console", (message) => {
+      if (/encountered a script tag while rendering react component/i.test(message.text())) {
+        scriptWarnings.push(message.text());
+      }
+    });
     await page.goto("/en/");
     await page.getByLabel("Theme").selectOption("white");
     await page.reload();
@@ -71,6 +77,7 @@ test.describe("themes", () => {
     await expect(page).toHaveURL(/\/ko\/$/);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "white");
     await expect(page.getByLabel("테마")).toHaveValue("white");
+    expect(scriptWarnings).toEqual([]);
   });
 });
 
