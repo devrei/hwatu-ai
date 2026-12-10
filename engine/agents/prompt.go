@@ -42,9 +42,9 @@ func list(cards []hwatu.Card) string {
 	return b.String()
 }
 
-// rulesSummary is sent to the model at the start of every decision.
+// RulesSummary is sent to the model at the start of every decision.
 // Text between backticks is a raw string: line breaks are kept as written.
-const rulesSummary = `You are playing Matgo, two-player Go-Stop with Korean hwatu cards.
+const RulesSummary = `You are playing Matgo, two-player Go-Stop with Korean hwatu cards.
 On your turn you play a card from your hand. If a table card has the same month, you capture both;
 then the top card of the draw pile is flipped and captures the same way.
 Points from your captured pile: 3 brights = 3 (2 if one is the rain bright), 4 brights = 4, 5 = 15;
@@ -79,12 +79,12 @@ func explain(v game.View, m game.Move) string {
 	return "play " + describe(c) + "; captures " + strings.Join(matches, ", ")
 }
 
-// buildPrompt describes the situation and lists the legal moves.
+// Situation describes what a player can see and lists the legal moves.
 // The model never sees the game's Go structs, only this text, so the text
 // must hold everything a human player at the table would know.
 // strings.Builder collects text efficiently; fmt.Fprintf writes formatted
 // text into it (%d is a number, %s a string).
-func buildPrompt(v game.View, legal []game.Move) string {
+func Situation(v game.View, legal []game.Move) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "Your score: %d (gos called: %d). Opponent score: %d (gos called: %d).\n",
 		v.MyScore, v.MyGos, v.TheirScore, v.TheirGos)

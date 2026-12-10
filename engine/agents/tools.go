@@ -56,10 +56,10 @@ var GameTools = []Tool{
 		"move", "reason"),
 }
 
-// runTool runs one of the information tools for the model and returns its
-// result as JSON text. A bad argument is an error the model is shown, so it
-// can correct itself, just like an illegal move.
-func runTool(name string, args json.RawMessage, v game.View, legal []game.Move) (string, error) {
+// RunTool runs one of the information tools and returns its result as JSON
+// text; the agent loop and the MCP server both call it. A bad argument is an
+// error the model is shown, so it can correct itself, like an illegal move.
+func RunTool(name string, args json.RawMessage, v game.View, legal []game.Move) (string, error) {
 	var out any
 	switch name {
 	case "unseen_cards":
@@ -73,7 +73,7 @@ func runTool(name string, args json.RawMessage, v game.View, legal []game.Move) 
 		if err := json.Unmarshal(args, &a); err != nil {
 			return "", fmt.Errorf("move must be a move id such as m1")
 		}
-		i := moveIndex(a.Move, len(legal))
+		i := MoveIndex(a.Move, len(legal))
 		if i < 0 {
 			return "", fmt.Errorf("%q is not one of the offered moves", a.Move)
 		}
@@ -95,8 +95,8 @@ func runTool(name string, args json.RawMessage, v game.View, legal []game.Move) 
 	return string(b), err
 }
 
-// moveIndex turns "m3" into 2, or -1 when it names no offered move.
-func moveIndex(id string, n int) int {
+// MoveIndex turns "m3" into 2, or -1 when it names no offered move.
+func MoveIndex(id string, n int) int {
 	for i := range n {
 		if moveID(i) == id {
 			return i

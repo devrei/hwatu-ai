@@ -106,13 +106,13 @@ func (a *Agent) Choose(v game.View, legal []game.Move) game.Move {
 	// message is this particular situation.
 	if a.Tools {
 		return a.chooseWithTools(v, legal, []Message{
-			{Role: "system", Content: rulesSummary + "\n\n" + a.Persona.Prompt()},
-			{Role: "user", Content: buildPrompt(v, legal) + toolsReply},
+			{Role: "system", Content: RulesSummary + "\n\n" + a.Persona.Prompt()},
+			{Role: "user", Content: Situation(v, legal) + toolsReply},
 		})
 	}
 	msgs := []Message{
-		{Role: "system", Content: rulesSummary + "\n\n" + a.Persona.Prompt()},
-		{Role: "user", Content: buildPrompt(v, legal) + jsonReply},
+		{Role: "system", Content: RulesSummary + "\n\n" + a.Persona.Prompt()},
+		{Role: "user", Content: Situation(v, legal) + jsonReply},
 	}
 
 	for attempt := range a.Attempts {
@@ -219,7 +219,7 @@ func (a *Agent) chooseWithTools(v game.View, legal []game.Move, msgs []Message) 
 				if err := json.Unmarshal(args, &ans); err != nil {
 					a.Stats.BadJSON++
 					use.Error = "the arguments were not a JSON object with move and reason"
-				} else if i := moveIndex(ans.Move, len(legal)); i < 0 {
+				} else if i := MoveIndex(ans.Move, len(legal)); i < 0 {
 					a.Stats.UnknownMove++
 					use.Error = fmt.Sprintf("%q is not one of the offered moves", ans.Move)
 				} else {
@@ -229,7 +229,7 @@ func (a *Agent) chooseWithTools(v game.View, legal []game.Move, msgs []Message) 
 					a.Reasons = append(a.Reasons, ans.Reason)
 					return legal[i]
 				}
-			} else if result, err := runTool(name, args, v, legal); err != nil {
+			} else if result, err := RunTool(name, args, v, legal); err != nil {
 				use.Error = err.Error()
 			} else {
 				use.Result = result
@@ -263,7 +263,7 @@ func textAnswer(text string, n int) (answer, int, bool) {
 	if json.Unmarshal([]byte(text[start:end+1]), &ans) != nil {
 		return answer{}, -1, false
 	}
-	i := moveIndex(ans.Move, n)
+	i := MoveIndex(ans.Move, n)
 	return ans, i, i >= 0
 }
 

@@ -116,12 +116,12 @@ func TestRunToolErrorsAreForTheModel(t *testing.T) {
 		{"pile_breakdown", `{"player":"dealer"}`, `"me" or "opponent"`},
 		{"peek_deck", `{}`, "no tool"},
 	} {
-		_, err := runTool(c.name, json.RawMessage(c.args), v, legal)
+		_, err := RunTool(c.name, json.RawMessage(c.args), v, legal)
 		if err == nil || !strings.Contains(err.Error(), c.want) {
 			t.Errorf("%s(%s): error %v, want %q", c.name, c.args, err, c.want)
 		}
 	}
-	out, err := runTool("unseen_cards", json.RawMessage(`{"month":3}`), v, legal)
+	out, err := RunTool("unseen_cards", json.RawMessage(`{"month":3}`), v, legal)
 	if err != nil || !strings.Contains(out, `"name":"cherry"`) {
 		t.Errorf("unseen_cards: %s %v", out, err)
 	}
