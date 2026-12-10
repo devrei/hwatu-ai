@@ -52,6 +52,11 @@ export function SiteHeader() {
         <span className={styles.brandKo}>화투</span>
         <span className={styles.brandEn}>Hwatu Arena</span>
       </Link>
+      <nav className={styles.nav}>
+        <Link href={`/${locale}/rules/`} className={styles.navLink}>
+          {t("rules")}
+        </Link>
+      </nav>
       <div className={styles.controls}>
         <label className={styles.field}>
           {t("language")}

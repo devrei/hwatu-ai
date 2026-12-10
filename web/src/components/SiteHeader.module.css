@@ -50,3 +50,21 @@
   color: var(--text);
   font: inherit;
 }
+
+.nav {
+  display: flex;
+  flex: 1;
+  gap: var(--space-4);
+}
+
+.navLink {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}

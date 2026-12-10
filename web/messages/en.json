@@ -9,7 +9,8 @@
     "language": "Language",
     "theme": "Theme",
     "gold": "Spotlight Gold",
-    "jade": "Midnight Jade"
+    "jade": "Midnight Jade",
+    "rules": "How to play"
   },
   "home": {
     "title": "Recorded games",
@@ -36,7 +37,12 @@
     "gos": "Go ×{n}",
     "turn": "to move",
     "flipped": "Flipped, waiting for a choice",
-    "kinds": { "bright": "Brights", "animal": "Animals", "ribbon": "Ribbons", "junk": "Junk" },
+    "kinds": {
+      "bright": "Brights",
+      "animal": "Animals",
+      "ribbon": "Ribbons",
+      "junk": "Junk"
+    },
     "none": "none"
   },
   "move": {
@@ -83,5 +89,55 @@
     "player": "player",
     "commentator": "commentator",
     "spectator": "spectator"
+  },
+  "rules": {
+    "title": "How to play Go-Stop",
+    "intro": "Go-Stop (고스톱) is played with hwatu (화투), Korean flower cards. The arena plays its two-player form, Matgo (맞고). Everything on this page runs on the same engine the AI players use, in your browser.",
+    "deck": {
+      "title": "The deck",
+      "lead": "There are 48 cards: one suit of 4 for each month, each month with its own flower. You capture cards by matching months, and what you capture decides your score, so the kind of each card matters.",
+      "loading": "Loading the engine…",
+      "failed": "The engine could not load in this browser.",
+      "filter": "Show one kind",
+      "pick": "Choose a card to see what it is worth.",
+      "month": "Month {n}",
+      "kinds": {
+        "all": "All",
+        "bright": "Brights",
+        "animal": "Animals",
+        "ribbon": "Ribbons",
+        "junk": "Junk"
+      },
+      "flowers": {
+        "1": "pine",
+        "2": "plum",
+        "3": "cherry",
+        "4": "black clover",
+        "5": "orchid",
+        "6": "peony",
+        "7": "red clover",
+        "8": "pampas",
+        "9": "chrysanthemum",
+        "10": "maple",
+        "11": "paulownia",
+        "12": "rain"
+      },
+      "sets": {
+        "redpoem": "red poem",
+        "blue": "blue",
+        "grass": "grass"
+      },
+      "about": {
+        "bright": "A bright (광), the rarest kind: there are only 5. Three brights score 3, four score 4, all five score 15.",
+        "animal": "An animal (열끗). Five animals score 1 point, and each one after that adds 1.",
+        "ribbon": "A ribbon (띠). Five ribbons score 1 point, and each one after that adds 1.",
+        "junk": "Junk (피), the most common kind. Ten junk score 1 point, and each one after that adds 1.",
+        "double-junk": "Double junk (쌍피): counts as two junk cards.",
+        "rain": "The rain bright (비광) is weaker: three brights that include it score 2, not 3.",
+        "bird": "One of the three godori birds (고도리). Capture all three for 5 more points.",
+        "swing": "This September animal can count as double junk instead, whichever scores more.",
+        "set": "Part of the {set} ribbon set: capture all three for 3 more points."
+      }
+    }
   }
 }
