@@ -70,3 +70,15 @@
   color: var(--accent);
   text-decoration: underline;
 }
+
+/* On a phone the links get a row of their own under the brand. */
+@media (max-width: 40rem) {
+  .header {
+    padding-inline: var(--space-4);
+  }
+
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
