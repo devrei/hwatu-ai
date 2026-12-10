@@ -7,10 +7,10 @@
 .inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
   max-width: 90rem; /* the same width as the pages */
   margin-inline: auto;
-  padding: var(--space-6);
+  padding: var(--space-10) var(--space-8);
 }
 
 .brand {
@@ -31,4 +31,10 @@
 .small {
   font-size: var(--text-sm);
   color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  .inner {
+    padding: var(--space-8) var(--space-5);
+  }
 }
