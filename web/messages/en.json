@@ -183,6 +183,71 @@
         "stop": "{who} stopped at {score} points.",
         "nagari": "The cards ran out: nagari (나가리), nobody wins."
       }
+    },
+    "points": {
+      "title": "Points",
+      "lead": "Only the cards you have captured score. Tap cards to build a captured pile, or try one of the classic piles, and the engine scores it. Reaching 7 points lets you stop and win.",
+      "loading": "Loading the engine…",
+      "failed": "The engine could not load in this browser.",
+      "presetsLabel": "Example piles",
+      "presets": {
+        "brights": "Three brights",
+        "rain": "Three with the rain bright",
+        "godori": "Godori birds",
+        "redPoem": "Red poem ribbons",
+        "junk": "Ten junk",
+        "swing": "September animal as junk"
+      },
+      "clear": "Clear",
+      "groups": {
+        "bright": "Brights",
+        "animal": "Animals",
+        "ribbon": "Ribbons",
+        "junk": "Junk"
+      },
+      "picked": "{n} in pile",
+      "rows": {
+        "brights": {
+          "name": "Brights",
+          "rule": "3 = 3 (2 with the rain bright), 4 = 4, 5 = 15"
+        },
+        "animals": {
+          "name": "Animals",
+          "rule": "5 = 1, then +1 each"
+        },
+        "ribbons": {
+          "name": "Ribbons",
+          "rule": "5 = 1, then +1 each"
+        },
+        "junk": {
+          "name": "Junk",
+          "rule": "10 = 1, then +1 each; double junk counts 2"
+        },
+        "godori": {
+          "name": "Godori",
+          "rule": "all 3 birds = 5"
+        },
+        "redPoem": {
+          "name": "Red poem",
+          "rule": "all 3 = 3"
+        },
+        "blue": {
+          "name": "Blue",
+          "rule": "all 3 = 3"
+        },
+        "grass": {
+          "name": "Grass",
+          "rule": "all 3 = 3"
+        }
+      },
+      "total": "Total",
+      "swing": {
+        "junk": "The September animal is counted as double junk here, because that scores more.",
+        "animal": "The September animal is counted as an animal here, because that scores at least as much."
+      },
+      "meter": "{total} of the 7 points needed to stop",
+      "toGo": "{n} more points to reach 7.",
+      "canStop": "7 or more: in a game you could now stop and win, or call go for more."
     }
   }
 }

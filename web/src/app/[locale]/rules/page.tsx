@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { DeckExplorer } from "@/components/rules/DeckExplorer";
 import { MatchingDemo } from "@/components/rules/MatchingDemo";
+import { PointsCalculator } from "@/components/rules/PointsCalculator";
 
 import styles from "./page.module.css";
 
@@ -29,6 +30,14 @@ export default async function Rules({ params }: PageProps<"/[locale]/rules">) {
         </h2>
         <p className={styles.lead}>{t("matching.lead")}</p>
         <MatchingDemo />
+      </section>
+      <section className={styles.step} aria-labelledby="points">
+        <h2 id="points" className={styles.stepTitle}>
+          <span className={styles.stepNo}>3</span>
+          {t("points.title")}
+        </h2>
+        <p className={styles.lead}>{t("points.lead")}</p>
+        <PointsCalculator />
       </section>
     </main>
   );
