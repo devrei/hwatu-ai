@@ -297,6 +297,8 @@
   },
   "months": {
     "back": "How to play",
+    "indexTitle": "The twelve months",
+    "indexLead": "Each month has its own flower and four cards. Open a month to see what each card counts for, and where its pictures come from.",
     "eyebrow": "Month {n}",
     "cardsTitle": "The four cards",
     "historyTitle": "Where the deck comes from",

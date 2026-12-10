@@ -297,6 +297,8 @@
   },
   "months": {
     "back": "게임 방법",
+    "indexTitle": "열두 달",
+    "indexLead": "달마다 꽃이 하나, 카드가 네 장씩 있습니다. 달을 열면 카드마다 무엇으로 치는지, 그림이 어디에서 왔는지 볼 수 있습니다.",
     "eyebrow": "{n}월",
     "cardsTitle": "네 장의 카드",
     "historyTitle": "화투는 어디서 왔나",
