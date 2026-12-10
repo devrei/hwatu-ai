@@ -67,7 +67,7 @@
   --table-rule: rgb(20 24 28 / 0.1);
 }
 
-/* Type, spacing, shape: shared by both themes. */
+/* Type, spacing, shape: shared by all three themes. */
 :root {
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;

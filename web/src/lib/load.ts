@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import type { Replay } from "./replay";
+import { parseTokens, type Tokens } from "./tokens";
 
 // Replays are read from the repo's replays/ folder when the site is built,
 // and written into each page: the static site needs no fetch at run time.
@@ -32,4 +33,9 @@ export function monthCards(month: number): string[] {
     .filter((f) => f.startsWith(prefix) && f.endsWith(".webp"))
     .map((f) => f.slice(0, -5))
     .sort();
+}
+
+/** The design tokens as the site uses them, read from the stylesheet itself. */
+export function loadTokens(): Tokens {
+  return parseTokens(readFileSync(path.join(process.cwd(), "src", "styles", "tokens.css"), "utf8"));
 }
