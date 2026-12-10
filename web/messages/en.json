@@ -319,7 +319,10 @@
   "footer": {
     "recorded": "Every move, line and forecast on this site is a recorded run of a real model, labelled with the model and the date. Nothing is simulated.",
     "cards": "The card art was generated for this project.",
-    "licence": "Code and images are under the MIT licence."
+    "licence": "Code and images are under the MIT licence.",
+    "tech": "Technical details",
+    "design": "Design system",
+    "about": "About this site"
   },
   "months": {
     "back": "All months",

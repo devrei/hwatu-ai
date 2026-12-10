@@ -28,6 +28,18 @@
   line-height: 1.6;
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.links a {
+  color: var(--accent);
+}
+
 .small {
   font-size: var(--text-sm);
   color: var(--muted);
