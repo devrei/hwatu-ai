@@ -1,14 +1,15 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { test } from "node:test";
+import path from "node:path";
+import { test } from "vitest";
 
 import { HISTORY, MONTH_PAGES, MONTH_STORY, SOURCES, citedSources } from "./months.ts";
 
-const messages = (loc: string) => JSON.parse(readFileSync(new URL(`../../messages/${loc}.json`, import.meta.url), "utf8"));
+const messages = (loc: string) => JSON.parse(readFileSync(path.join(process.cwd(), "messages", `${loc}.json`), "utf8"));
 
 // The kinds of card a month has, from the art files ("02-junk-1" → "junk").
 const monthKinds = (n: number) => {
-  const dir = new URL("../../../assets/cards/small/", import.meta.url);
+  const dir = path.join(process.cwd(), "..", "assets", "cards", "small");
   const prefix = `${String(n).padStart(2, "0")}-`;
   const kinds = readdirSync(dir)
     .filter((f) => f.startsWith(prefix))
