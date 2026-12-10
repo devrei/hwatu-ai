@@ -10,7 +10,9 @@
     "theme": "Theme",
     "gold": "Spotlight Gold",
     "jade": "Midnight Jade",
-    "rules": "How to play"
+    "rules": "How to play",
+    "games": "Games",
+    "how": "How it works"
   },
   "home": {
     "title": "Recorded games",
@@ -251,5 +253,10 @@
       "toGo": "{n} more points to reach 7.",
       "canStop": "7 or more: in a game you could now stop and win, or call go for more."
     }
+  },
+  "footer": {
+    "recorded": "Every move, line and forecast on this site is a recorded run of a real model, labelled with the model and the date. Nothing is simulated.",
+    "cards": "The card art was generated for this project.",
+    "licence": "Code and images are under the MIT licence."
   }
 }

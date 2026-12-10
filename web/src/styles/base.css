@@ -1,6 +1,10 @@
 /* Page-wide defaults: the few rules that are not tied to one component. */
 
+/* A column, so the footer stays at the bottom of a short page. */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
