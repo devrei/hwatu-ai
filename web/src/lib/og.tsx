@@ -10,7 +10,8 @@ import sharp from "sharp";
 import { loadTokens } from "./load";
 
 // Share images (Open Graph), drawn once per page when the site is built.
-// The image renderer reads PNG but not WebP, and only TTF/OTF/WOFF fonts.
+// The image renderer reads PNG but not WebP, and only TTF/OTF/WOFF fonts, so
+// the committed WebP card art is converted to PNG here.
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -24,7 +25,7 @@ const ART = path.join(process.cwd(), "..", "assets", "cards");
 
 /** A card as a PNG data URL, at the width it is drawn. */
 export async function cardImage(id: string, width: number): Promise<string> {
-  const png = await sharp(readFileSync(path.join(ART, `${id}.png`)))
+  const png = await sharp(readFileSync(path.join(ART, `${id}.webp`)))
     .resize({ width: Math.round(width * 2) })
     .png()
     .toBuffer();
