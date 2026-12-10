@@ -39,9 +39,9 @@ describe("DeckExplorer", () => {
     expect(screen.getByRole("link", { name: /More about February/ }).getAttribute("href")).toMatch(/^\/en\/months\/2\/?$/);
   });
 
-  test("no link for a month without a page yet", async () => {
+  test("the last month links to its page too", async () => {
     renderIn(<DeckExplorer />);
     fireEvent.click(await screen.findByRole("button", { name: "December bright" }));
-    expect(screen.queryByRole("link", { name: /More about/ })).toBeNull();
+    expect(screen.getByRole("link", { name: /More about December/ }).getAttribute("href")).toMatch(/^\/en\/months\/12\/?$/);
   });
 });

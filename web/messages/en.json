@@ -488,6 +488,24 @@
         "p1": "The bright shows a phoenix (봉황). Korean decks swap November and December compared with Japanese hanafuda, where the paulownia is the last month and the rain comes before it.",
         "p2": "One explanation for the Japanese order is a pun: kiri, the paulownia (桐), sounds like kiri (切り), “the end”. The source marks this explanation as needing a citation."
       }
+    },
+    "12": {
+      "name": "December",
+      "flower": "Rain",
+      "korean": "비, “rain”",
+      "lead": "December is the rain month, 비: a willow in the rain. On Japanese hanafuda the same cards are November. It is the only month with no ordinary junk card.",
+      "storyTitle": "Rain, the willow and the lightning",
+      "cards": {
+        "bright": "A man in a long robe walks under an umbrella beside a willow in the rain, with a small frog at his feet. The 光 mark makes it a bright, but the weakest one.",
+        "animal": "A swallow flies over a willow in the rain. It counts as an animal card.",
+        "ribbon": "A plain red ribbon, with no writing, hangs from the willow in the rain.",
+        "double-junk": "A storm: a lightning bolt and a red drum between dark clouds and branches. It counts as double junk."
+      },
+      "story": {
+        "p1": "The man on the bright is Ono no Michikaze (小野道風). On the earliest cards the figure with the umbrella was a yōkai, a creature from Japanese folklore. The animal card shows a swallow.",
+        "p2": "The lightning card looks unlike the other rain cards: its picture changed from a willow on a sunny day to the lightning drum in the rain. The black part is said to be the Rashōmon gate, the gate to the underworld; a demon's feet and drum are drawn on it, but Korean decks paint them over in black. Ours shows the drum.",
+        "p3": "The rain bright never makes 3 points with two others: three brights that include it score 2. December's ribbon has no writing; most rules leave it out of 초단, but some regions count it."
+      }
     }
   }
 }
