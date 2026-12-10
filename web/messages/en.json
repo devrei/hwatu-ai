@@ -422,6 +422,23 @@
         "p1": "This is the bush clover the April card is named after. It is called 홍싸리, red bush clover, to tell it apart from April's 흑싸리, the black one. The animal card shows a wild boar.",
         "p2": "In the mid-Edo period the flowers on these cards were quite pale; they were drawn darker later on."
       }
+    },
+    "8": {
+      "name": "August",
+      "flower": "Pampas grass",
+      "korean": "공산 (空山), “empty mountain”",
+      "lead": "August is called 공산 (空山), “empty mountain”: a hill of pampas grass under the full moon. It is the first month since March with a bright, and it has no ribbon.",
+      "storyTitle": "The moon over the empty mountain",
+      "cards": {
+        "bright": "A large full moon in a red sky over pampas grass and a black hill. The 光 mark makes it a bright.",
+        "animal": "Three wild geese fly over pampas grass. Their three birds make this the richest of the bird cards for 고도리 (godori).",
+        "junk": "Pampas grass over a black hill on a red sky, and nothing else. August has two of these."
+      },
+      "story": {
+        "p1": "The Korean name is 공산, also 공산명월 (空山明月), “empty mountain, bright moon”; the Japanese name is susuki, the grass itself. The grass hill once had its own pattern; on Korean decks it is painted all black. The bright shows the moon, the animal card three geese.",
+        "p2": "The red night sky is said to have been plain or light blue on the earliest cards. Since the Edo period the three geese have flown in the shape of the letter く; ours fly in a straight line.",
+        "p3": "On Korean decks the card maker's logo usually sits on the full moon. Our moon is plain gold."
+      }
     }
   }
 }
