@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"hwatu-ai/arena"
 	"hwatu-ai/game"
 	"hwatu-ai/lobby"
 )
@@ -58,6 +59,19 @@ func TestChooseRetriesThenSucceeds(t *testing.T) {
 	if a.Stats.BadJSON != 1 || a.Stats.UnknownMove != 1 || a.Stats.Retries != 2 || a.Stats.Failed != 0 {
 		t.Errorf("stats %+v", a.Stats)
 	}
+	// Every reply is kept word for word, with the referee's reason for each rejection.
+	ex := a.Explain()
+	if ex == nil || ex.Model != "test" || ex.Reason != "ok" || len(ex.Attempts) != 3 {
+		t.Fatalf("explanation %+v", ex)
+	}
+	if ex.Attempts[0].Reply != "not json" || ex.Attempts[0].Problem == "" ||
+		ex.Attempts[1].Problem == "" || ex.Attempts[2].Problem != "" {
+		t.Errorf("attempts %+v", ex.Attempts)
+	}
+	if a.Explain() != nil {
+		t.Error("an explanation should be handed over only once")
+	}
+	var _ arena.Explainer = a
 }
 
 func TestChooseGivesUp(t *testing.T) {

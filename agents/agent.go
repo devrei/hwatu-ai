@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"hwatu-ai/arena"
 	"hwatu-ai/game"
 )
 
@@ -34,6 +35,16 @@ type Agent struct {
 	Timeout  time.Duration
 	Stats    Stats
 	Reasons  []string // the model's stated reason for each decision, for commentary later
+
+	last *arena.Explanation // the latest decision, until the arena collects it
+}
+
+// Explain hands the arena the model's own account of the last decision: every
+// raw reply, why any were rejected, and timings. It satisfies arena.Explainer.
+func (a *Agent) Explain() *arena.Explanation {
+	ex := a.last
+	a.last = nil
+	return ex
 }
 
 // New returns an agent with sensible defaults.
@@ -60,6 +71,7 @@ type answer struct {
 // The flow: describe the game in text → ask the model → read its JSON →
 // check the move is on the list → if not, explain the mistake and ask again.
 func (a *Agent) Choose(v game.View, legal []game.Move) game.Move {
+	a.last = &arena.Explanation{Model: a.Model, Attempts: []arena.Attempt{}}
 	if len(legal) == 1 {
 		return legal[0] // no real choice, so no need to wait for the model
 	}
@@ -98,10 +110,12 @@ func (a *Agent) Choose(v game.View, legal []game.Move) game.Move {
 		ctx, cancel := context.WithTimeout(context.Background(), a.Timeout)
 		start := time.Now()
 		reply, err := a.Client.Chat(ctx, a.Model, msgs, format, a.Think)
-		a.Stats.Thinking += time.Since(start)
+		took := time.Since(start)
+		a.Stats.Thinking += took
 		cancel()
 		if err != nil {
 			a.Stats.Errors++
+			a.last.Attempts = append(a.last.Attempts, arena.Attempt{Problem: "no reply: " + err.Error(), Ms: took.Milliseconds()})
 			continue
 		}
 
@@ -116,12 +130,15 @@ func (a *Agent) Choose(v game.View, legal []game.Move) game.Move {
 			for i, id := range ids {
 				if ans.Move == id {
 					a.Reasons = append(a.Reasons, ans.Reason)
+					a.last.Reason = ans.Reason
+					a.last.Attempts = append(a.last.Attempts, arena.Attempt{Reply: reply, Ms: took.Milliseconds()})
 					return legal[i]
 				}
 			}
 			a.Stats.UnknownMove++
 			problem = fmt.Sprintf("%q is not one of the offered moves (%s)", ans.Move, strings.Join(ids, ", "))
 		}
+		a.last.Attempts = append(a.last.Attempts, arena.Attempt{Reply: reply, Problem: problem, Ms: took.Milliseconds()})
 		// Show the model its mistake and ask again.
 		msgs = append(msgs,
 			Message{Role: "assistant", Content: reply},
