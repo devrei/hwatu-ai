@@ -147,12 +147,14 @@ Games are saved in `engine/data/arena.db` (SQLite, not committed). A whole match
 can be exported with `go run ./cmd/replay -match 0`, which writes to
 `engine/data/scenes/`.
 
-The replay viewer, which shows every file in `replays/`, from the repo root:
+The web viewer: every file in `replays/`, and an interactive rules page run
+by the engine itself, compiled to WebAssembly (so it needs Go too). From the
+repo root:
 
 ```sh
 cd web
 npm install
-npm run dev        # http://localhost:3000/en/
+npm run dev        # http://localhost:3000/en/ (builds the engine to WebAssembly first)
 npm run build      # static site in web/out/, for any static host
 ```
 
@@ -180,15 +182,17 @@ Tests: `go test ./...` in `engine/` and `npm test` in `web/`.
 | `engine/hwatu/` | The 48-card deck and Go-Stop pile scoring |
 | `engine/game/` | The two-player (Matgo) engine; emits events such as `ppeok` and `go`, never sentences |
 | `engine/arena/` | Bots, matches, the referee, decision logs, replay checks and board frames |
-| `engine/agents/` | The characters, the Ollama client and the game tools; prompts, answer parsing, retries |
+| `engine/view/` | What one player sees and can ask: the situation as text, the legal moves and the game tools |
+| `engine/agents/` | The characters and the Ollama client; prompts, answer parsing, retries, the tool loop |
 | `engine/lobby/` | Role choice, checked like a move |
 | `engine/commentary/` | Moments, the fact checker, the judge and the commentator |
 | `engine/spectate/` | Winner forecasts and Brier scores |
 | `engine/store/` | SQLite storage and the replay export |
 | `engine/table/` | One game an outside player drives a move at a time, against a bot |
 | `engine/mcpserver/` | The MCP server: the game tools for any MCP client |
-| `engine/cmd/` | Command-line tools: `arena`, `lobby`, `commentate`, `predict`, `replay`, `mcp` |
-| `web/` | The replay viewer (Next.js, static export; English and Korean) |
+| `engine/bridge/` | The engine as plain values for the browser; `cmd/wasm` compiles it to WebAssembly |
+| `engine/cmd/` | Command-line tools: `arena`, `lobby`, `commentate`, `predict`, `replay`, `mcp`, `wasm` |
+| `web/` | The replay viewer and rules page (Next.js, static export; English and Korean) |
 | `replays/` | Published recorded games: written by the engine, read by the web |
 | `assets/cards/` | The card art, shared by the web and the docs |
 
