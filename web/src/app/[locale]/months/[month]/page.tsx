@@ -75,7 +75,8 @@ export default async function MonthPage({
         ← {t("months.back")}
       </Link>
       <header className={styles.head}>
-        <p className={styles.eyebrow}>{t("months.eyebrow", { n })}</p>
+        {/* In Korean a month's name is its number ("1월"): no need to say it twice. */}
+        {t("months.eyebrow", { n }) !== m("name") && <p className={styles.eyebrow}>{t("months.eyebrow", { n })}</p>}
         <h1 className={styles.title}>
           {m("name")} · {m("flower")}
         </h1>
