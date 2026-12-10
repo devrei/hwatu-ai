@@ -541,5 +541,122 @@
         "p3": "The rain bright never makes 3 points with two others: three brights that include it score 2. December's ribbon has no writing; most rules leave it out of 초단, but some regions count it."
       }
     }
+  },
+  "tech": {
+    "title": "Technical details",
+    "lead": "What runs where, the decisions behind it, and how it is tested.",
+    "shortTitle": "The short version",
+    "short": {
+      "referee": "A game engine written in Go is the referee. Language models never move cards: they choose from the moves the engine offers.",
+      "recorded": "Every game is recorded, checked again against the engine, and published as one JSON file.",
+      "static": "This site is static files. It plays the recordings, and runs the same engine in your browser through WebAssembly."
+    },
+    "flowTitle": "From a model's answer to this page",
+    "flow": {
+      "play": {
+        "title": "Play",
+        "body": "Agents talk to a local model through Ollama. The engine offers the legal moves; a referee refuses anything else, says why, and asks again."
+      },
+      "record": {
+        "title": "Record",
+        "body": "Every decision is saved in SQLite with the model's raw reply, its reason, its tool calls and how long it took."
+      },
+      "check": {
+        "title": "Check",
+        "body": "Commentary lines are checked by code (every number and game term) and by a judge model. A line that fails twice is dropped."
+      },
+      "export": {
+        "title": "Export",
+        "body": "The export plays every recorded answer through the engine again and refuses to write the file if the result differs."
+      },
+      "show": {
+        "title": "Show",
+        "body": "The site is built from the replay files. Nothing is generated when you open a page."
+      }
+    },
+    "stackTitle": "Stack",
+    "stackHead": {
+      "part": "Part",
+      "what": "What",
+      "why": "Why"
+    },
+    "stack": {
+      "engine": {
+        "part": "Engine",
+        "what": "Go 1.26",
+        "why": "One small module. The same code becomes the command-line tools, the MCP server and the WebAssembly build."
+      },
+      "storage": {
+        "part": "Storage",
+        "what": "SQLite (modernc.org/sqlite)",
+        "why": "Written in pure Go, so no C compiler is needed, and every record is in one file."
+      },
+      "models": {
+        "part": "Models",
+        "what": "gpt-oss:20b on Ollama, on one laptop",
+        "why": "Runs locally with no cost per call. Every result names the model and the date."
+      },
+      "mcp": {
+        "part": "MCP",
+        "what": "The official Go SDK",
+        "why": "Any MCP client, such as Claude Code, can play against the bots with the same tools the agents use."
+      },
+      "site": {
+        "part": "Site",
+        "what": "Next.js 16 static export, React 19",
+        "why": "Every page is prerendered, so the site is plain files with nothing to keep running."
+      },
+      "languages": {
+        "part": "Languages",
+        "what": "next-intl: English and Korean",
+        "why": "Every string lives in a message file, and every page exists in both languages."
+      },
+      "styling": {
+        "part": "Styling",
+        "what": "CSS Modules and design tokens",
+        "why": "Each component has its own styles; colours, type and spacing come from one token file."
+      }
+    },
+    "decisionsTitle": "Decisions, and why",
+    "decisions": {
+      "referee": {
+        "title": "The engine is the referee",
+        "body": "Models pick only from the moves the engine offers, named m1, m2 and so on. An answer naming anything else is refused with the reason, and the model is asked again. In 150 games against the greedy bot this happened four times, and no game was forfeited."
+      },
+      "tools": {
+        "title": "Tools see only the player's own view",
+        "body": "unseen_cards, score_if and pile_breakdown answer from what that player could know. None of them can reveal the opponent's hand or the draw pile, so a tool can make a player better but never lets it cheat."
+      },
+      "replays": {
+        "title": "A published replay cannot have been edited",
+        "body": "Exporting a game replays every recorded answer through the engine. If the board or the result comes out different, the file is not written."
+      },
+      "engine": {
+        "title": "One engine, three ways in",
+        "body": "The same Go code runs the matches, the MCP server and, compiled to WebAssembly, the rules page in your browser. The WebAssembly file is about 3.5 MB (about 1 MB compressed), which is the cost of Go's runtime; only the rules page loads it."
+      },
+      "facts": {
+        "title": "Code decides the facts; the model writes the words",
+        "body": "For commentary, code picks the moments worth a line and lists their facts. The model only writes about them, and any line that states a number or event not in its facts is rejected."
+      },
+      "server": {
+        "title": "No server",
+        "body": "The site is static files for GitHub Pages: no database, no API keys, nothing to keep running. The cost is that AI output can only be shown as recordings, so each one is labelled with the model and the date."
+      }
+    },
+    "testsTitle": "Testing",
+    "tests": {
+      "engine": "Engine: Go tests for the deck and scoring, the game rules, the referee, the replay check, the tools, the commentary checker and the MCP server.",
+      "components": "Components: Vitest and Testing Library, run against the real engine compiled to WebAssembly and the real recorded games, never sample data.",
+      "browser": "Browser: Playwright builds the site and checks it as it will be served, at desktop and phone sizes: pages and links, the replay controls, themes, and every source cited on the month pages.",
+      "ci": "GitHub Actions runs all three on every push."
+    },
+    "limitsTitle": "Limits",
+    "limits": {
+      "oneModel": "One model plays every part, including the judge of its own commentary. A judge from another model may catch different mistakes.",
+      "small": "The samples are small: 50 games per character, one recorded match.",
+      "reasons": "Players' and spectators' reasons are shown as they said them and are not fact-checked; some are wrong.",
+      "korean": "The Korean commentary is written by the model and has not been reviewed by a fluent speaker."
+    }
   }
 }

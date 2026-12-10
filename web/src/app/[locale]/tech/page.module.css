@@ -1,0 +1,171 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--space-12) var(--space-8) var(--space-20);
+}
+
+.head,
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.head {
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.lead {
+  max-width: 48rem;
+  color: var(--muted);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+.heading {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.body {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* The short version: three plain sentences, a little larger than the rest. */
+.short {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 52rem;
+  padding-left: var(--space-6);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  list-style: disc;
+}
+
+/* The path from a model's answer to the page, as numbered steps. */
+.flow {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.stepNo {
+  display: inline-grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.stepTitle,
+.cardTitle {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+/* A wide table scrolls on its own on a phone instead of widening the page. */
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.5;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table thead th {
+  background: var(--surface);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.table td {
+  color: var(--muted);
+}
+
+.table td.what {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 52rem;
+  padding-left: var(--space-6);
+  line-height: 1.6;
+  list-style: disc;
+}
+
+@media (max-width: 40rem) {
+  .page {
+    gap: var(--space-12);
+    padding: var(--space-8) var(--space-5) var(--space-16);
+  }
+
+  .table td.what {
+    white-space: normal;
+  }
+}
