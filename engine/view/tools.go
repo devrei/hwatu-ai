@@ -1,4 +1,4 @@
-package agents
+package view
 
 import (
 	"encoding/json"
@@ -8,6 +8,20 @@ import (
 	"hwatu-ai/game"
 	"hwatu-ai/hwatu"
 )
+
+// Tool describes one function a model may call. Parameters is a JSON
+// schema, the same shape OpenAI, Anthropic, Ollama and MCP all use.
+type Tool struct {
+	Type     string       `json:"type"` // always "function"
+	Function ToolFunction `json:"function"`
+}
+
+// ToolFunction is a tool's name, what it does, and its arguments' schema.
+type ToolFunction struct {
+	Name        string         `json:"name"`
+	Description string         `json:"description"`
+	Parameters  map[string]any `json:"parameters"`
+}
 
 // The game tools let an agent work things out before it moves, the way a
 // human player counts cards in their head. Every tool reads only the
@@ -57,7 +71,7 @@ var GameTools = []Tool{
 }
 
 // RunTool runs one of the information tools and returns its result as JSON
-// text; the agent loop and the MCP server both call it. A bad argument is an
+// text; the agent loop, the MCP server and the browser all call it. A bad argument is an
 // error the model is shown, so it can correct itself, like an illegal move.
 func RunTool(name string, args json.RawMessage, v game.View, legal []game.Move) (string, error) {
 	var out any
@@ -98,7 +112,7 @@ func RunTool(name string, args json.RawMessage, v game.View, legal []game.Move) 
 // MoveIndex turns "m3" into 2, or -1 when it names no offered move.
 func MoveIndex(id string, n int) int {
 	for i := range n {
-		if moveID(i) == id {
+		if MoveID(i) == id {
 			return i
 		}
 	}

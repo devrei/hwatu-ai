@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"net/http"
 	"time"
+
+	"hwatu-ai/view"
 )
 
 // Message is one chat turn.
@@ -16,20 +18,6 @@ type Message struct {
 	Content   string     `json:"content"`
 	ToolCalls []ToolCall `json:"tool_calls,omitempty"` // functions the assistant asked to run
 	ToolName  string     `json:"tool_name,omitempty"`  // on a tool message: which function answered
-}
-
-// Tool describes one function the model may call. Parameters is a JSON
-// schema, the same shape OpenAI, Anthropic and Ollama all use.
-type Tool struct {
-	Type     string       `json:"type"` // always "function"
-	Function ToolFunction `json:"function"`
-}
-
-// ToolFunction is a tool's name, what it does, and its arguments' schema.
-type ToolFunction struct {
-	Name        string         `json:"name"`
-	Description string         `json:"description"`
-	Parameters  map[string]any `json:"parameters"`
 }
 
 // ToolCall is the model asking for one function to be run.
@@ -55,7 +43,7 @@ type chatRequest struct {
 	Model    string         `json:"model"`
 	Messages []Message      `json:"messages"`
 	Stream   bool           `json:"stream"`
-	Tools    []Tool         `json:"tools,omitempty"`
+	Tools    []view.Tool    `json:"tools,omitempty"`
 	Format   any            `json:"format,omitempty"` // "json" or a JSON schema
 	Think    any            `json:"think,omitempty"`  // reasoning effort for models that support it
 	Options  map[string]any `json:"options,omitempty"`
@@ -78,7 +66,7 @@ func (o *Ollama) Chat(ctx context.Context, model string, msgs []Message, format,
 // text, or ToolCalls naming functions for the caller to run. The caller runs
 // them, appends the results as "tool" messages and calls again: the model
 // never runs code itself.
-func (o *Ollama) ChatTools(ctx context.Context, model string, msgs []Message, tools []Tool, think any) (Message, error) {
+func (o *Ollama) ChatTools(ctx context.Context, model string, msgs []Message, tools []view.Tool, think any) (Message, error) {
 	return o.send(ctx, chatRequest{Model: model, Messages: msgs, Tools: tools, Think: think})
 }
 

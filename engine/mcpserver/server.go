@@ -3,8 +3,8 @@
 // against a bot and play it.
 //
 // The information tools are the very ones our own agents get through Ollama
-// function calling: the same descriptions (agents.GameTools) and the same
-// code (agents.RunTool). Function calling hands tools to our own agent; MCP
+// function calling: the same descriptions (view.GameTools) and the same
+// code (view.RunTool). Function calling hands tools to our own agent; MCP
 // publishes them in a standard form for any client to use.
 package mcpserver
 
@@ -19,10 +19,10 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"hwatu-ai/agents"
 	"hwatu-ai/arena"
 	"hwatu-ai/game"
 	"hwatu-ai/table"
+	"hwatu-ai/view"
 )
 
 // Instructions are sent to the client when it connects.
@@ -70,9 +70,9 @@ func New(bot arena.Player, save Saver) *mcp.Server {
 	}, s.myTurn)
 
 	// The same tools, and the same code, as our own agents use.
-	for _, t := range agents.GameTools {
+	for _, t := range view.GameTools {
 		tool := &mcp.Tool{Name: t.Function.Name, Description: t.Function.Description, InputSchema: t.Function.Parameters}
-		if t.Function.Name == agents.PlayMove {
+		if t.Function.Name == view.PlayMove {
 			srv.AddTool(tool, s.playMove)
 			continue
 		}
@@ -124,7 +124,7 @@ func (s *Server) newGame(_ context.Context, req *mcp.CallToolRequest) (*mcp.Call
 	s.mu.Lock()
 	s.table, s.pending, s.since = t, nil, time.Now()
 	s.mu.Unlock()
-	return text("New game, seed %d, against %s.\n\n%s\n\n%s", seed, s.bot.Name(), agents.RulesSummary, s.turnText(t)), nil
+	return text("New game, seed %d, against %s.\n\n%s\n\n%s", seed, s.bot.Name(), view.RulesSummary, s.turnText(t)), nil
 }
 
 func (s *Server) myTurn(context.Context, *mcp.CallToolRequest) (*mcp.CallToolResult, error) {
@@ -142,7 +142,7 @@ func (s *Server) lookUp(_ context.Context, req *mcp.CallToolRequest) (*mcp.CallT
 		return refuse("No game yet: call new_game first."), nil
 	}
 	v, legal := t.Turn()
-	out, err := agents.RunTool(req.Params.Name, req.Params.Arguments, v, legal)
+	out, err := view.RunTool(req.Params.Name, req.Params.Arguments, v, legal)
 	use := arena.ToolUse{Name: req.Params.Name, Args: req.Params.Arguments, Result: out}
 	if err != nil {
 		use.Error = err.Error()
@@ -182,7 +182,7 @@ func (s *Server) playMove(ctx context.Context, req *mcp.CallToolRequest) (*mcp.C
 	if t == nil {
 		return refuse("No game yet: call new_game first."), nil
 	}
-	use := arena.ToolUse{Name: agents.PlayMove, Args: req.Params.Arguments}
+	use := arena.ToolUse{Name: view.PlayMove, Args: req.Params.Arguments}
 	var in struct{ Move, Reason string }
 	if err := json.Unmarshal(req.Params.Arguments, &in); err != nil {
 		use.Error = "play_move needs a move id such as m1 and a reason"
@@ -190,7 +190,7 @@ func (s *Server) playMove(ctx context.Context, req *mcp.CallToolRequest) (*mcp.C
 		return refuse("%s", use.Error), nil
 	}
 	_, legal := t.Turn()
-	i := agents.MoveIndex(in.Move, len(legal))
+	i := view.MoveIndex(in.Move, len(legal))
 	if i < 0 {
 		use.Error = fmt.Sprintf("%q is not one of the offered moves; call my_turn to see them", in.Move)
 		s.note(arena.Attempt{Problem: use.Error, Tools: []arena.ToolUse{use}})
@@ -258,7 +258,7 @@ func (s *Server) turnText(t *table.Table) string {
 			winner, r.Points, r.Base, r.Gos, r.PiBak, r.GwangBak, r.GoBak)
 	}
 	v, legal := t.Turn()
-	return agents.Situation(v, legal)
+	return view.Situation(v, legal)
 }
 
 // describe turns one game event into a line, from the outside player's side.

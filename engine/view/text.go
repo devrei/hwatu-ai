@@ -1,4 +1,9 @@
-package agents
+// Package view is what one player knows and can ask about: the situation
+// as text, the legal moves named m1, m2, ..., and the tools that answer
+// questions from the player's own view. Our agents (Ollama function
+// calling), the MCP server and the browser build all share it. It needs no
+// network, so it stays small when compiled to WebAssembly.
+package view
 
 import (
 	"fmt"
@@ -52,8 +57,8 @@ Points from your captured pile: 3 brights = 3 (2 if one is the rain bright), 4 b
 each complete ribbon set (red poem, blue, grass) = 3; 10 junk = 1, +1 each extra (double junk counts 2).
 At 7 points you may stop and win, or go for more points; if you go and the opponent then wins, you pay double.`
 
-// moveID is how a move is named in the prompt: m1, m2, ...
-func moveID(i int) string { return fmt.Sprintf("m%d", i+1) }
+// MoveID is how a move is named to a player: m1, m2, ...
+func MoveID(i int) string { return fmt.Sprintf("m%d", i+1) }
 
 // explain says what a legal move does, using only information the player can see.
 func explain(v game.View, m game.Move) string {
@@ -98,14 +103,7 @@ func Situation(v game.View, legal []game.Move) string {
 	}
 	b.WriteString("\nLegal moves:\n")
 	for i, m := range legal {
-		fmt.Fprintf(&b, "  %s: %s\n", moveID(i), explain(v, m))
+		fmt.Fprintf(&b, "  %s: %s\n", MoveID(i), explain(v, m))
 	}
 	return b.String()
 }
-
-// How the agent is asked to answer: JSON text, or a call to the play_move tool.
-const (
-	jsonReply  = "\nReply with JSON only: {\"move\": \"<one move id from the list>\", \"reason\": \"<one short sentence>\"}"
-	toolsReply = "\nYou may use the tools to count unseen cards, preview a move or check a pile's points. " +
-		"When you have decided, call " + PlayMove + " with one move id from the list and a short reason in character."
-)

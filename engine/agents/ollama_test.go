@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	"hwatu-ai/view"
 )
 
 func TestChatToolsSendsToolsAndReturnsCalls(t *testing.T) {
@@ -21,7 +23,7 @@ func TestChatToolsSendsToolsAndReturnsCalls(t *testing.T) {
 	defer srv.Close()
 	o := &Ollama{BaseURL: srv.URL, HTTP: srv.Client()}
 
-	tools := []Tool{{Type: "function", Function: ToolFunction{Name: "unseen_cards", Description: "d",
+	tools := []view.Tool{{Type: "function", Function: view.ToolFunction{Name: "unseen_cards", Description: "d",
 		Parameters: map[string]any{"type": "object"}}}}
 	reply, err := o.ChatTools(context.Background(), "m", []Message{{Role: "user", Content: "hi"}}, tools, nil)
 	if err != nil {

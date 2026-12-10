@@ -1,4 +1,4 @@
-package agents
+package view
 
 import (
 	"encoding/json"

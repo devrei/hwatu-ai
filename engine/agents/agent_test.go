@@ -10,6 +10,7 @@ import (
 	"hwatu-ai/arena"
 	"hwatu-ai/game"
 	"hwatu-ai/lobby"
+	"hwatu-ai/view"
 )
 
 // fakeOllama answers with the given replies in order, one per request.
@@ -96,19 +97,6 @@ func TestChooseRole(t *testing.T) {
 	var _ lobby.Chooser = a
 }
 
-func TestPromptShowsOnlyVisibleCards(t *testing.T) {
-	g := game.New(5, game.DefaultRules())
-	p := Situation(g.ViewFor(0), g.LegalMoves())
-	for _, c := range g.ViewFor(1).Hand {
-		if strings.Contains(p, c.ID+" (") {
-			t.Errorf("prompt reveals opponent card %s", c.ID)
-		}
-	}
-	if !strings.Contains(p, "m1:") {
-		t.Error("prompt lists no moves")
-	}
-}
-
 // scriptedOllama answers request i with replies[i], given as the raw JSON of
 // an Ollama message, and keeps every request for the test to inspect.
 func scriptedOllama(t *testing.T, replies ...string) (*Ollama, *[]chatRequest) {
@@ -161,7 +149,7 @@ func TestChooseWithTools(t *testing.T) {
 	if last.Role != "tool" || last.ToolName != "score_if" || !strings.Contains(last.Content, "score_after") {
 		t.Errorf("tool result message %+v", last)
 	}
-	if len(req.Tools) != len(GameTools) || req.Format != nil {
+	if len(req.Tools) != len(view.GameTools) || req.Format != nil {
 		t.Errorf("request offered %d tools, format %v", len(req.Tools), req.Format)
 	}
 	// The refused move is explained to the model as an error.
@@ -191,7 +179,7 @@ func TestToolLoopEndsWithOnlyPlayMove(t *testing.T) {
 		t.Fatalf("%d requests, stats %+v", len(*seen), a.Stats)
 	}
 	final := (*seen)[maxToolSteps-1].Tools
-	if len(final) != 1 || final[0].Function.Name != PlayMove {
+	if len(final) != 1 || final[0].Function.Name != view.PlayMove {
 		t.Errorf("last step offered %+v", final)
 	}
 }

@@ -10,6 +10,7 @@ import (
 
 	"hwatu-ai/arena"
 	"hwatu-ai/game"
+	"hwatu-ai/view"
 )
 
 // Stats counts how an agent behaved, for the evaluators.
@@ -34,7 +35,7 @@ type Agent struct {
 	Client   *Ollama
 	Think    any  // reasoning effort, e.g. "low"; nil for models without it
 	Strict   bool // constrain answers to the legal move IDs with a JSON schema
-	Tools    bool // offer GameTools; the model answers by calling play_move
+	Tools    bool // offer view.GameTools; the model answers by calling play_move
 	Attempts int  // tries per decision, including the first
 	Timeout  time.Duration
 	Stats    Stats
@@ -86,7 +87,7 @@ func (a *Agent) Choose(v game.View, legal []game.Move) game.Move {
 	a.Stats.Decisions++
 	ids := make([]string, len(legal)) // m1, m2, ... one ID per legal move
 	for i := range legal {
-		ids[i] = moveID(i)
+		ids[i] = view.MoveID(i)
 	}
 	// "any" is Go's "unknown"/"any" type: it can hold a string or a map.
 	// Plain "json" asks for any valid JSON. Strict mode sends a JSON schema
@@ -106,13 +107,13 @@ func (a *Agent) Choose(v game.View, legal []game.Move) game.Move {
 	// message is this particular situation.
 	if a.Tools {
 		return a.chooseWithTools(v, legal, []Message{
-			{Role: "system", Content: RulesSummary + "\n\n" + a.Persona.Prompt()},
-			{Role: "user", Content: Situation(v, legal) + toolsReply},
+			{Role: "system", Content: view.RulesSummary + "\n\n" + a.Persona.Prompt()},
+			{Role: "user", Content: view.Situation(v, legal) + toolsReply},
 		})
 	}
 	msgs := []Message{
-		{Role: "system", Content: RulesSummary + "\n\n" + a.Persona.Prompt()},
-		{Role: "user", Content: Situation(v, legal) + jsonReply},
+		{Role: "system", Content: view.RulesSummary + "\n\n" + a.Persona.Prompt()},
+		{Role: "user", Content: view.Situation(v, legal) + jsonReply},
 	}
 
 	for attempt := range a.Attempts {
@@ -173,10 +174,10 @@ func (a *Agent) chooseWithTools(v game.View, legal []game.Move, msgs []Message) 
 	if a.Stats.ToolCalls == nil {
 		a.Stats.ToolCalls = map[string]int{}
 	}
-	tools := GameTools
+	tools := view.GameTools
 	for step := range maxToolSteps {
 		if step == maxToolSteps-1 {
-			tools = []Tool{GameTools[len(GameTools)-1]} // play_move only: time to decide
+			tools = []view.Tool{view.GameTools[len(view.GameTools)-1]} // play_move only: time to decide
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), a.Timeout)
 		start := time.Now()
@@ -205,7 +206,7 @@ func (a *Agent) chooseWithTools(v game.View, legal []game.Move, msgs []Message) 
 			att.Problem = "no tool was called"
 			a.last.Attempts = append(a.last.Attempts, att)
 			msgs = append(msgs, Message{Role: "assistant", Content: reply.Content},
-				Message{Role: "user", Content: "Call " + PlayMove + " now with one move id from the list."})
+				Message{Role: "user", Content: "Call " + view.PlayMove + " now with one move id from the list."})
 			continue
 		}
 
@@ -214,12 +215,12 @@ func (a *Agent) chooseWithTools(v game.View, legal []game.Move, msgs []Message) 
 			name, args := call.Function.Name, argsObject(call.Function.Arguments)
 			a.Stats.ToolCalls[name]++
 			use := arena.ToolUse{Name: name, Args: args}
-			if name == PlayMove {
+			if name == view.PlayMove {
 				var ans answer
 				if err := json.Unmarshal(args, &ans); err != nil {
 					a.Stats.BadJSON++
 					use.Error = "the arguments were not a JSON object with move and reason"
-				} else if i := MoveIndex(ans.Move, len(legal)); i < 0 {
+				} else if i := view.MoveIndex(ans.Move, len(legal)); i < 0 {
 					a.Stats.UnknownMove++
 					use.Error = fmt.Sprintf("%q is not one of the offered moves", ans.Move)
 				} else {
@@ -229,7 +230,7 @@ func (a *Agent) chooseWithTools(v game.View, legal []game.Move, msgs []Message) 
 					a.Reasons = append(a.Reasons, ans.Reason)
 					return legal[i]
 				}
-			} else if result, err := RunTool(name, args, v, legal); err != nil {
+			} else if result, err := view.RunTool(name, args, v, legal); err != nil {
 				use.Error = err.Error()
 			} else {
 				use.Result = result
@@ -263,7 +264,7 @@ func textAnswer(text string, n int) (answer, int, bool) {
 	if json.Unmarshal([]byte(text[start:end+1]), &ans) != nil {
 		return answer{}, -1, false
 	}
-	i := MoveIndex(ans.Move, n)
+	i := view.MoveIndex(ans.Move, n)
 	return ans, i, i >= 0
 }
 
@@ -279,3 +280,10 @@ func argsObject(raw json.RawMessage) json.RawMessage {
 	}
 	return raw
 }
+
+// How the agent is asked to answer: JSON text, or a call to the play_move tool.
+const (
+	jsonReply  = "\nReply with JSON only: {\"move\": \"<one move id from the list>\", \"reason\": \"<one short sentence>\"}"
+	toolsReply = "\nYou may use the tools to count unseen cards, preview a move or check a pile's points. " +
+		"When you have decided, call " + view.PlayMove + " with one move id from the list and a short reason in character."
+)
