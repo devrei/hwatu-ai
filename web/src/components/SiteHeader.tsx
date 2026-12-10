@@ -9,7 +9,7 @@ import { LANGUAGES, routing } from "@/i18n/routing";
 
 import styles from "./SiteHeader.module.css";
 
-const THEMES = ["gold", "jade"] as const; // Spotlight Gold is the default
+const THEMES = ["gold", "jade", "paper"] as const; // Spotlight Gold is the default
 type Theme = (typeof THEMES)[number];
 
 // The theme lives on <html data-theme>, set before paint by the layout's
@@ -19,7 +19,10 @@ function subscribe(onChange: () => void) {
   window.addEventListener(EVENT, onChange);
   return () => window.removeEventListener(EVENT, onChange);
 }
-const readTheme = (): Theme => (document.documentElement.dataset.theme === "jade" ? "jade" : "gold");
+const readTheme = (): Theme => {
+  const t = document.documentElement.dataset.theme;
+  return (THEMES as readonly string[]).includes(t ?? "") ? (t as Theme) : "gold";
+};
 
 /** Brand, language picker and theme picker. The theme is kept in this browser. */
 export function SiteHeader() {
