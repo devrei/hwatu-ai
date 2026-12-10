@@ -1,0 +1,86 @@
+// The shape of a replay file written by `go run ./cmd/replay` (format hwatu-replay/1).
+// Field names follow the Go structs' JSON tags.
+
+export type Move = { action: string; card?: string; target?: string };
+
+export type Attempt = { reply: string; problem?: string; ms: number };
+
+export type Decision = {
+  seat: number;
+  eventSeq: number;
+  options: Move[];
+  chosen: Move;
+  legal: boolean;
+  why?: { model: string; reason: string; attempts: Attempt[] };
+};
+
+export type GameEvent = { turn: number; player: number; kind: string; cards?: string[]; score?: number };
+
+export type Frame = {
+  eventSeq: number;
+  turn: number;
+  hands: [string[], string[]];
+  table: string[];
+  piles: [string[], string[]];
+  drawCount: number;
+  scores: [number, number];
+  gos: [number, number];
+  flipped?: string;
+};
+
+export type LobbyChoice = { name: string; asked: string; given: string; reason: string; attempts: number; drafted: boolean };
+
+export type CommentaryLine = {
+  beat: string;
+  en: string;
+  ko: string;
+  eventSeq: number;
+  facts: string[];
+  status: "ok" | "rewritten" | "dropped";
+  problems?: string[];
+};
+
+export type Prediction = { spectator: string; eventSeq: number; winner: string; confidence: number; reason: string };
+
+export type Result = { winner: number; points: number; base: number; gos: number; piBak: boolean; gwangBak: boolean; goBak: boolean };
+
+export type Replay = {
+  format: string;
+  gameId: number;
+  recorded: string;
+  seats: [string, string];
+  result: Result;
+  illegal: [number, number];
+  lobby?: LobbyChoice[];
+  events: GameEvent[];
+  decisions: Decision[];
+  frames: Frame[];
+  commentary?: { commentator: string; model: string; judgeModel?: string; lines: CommentaryLine[] };
+  predictions?: Prediction[];
+};
+
+/** "gogo (v2, gpt-oss:20b)" → "gogo". */
+export function shortName(seat: string): string {
+  const i = seat.indexOf(" (");
+  return i > 0 ? seat.slice(0, i) : seat;
+}
+
+/** "gogo (v2, gpt-oss:20b)" → "gpt-oss:20b". */
+export function modelOf(seat: string): string {
+  const m = seat.match(/, ([^,)]+)\)$/);
+  return m ? m[1] : "";
+}
+
+/** Commentary lines the viewer may show: dropped lines failed the fact check. */
+export function shownLines(r: Replay): CommentaryLine[] {
+  return (r.commentary?.lines ?? []).filter((l) => l.status !== "dropped");
+}
+
+/**
+ * Whether something tied to an event (a commentary line, a prediction) has
+ * happened by this frame. Lines about the result (eventSeq = all events)
+ * appear on the last frame.
+ */
+export function reached(eventSeq: number, frame: Frame, isLast: boolean): boolean {
+  return eventSeq === 0 || eventSeq < frame.eventSeq || isLast;
+}

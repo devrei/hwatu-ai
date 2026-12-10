@@ -1,0 +1,23 @@
+import "server-only";
+
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+import type { Replay } from "./replay";
+
+// Replays are read from the repo's replays/ folder when the site is built,
+// and written into each page: the static site needs no fetch at run time.
+const DIR = path.join(process.cwd(), "..", "replays");
+
+/** File names without ".json", newest first (they start with the date). */
+export function replayIds(): string[] {
+  return readdirSync(DIR)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => f.slice(0, -5))
+    .sort()
+    .reverse();
+}
+
+export function loadReplay(id: string): Replay {
+  return JSON.parse(readFileSync(path.join(DIR, `${id}.json`), "utf8")) as Replay;
+}

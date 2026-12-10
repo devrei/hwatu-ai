@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { cardName, groupPile, parseCard } from "./cards.ts";
+import { modelOf, reached, shortName } from "./replay.ts";
+
+test("card names in English and Korean", () => {
+  assert.equal(cardName("08-animal", "en"), "August animal");
+  assert.equal(cardName("11-double-junk", "ko"), "11월 쌍피");
+  assert.equal(cardName("02-junk-1", "en"), "February junk");
+  assert.deepEqual(parseCard("12-bright"), { month: 12, kind: "bright" });
+});
+
+test("piles are grouped by kind, double junk with junk", () => {
+  const g = groupPile(["01-bright", "02-junk-1", "11-double-junk", "05-ribbon"]);
+  assert.deepEqual(g, { bright: ["01-bright"], animal: [], ribbon: ["05-ribbon"], junk: ["02-junk-1", "11-double-junk"] });
+});
+
+test("seat names and models", () => {
+  assert.equal(shortName("gogo (v2, gpt-oss:20b)"), "gogo");
+  assert.equal(modelOf("gogo (v2, gpt-oss:20b)"), "gpt-oss:20b");
+  assert.equal(shortName("greedy"), "greedy");
+});
+
+test("lines appear once their moment has started, result lines at the end", () => {
+  const frame = { eventSeq: 31 } as Parameters<typeof reached>[1];
+  assert.equal(reached(0, frame, false), true); // before the game
+  assert.equal(reached(30, frame, false), true);
+  assert.equal(reached(31, frame, false), false);
+  assert.equal(reached(65, frame, true), true);
+});
