@@ -126,6 +126,7 @@ export default async function Design({ params }: PageProps<"/[locale]/design">) 
                   <select className={header.select} defaultValue={locale}>
                     <option value="en">English</option>
                     <option value="ko">한국어</option>
+                    <option value="es-MX">Español (México)</option>
                   </select>
                 </label>
                 <label className={header.field}>

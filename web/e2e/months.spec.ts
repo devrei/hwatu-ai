@@ -1,7 +1,7 @@
 import { MONTH_PAGES } from "../src/lib/months";
 import { expect, test } from "./fixtures";
 
-for (const locale of ["en", "ko"]) {
+for (const locale of ["en", "ko", "es-MX"]) {
   for (const month of MONTH_PAGES) {
     test(`month ${month} (${locale}): four cards, every citation resolves`, async ({ page }) => {
       await page.goto(`/${locale}/months/${month}/`);

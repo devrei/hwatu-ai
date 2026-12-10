@@ -37,6 +37,12 @@ describe("MovePanel", () => {
     expect(screen.getByText(/→ 9월 띠/)).toBeTruthy();
   });
 
+  test("in Spanish, the card follows \"la carta\" and the tools are named", () => {
+    renderIn(<MovePanel replay={withTools} step={3} names={names} />, "es-MX");
+    expect(screen.getByText("Juega la carta listón de julio.")).toBeTruthy();
+    expect(screen.getAllByText(/^Usó \d+ herramientas?$/).length).toBeGreaterThan(0);
+  });
+
   test("no tools line when none were used", () => {
     renderIn(<MovePanel replay={load("2026-12-10-gogo-vs-imo")} step={4} names={["gogo", "imo"]} />);
     expect(screen.queryByText(/Used \d+ tools?/)).toBeNull();

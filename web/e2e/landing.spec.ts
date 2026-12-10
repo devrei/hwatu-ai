@@ -73,3 +73,32 @@ test.describe("themes", () => {
     await expect(page.getByLabel("테마")).toHaveValue("white");
   });
 });
+
+test.describe("Mexican Spanish", () => {
+  test("the language picker opens the same page in Spanish", async ({ page }) => {
+    await page.goto("/en/rules/");
+    await page.getByLabel("Language").selectOption("es-MX");
+    await expect(page).toHaveURL(/\/es-MX\/rules\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cómo jugar Go-Stop");
+    await expect(page.getByRole("navigation").getByRole("link", { name: "Partidas" })).toBeVisible();
+  });
+
+  test("a replay shows the recorded commentary in English, marked as English", async ({ page }) => {
+    await page.goto("/es-MX/replays/2026-12-10-gogo-vs-imo/");
+    await expect(page.getByText("Mostrar la línea en coreano")).toBeVisible();
+    await page.getByRole("button", { name: "Final" }).click();
+    const panel = page.locator("section").filter({ has: page.getByRole("heading", { name: "Comentarios" }) });
+    await expect(panel.locator('span[lang="en"]').first()).toBeVisible();
+    await expect(panel.locator('span[lang="ko"]').first()).toBeVisible();
+  });
+
+  test("no page scrolls sideways on a narrow phone", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    for (const path of ["/es-MX/", "/es-MX/rules/", "/es-MX/how/", "/es-MX/tech/", "/es-MX/design/", "/es-MX/months/"]) {
+      await page.goto(path);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(wide, path).toBeLessThanOrEqual(0);
+    }
+  });
+});

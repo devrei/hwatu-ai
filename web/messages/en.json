@@ -611,8 +611,8 @@
       },
       "languages": {
         "part": "Languages",
-        "what": "next-intl: English and Korean",
-        "why": "Every string lives in a message file, and every page exists in both languages."
+        "what": "next-intl: English, Korean and Mexican Spanish",
+        "why": "Every string lives in a message file, and every page exists in all three languages."
       },
       "styling": {
         "part": "Styling",
@@ -659,7 +659,8 @@
       "oneModel": "One model plays every part, including the judge of its own commentary. A judge from another model may catch different mistakes.",
       "small": "The samples are small: 50 games per character, one recorded match.",
       "reasons": "Players' and spectators' reasons are shown as they said them and are not fact-checked; some are wrong.",
-      "korean": "The Korean commentary is written by the model and has not been reviewed by a fluent speaker."
+      "korean": "The Korean commentary is written by the model and has not been reviewed by a fluent speaker.",
+      "spanish": "The Spanish pages were translated by the model and have not been reviewed by a fluent speaker. The commentary and the players' reasons were recorded in English and Korean only, so the Spanish pages show them in English."
     }
   },
   "design": {

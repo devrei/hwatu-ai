@@ -1,0 +1,821 @@
+{
+  "meta": {
+    "title": "Hwatu Arena",
+    "description": "Agentes de IA juegan Go-Stop, lo comentan en inglés y coreano y pronostican quién gana. Cada jugada y cada línea es una ejecución grabada de un modelo real."
+  },
+  "header": {
+    "title": "Hwatu Arena",
+    "language": "Idioma",
+    "theme": "Tema",
+    "gold": "Dorado de escenario",
+    "jade": "Jade de medianoche",
+    "rules": "Cómo jugar",
+    "cards": "Cartas",
+    "games": "Partidas",
+    "how": "Cómo funciona",
+    "white": "Blanco limpio"
+  },
+  "home": {
+    "kicker": "Go-Stop (고스톱), el juego de cartas coreano",
+    "heading": "Mira a agentes de IA jugar Go-Stop",
+    "watch": "Ver una partida grabada",
+    "learn": "Aprender a jugar",
+    "demoTitle": "Una partida grabada",
+    "demoLead": "Recorre una partida entera, una decisión a la vez. Las razones de los jugadores, los comentarios y los pronósticos son lo que dijo el modelo, comprobado contra la partida. Los comentarios y las razones se grabaron en inglés y coreano.",
+    "lead": "Un modelo, siete personalidades. Cada una elige jugar, comentar u observar. Cada jugada, línea y pronóstico aquí es una ejecución grabada, comprobada contra la partida."
+  },
+  "games": {
+    "title": "Partidas grabadas",
+    "lead": "Cada partida de esta página la jugaron agentes de IA y quedó grabada. Abre una para recorrerla jugada por jugada.",
+    "open": "Ver la repetición",
+    "vs": "{a} contra {b}",
+    "won": "{winner} ganó {points, plural, one {# punto} other {# puntos}}"
+  },
+  "how": {
+    "title": "Cómo funciona",
+    "lead": "Lo que corre detrás de cada partida, de las jugadas a los comentarios.",
+    "parts": {
+      "tools": {
+        "title": "Herramientas (llamadas a funciones)",
+        "body": "Antes de jugar, un jugador puede hacerle preguntas al motor: qué cartas faltan por salir, cuánto sumaría una jugada. El modelo nunca ejecuta código. Pregunta, y el programa responde desde lo que ese jugador puede ver de la partida."
+      },
+      "mcp": {
+        "title": "MCP",
+        "body": "Las mismas herramientas se publican con el Model Context Protocol, así que cualquier cliente MCP puede sentarse a jugar contra un bot. Una partida terminada se comprueba y se guarda como cualquier otra."
+      },
+      "commentary": {
+        "title": "Comentarios comprobados",
+        "body": "Un comentarista escribe cada línea en inglés y en coreano. El código revisa cada número y cada término del juego, y luego un modelo juez lee la línea contra los hechos. Una línea que no pasa se reescribe una vez, o se descarta."
+      },
+      "forecasts": {
+        "title": "Pronósticos",
+        "body": "Los espectadores dicen quién va a ganar y qué tan seguros están, antes de la partida y después de cada go. Cuando se sabe el resultado, cada pronóstico se califica con la puntuación de Brier."
+      },
+      "engine": {
+        "title": "Un solo motor en todas partes",
+        "body": "Un motor escrito en Go corre las partidas y el servidor MCP y, compilado a WebAssembly, las reglas interactivas en este navegador. Cada partida publicada se vuelve a jugar con él antes de escribirse."
+      }
+    }
+  },
+  "replay": {
+    "back": "Todas las partidas",
+    "recorded": "Ejecución grabada · {model} · {date}",
+    "step": "Jugada {n} de {total}",
+    "start": "Inicio",
+    "prev": "Jugada anterior",
+    "next": "Jugada siguiente",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "end": "Final",
+    "keys": "Teclas: ← → avanzan o retroceden, la barra espaciadora reproduce o pausa.",
+    "table": "Mesa",
+    "draw": "{n} en el mazo",
+    "hand": "Mano de {name}",
+    "pile": "Cartas capturadas de {name}",
+    "points": "{n, plural, one {# punto} other {# puntos}}",
+    "gos": "Go ×{n}",
+    "turn": "le toca",
+    "flipped": "Volteada, esperando una elección",
+    "kinds": {
+      "bright": "Brillantes",
+      "animal": "Animales",
+      "ribbon": "Listones",
+      "junk": "Basura"
+    },
+    "none": "ninguna",
+    "fullPage": "Abrir la página completa",
+    "keysEmbedded": "Primero haz clic en el reproductor; luego: ← → avanzan o retroceden, la barra espaciadora reproduce o pausa.",
+    "speed": "Velocidad"
+  },
+  "move": {
+    "title": "La jugada",
+    "opening": "Se reparten las cartas. {first} juega primero.",
+    "play": "{name} juega la carta {card}.",
+    "playOn": "{name} juega la carta {card} sobre la carta {target}.",
+    "take": "{name} toma la carta {target}.",
+    "go": "¡{name} declara go!",
+    "stop": "{name} declara stop.",
+    "forced": "Solo había una jugada posible, así que no se le preguntó al modelo.",
+    "said": "{name} dijo (en inglés):",
+    "tries": "{n, plural, one {La primera respuesta fue rechazada} other {Las primeras # respuestas fueron rechazadas}} por el árbitro.",
+    "illegal": "El árbitro rechazó esta jugada y en su lugar hizo la primera jugada válida.",
+    "time": "Pensó {s} s",
+    "tools": {
+      "used": "{n, plural, one {Usó 1 herramienta} other {Usó # herramientas}}",
+      "scoreIf": "Puntos si juega: {move}",
+      "scoreIfAnswer": "Captura {cards}. {now} puntos ahora, {after} después (antes de voltear).",
+      "scoreIfNothing": "No captura nada. {now} puntos ahora, {after} después (antes de voltear).",
+      "unseen": "Cartas que no han salido: {month}",
+      "unseenNone": "Ninguna: ya salieron las cuatro.",
+      "other": "Preguntó: {name}",
+      "go": "go",
+      "stop": "stop"
+    },
+    "view": {
+      "label": "Vista",
+      "chat": "Chat",
+      "move": "Esta jugada"
+    },
+    "chat": {
+      "play": "Juega la carta {card}.",
+      "playOn": "Juega la carta {card} sobre la carta {target}.",
+      "take": "Toma la carta {target}.",
+      "go": "¡Declara go!",
+      "stop": "Declara stop."
+    }
+  },
+  "commentary": {
+    "title": "Comentarios",
+    "by": "{name}, comentarista",
+    "checked": "Cada línea se comprueba contra la partida: los números y los hechos, con código; el sentido, con un modelo juez ({judge}). Los comentarios se grabaron en inglés y coreano.",
+    "korean": "Mostrar la línea en coreano",
+    "waiting": "Los comentarios empiezan con el primer gran momento.",
+    "rewritten": "reescrita después de no pasar la revisión"
+  },
+  "predictions": {
+    "title": "Pronósticos",
+    "note": "Los espectadores dicen quién va a ganar, antes de la partida y después de cada go. Al final se califica qué tan acertados fueron.",
+    "at0": "Antes de la partida",
+    "atGo": "Después del go en el turno {turn}",
+    "pick": "{winner}, {pct}% de seguridad",
+    "none": "sin respuesta válida"
+  },
+  "result": {
+    "won": "{winner} gana y {loser} paga {points, plural, one {# punto} other {# puntos}}.",
+    "base": "{base, plural, one {# punto} other {# puntos}} en las cartas capturadas",
+    "goBak": "Go-bak (고박): {loser} declaró go y perdió, así que el pago se duplica.",
+    "piBak": "Pi-bak (피박): {loser} tenía muy pocas cartas de basura; el pago se duplica.",
+    "gwangBak": "Gwang-bak (광박): {loser} no tenía brillantes; el pago se duplica.",
+    "nagari": "Nagari (나가리): se acabaron las cartas y nadie gana."
+  },
+  "lobby": {
+    "title": "La sala",
+    "note": "Antes de la partida, cada agente eligió su propio papel.",
+    "player": "jugador",
+    "commentator": "comentarista",
+    "spectator": "espectador"
+  },
+  "rules": {
+    "title": "Cómo jugar Go-Stop",
+    "intro": "El Go-Stop (고스톱) se juega con hwatu (화투), las cartas de flores coreanas. La arena juega su versión para dos personas, el Matgo (맞고). Todo lo que hay en esta página corre en tu navegador con el mismo motor que usan los jugadores de IA.",
+    "deck": {
+      "title": "La baraja",
+      "lead": "Hay 48 cartas: un palo de 4 por cada mes, y cada mes tiene su propia flor. Capturas cartas juntando meses, y lo que capturas decide tu puntaje, así que importa de qué tipo es cada carta.",
+      "loading": "Cargando el motor…",
+      "failed": "El motor no pudo cargarse en este navegador.",
+      "filter": "Mostrar un tipo",
+      "pick": "Elige una carta para ver cuánto vale.",
+      "month": "Mes {n}",
+      "kinds": {
+        "all": "Todas",
+        "bright": "Brillantes",
+        "animal": "Animales",
+        "ribbon": "Listones",
+        "junk": "Basura"
+      },
+      "flowers": {
+        "1": "pino",
+        "2": "ciruelo",
+        "3": "cerezo",
+        "4": "trébol negro",
+        "5": "orquídea",
+        "6": "peonía",
+        "7": "trébol rojo",
+        "8": "pampa",
+        "9": "crisantemo",
+        "10": "arce",
+        "11": "paulonia",
+        "12": "lluvia"
+      },
+      "sets": {
+        "redpoem": "poema rojo",
+        "blue": "azul",
+        "grass": "hierba"
+      },
+      "about": {
+        "bright": "Un brillante (광), el tipo más raro: solo hay 5. Tres brillantes valen 3, cuatro valen 4 y los cinco valen 15.",
+        "animal": "Un animal (열끗). Cinco animales valen 1 punto, y cada uno de ahí en adelante suma 1.",
+        "ribbon": "Un listón (띠). Cinco listones valen 1 punto, y cada uno de ahí en adelante suma 1.",
+        "junk": "Basura (피), el tipo más común. Diez cartas de basura valen 1 punto, y cada una de ahí en adelante suma 1.",
+        "double-junk": "Basura doble (쌍피): cuenta como dos cartas de basura.",
+        "rain": "El brillante de la lluvia (비광) es más débil: tres brillantes que lo incluyan valen 2, no 3.",
+        "bird": "Una de las tres cartas de pájaros del godori (고도리). Captura las tres para sumar 5 puntos más.",
+        "swing": "Este animal de septiembre puede contar como basura doble, lo que sume más.",
+        "set": "Parte del juego de listones {set}: captura los tres para sumar 3 puntos más."
+      },
+      "allMonths": "Ver los doce meses"
+    },
+    "matching": {
+      "title": "Juntar meses",
+      "lead": "En tu turno juegas una carta de tu mano. Señala una carta para ver qué cartas de la mesa son de su mes, y luego juégala: es una partida real contra el bot codicioso, y el motor te muestra cada paso.",
+      "loading": "Cargando el motor…",
+      "failed": "El motor no pudo cargarse en este navegador.",
+      "rule": {
+        "none": "Ninguna carta de ese mes en la mesa: tu carta se queda en la mesa.",
+        "one": "Una: capturas las dos cartas.",
+        "two": "Dos: eliges cuál te llevas.",
+        "three": "Tres: capturas las cuatro.",
+        "flip": "Luego se voltea la carta de arriba del mazo, y se junta de la misma manera."
+      },
+      "table": "Mesa",
+      "drawLeft": "{n, plural, one {Queda # carta en el mazo} other {Quedan # cartas en el mazo}}",
+      "hand": "Tu mano",
+      "flipped": "volteada",
+      "chooseTarget": "Dos cartas de la mesa juntan con tu {card}: elige cuál te llevas.",
+      "chooseFlip": "La carta volteada junta con dos cartas de la mesa: elige cuál se lleva.",
+      "go": "Go",
+      "stop": "Stop",
+      "happened": "Lo que pasó",
+      "start": "Juega una carta de tu mano.",
+      "you": "Tú",
+      "them": "El rival",
+      "score": "Puntaje: tú {me}, el rival {them}",
+      "over": "{side, select, you {Ganaste} other {El rival ganó}} {points, plural, one {# punto} other {# puntos}}.",
+      "again": "Repartir de nuevo",
+      "steps": {
+        "play": "{side, select, you {Jugaste} other {El rival jugó}}: {cards}.",
+        "playStays": "{side, select, you {Jugaste} other {El rival jugó}}: {cards}. Ninguna carta de la mesa juntó, así que se queda en la mesa.",
+        "flip": "{side, select, you {Volteaste} other {El rival volteó}} del mazo: {cards}.",
+        "flipStays": "{side, select, you {Volteaste} other {El rival volteó}} del mazo: {cards}. Ninguna carta de la mesa juntó, así que se queda ahí.",
+        "flipChoice": "{side, select, you {Volteaste} other {El rival volteó}}: {cards}, que junta con dos cartas de la mesa.",
+        "capture": "{side, select, you {Capturaste} other {El rival capturó}}: {cards}.",
+        "jjok": "Jjok (쪽): la carta volteada juntó con la que se acababa de jugar, así que se capturan las dos.",
+        "ppeok": "Ppeok (뻑): la carta volteada juntó con el par que se acababa de formar, así que las tres se quedan en la mesa hasta que alguien juegue la cuarta.",
+        "ttadak": "Ttadak (따닥): la carta jugada y la volteada juntaron las dos, así que se capturan las cuatro cartas del mes.",
+        "ppeokTaken": "{side, select, you {Te llevaste} other {El rival se llevó}} un montón de ppeok con su cuarta carta.",
+        "sseul": "Barrida (쓸): {side, select, you {dejaste} other {el rival dejó}} la mesa vacía.",
+        "steal": "{side, select, you {Tomaste} other {El rival tomó}} del montón del otro jugador: {cards}.",
+        "go": "{side, select, you {Declaraste} other {El rival declaró}} go con {score, plural, one {# punto} other {# puntos}}.",
+        "stop": "{side, select, you {Te plantaste} other {El rival se plantó}} con {score, plural, one {# punto} other {# puntos}}.",
+        "nagari": "Se acabaron las cartas: nagari (나가리), nadie gana."
+      }
+    },
+    "points": {
+      "title": "Puntos",
+      "lead": "Solo cuentan las cartas que has capturado. Toca cartas para armar un montón capturado, o prueba uno de los montones clásicos, y el motor lo califica. Llegar a 7 puntos te deja plantarte y ganar.",
+      "loading": "Cargando el motor…",
+      "failed": "El motor no pudo cargarse en este navegador.",
+      "presetsLabel": "Montones de ejemplo",
+      "presets": {
+        "brights": "Tres brillantes",
+        "rain": "Tres con el brillante de la lluvia",
+        "godori": "Pájaros del godori",
+        "redPoem": "Listones del poema rojo",
+        "junk": "Diez de basura",
+        "swing": "Animal de septiembre como basura"
+      },
+      "clear": "Vaciar",
+      "groups": {
+        "bright": "Brillantes",
+        "animal": "Animales",
+        "ribbon": "Listones",
+        "junk": "Basura"
+      },
+      "picked": "{n} en el montón",
+      "rows": {
+        "brights": {
+          "name": "Brillantes",
+          "rule": "3 = 3 (2 con el brillante de la lluvia), 4 = 4, 5 = 15"
+        },
+        "animals": {
+          "name": "Animales",
+          "rule": "5 = 1, luego +1 cada uno"
+        },
+        "ribbons": {
+          "name": "Listones",
+          "rule": "5 = 1, luego +1 cada uno"
+        },
+        "junk": {
+          "name": "Basura",
+          "rule": "10 = 1, luego +1 cada una; la basura doble cuenta 2"
+        },
+        "godori": {
+          "name": "Godori",
+          "rule": "los 3 pájaros = 5"
+        },
+        "redPoem": {
+          "name": "Poema rojo",
+          "rule": "los 3 = 3"
+        },
+        "blue": {
+          "name": "Azul",
+          "rule": "los 3 = 3"
+        },
+        "grass": {
+          "name": "Hierba",
+          "rule": "los 3 = 3"
+        }
+      },
+      "total": "Total",
+      "swing": {
+        "junk": "Aquí el animal de septiembre cuenta como basura doble, porque así suma más.",
+        "animal": "Aquí el animal de septiembre cuenta como animal, porque así suma lo mismo o más."
+      },
+      "meter": "{total} de los 7 puntos que se necesitan para plantarse",
+      "toGo": "{n, plural, one {Falta # punto} other {Faltan # puntos}} para llegar a 7.",
+      "canStop": "7 o más: en una partida ya podrías plantarte y ganar, o declarar go para ir por más."
+    }
+  },
+  "footer": {
+    "recorded": "Cada jugada, línea y pronóstico de este sitio es una ejecución grabada de un modelo real, marcada con el modelo y la fecha. Nada es simulado.",
+    "cards": "Las ilustraciones de las cartas se generaron para este proyecto.",
+    "licence": "El código y las imágenes tienen licencia MIT.",
+    "tech": "Detalles técnicos",
+    "design": "Sistema de diseño",
+    "about": "Sobre este sitio"
+  },
+  "months": {
+    "back": "Todos los meses",
+    "indexTitle": "Los doce meses",
+    "indexLead": "Cada mes tiene su propia flor y cuatro cartas. Abre un mes para ver cuánto cuenta cada carta y de dónde vienen sus dibujos.",
+    "eyebrow": "Mes {n}",
+    "cardsTitle": "Las cuatro cartas",
+    "historyTitle": "De dónde viene la baraja",
+    "sourcesTitle": "Fuentes",
+    "checked": "Cada fuente se consultó el {date}. Nuestras cartas se dibujaron para este proyecto; donde difieren de una baraja tradicional, el texto lo dice. Las fuentes están en inglés o coreano.",
+    "cite": "Fuente {n}",
+    "counts": "Cuenta como",
+    "link": "Más sobre {month}: las cartas y su historia",
+    "1": {
+      "name": "Enero",
+      "flower": "Pino",
+      "korean": "송학 (松鶴), “pino y grulla”",
+      "lead": "Enero es el mes del pino. En coreano se llama 송학 (松鶴), “pino y grulla”, por su carta brillante.",
+      "cards": {
+        "bright": "Una grulla de corona roja está de pie entre ramas de pino, bajo un gran sol rojo. La marca 光 en la esquina la hace brillante.",
+        "ribbon": "Un listón rojo cuelga de una rama de pino. Con los listones rojos de febrero y marzo completa el 홍단 (hongdan), que vale 3 puntos más.",
+        "junk": "Ramas de pino sobre una colina, en un cielo rojo, y nada más. Enero tiene dos de estas."
+      },
+      "story": {
+        "p1": "El pino, la grulla y el sol son tres de los 십장생 (sipjangsaeng), los diez símbolos de la longevidad en el arte coreano. En el periodo Joseon se pintaban en ropa, muebles, cerámica y pintura popular, y se pensaba que el pino y la grulla representaban la larga vida misma. La baraja llegó de Japón, así que esta es una manera coreana de leer la carta, no un registro de por qué se dibujó así.",
+        "p2": "En el hanafuda japonés, el listón de enero lleva las palabras あかよろし (akayoroshi). Las barajas coreanas cambiaron lo escrito en los listones por un texto en coreano que nombra el juego, así que el listón coreano de enero dice 홍단. Nuestro listón tiene trazos de pincel sin palabras."
+      },
+      "storyTitle": "El pino, la grulla y el sol"
+    },
+    "history": {
+      "p1": "Los comerciantes portugueses llevaron los naipes a Japón en el siglo XVI. Los jugadores japoneses hicieron su propia baraja a partir de ellos: el hanafuda (花札), “cartas de flores”, con doce palos, uno por cada mes.",
+      "p2": "El hanafuda llegó a Corea al final de la dinastía Joseon o después de que empezó el dominio japonés; la versión más aceptada es que comerciantes japoneses lo difundieron por los puertos a finales del siglo XIX. En Corea se llama 화투 (花鬪), “batalla de flores”.",
+      "p3": "Como se sentía japonés, poca gente lo jugaba al final del periodo colonial y durante algunos años después de la liberación. Volvió poco a poco y hoy es uno de los juegos más jugados en Corea. Las cartas tomaron su diseño coreano actual en la década de 1950."
+    },
+    "nav": "Otros meses",
+    "prev": "Mes anterior",
+    "next": "Mes siguiente",
+    "2": {
+      "name": "Febrero",
+      "flower": "Flor de ciruelo",
+      "korean": "매조 (梅鳥), “ciruelo y pájaro”",
+      "lead": "Febrero es el mes de la flor de ciruelo. Su nombre coreano, 매조 (梅鳥), significa “ciruelo y pájaro”, por su carta de animal.",
+      "storyTitle": "El ciruelo y los cinco pájaros",
+      "cards": {
+        "animal": "Un pequeño ruiseñor verde está posado en una rama de ciruelo en flor roja. Es una de las tres cartas de pájaros.",
+        "ribbon": "Un listón rojo cuelga entre las flores de ciruelo: el segundo de los tres listones rojos del 홍단 (hongdan).",
+        "junk": "Una rama de ciruelo en flor en un cielo negro, y nada más. Febrero tiene dos de estas."
+      },
+      "story": {
+        "p1": "El ciruelo es uno de los 사군자 (sagunja), los “cuatro caballeros” de la pintura a tinta de Asia oriental, junto con la orquídea, el crisantemo y el bambú. Cada uno representa una virtud de la persona culta; el ciruelo, la de desafiar el frío del principio de la primavera para florecer antes que nada.",
+        "p2": "El pájaro es un ruiseñor japonés de los arbustos (섬휘파람새). En el hanafuda, el listón de febrero lleva las mismas palabras que el de enero, あかよろし (akayoroshi); en una baraja coreana los dos dicen 홍단.",
+        "p3": "Tener las tres cartas de pájaros (febrero, abril y agosto) suma el 고도리 (godori), 5 puntos. Entre las tres muestran cinco pájaros: en nuestras cartas, este ruiseñor, un cuclillo y tres gansos. El nombre viene del japonés 五鳥 (gotori), “cinco pájaros”."
+      }
+    },
+    "3": {
+      "name": "Marzo",
+      "flower": "Flor de cerezo",
+      "korean": "벚꽃, “flor de cerezo”",
+      "lead": "Marzo es el mes de la flor de cerezo, 벚꽃. Es uno de los cinco meses que tienen un brillante.",
+      "storyTitle": "La cortina y Yoshino",
+      "cards": {
+        "bright": "Flores de cerezo sobre una cortina estampada. La marca 光 en la esquina la hace brillante.",
+        "ribbon": "Un listón rojo cuelga entre las flores de cerezo. Es el último de los tres listones rojos: con los de enero y febrero forma el 홍단 (hongdan), que vale 3 puntos más.",
+        "junk": "Flores de cerezo en un cielo negro, y nada más. Marzo tiene dos de estas."
+      },
+      "story": {
+        "p1": "La cortina de la carta brillante es un 만마쿠 (幔幕), una tela larga que se cuelga alrededor del lugar de una ceremonia o una reunión.",
+        "p2": "En el hanafuda, el listón de marzo dice みよしの (mi-Yoshino), “la hermosa Yoshino”: Yoshino, en Nara, es famosa por sus cerezos. En una baraja coreana dice 홍단, como los otros dos listones rojos. Nuestro listón tiene trazos de pincel sin palabras."
+      }
+    },
+    "4": {
+      "name": "Abril",
+      "flower": "Trébol de arbusto negro",
+      "korean": "흑싸리, “trébol de arbusto negro”",
+      "lead": "Abril se llama 흑싸리, “trébol de arbusto negro”. En una carta tradicional la planta es en realidad una glicina.",
+      "storyTitle": "Una glicina llamada trébol de arbusto",
+      "cards": {
+        "animal": "Un cuclillo vuela junto a una delgada luna creciente, sobre hojas que cuelgan. Es una de las tres cartas de pájaros del 고도리 (godori).",
+        "ribbon": "Un listón rojo liso, sin nada escrito, cuelga entre las hojas. Con los de mayo y julio forma el 초단 (chodan), que vale 3 puntos más.",
+        "junk": "Hojas que cuelgan en un cielo negro, y nada más. Abril tiene dos de estas."
+      },
+      "story": {
+        "p1": "En el hanafuda japonés, la planta de abril es la glicina (藤), con sus ramas colgando. En Corea suele llamarse 흑싸리, “trébol de arbusto negro”, porque se parece al trébol de arbusto rojo de julio (홍싸리) y se dibuja en negro. Nuestras cartas se dibujaron a partir del nombre coreano: hojas que cuelgan, en verde y no en negro, sin los largos racimos de flores de la glicina.",
+        "p2": "El pájaro de la carta de animal es un cuclillo chico (두견새).",
+        "p3": "Los listones de abril, mayo y julio no llevan nada escrito. Juntos forman el 초단 (chodan), el tercer juego de listones después del 홍단 y el 청단, y como ellos vale 3 puntos. El listón de diciembre tampoco lleva nada escrito; la mayoría de las reglas, y este sitio, lo dejan fuera del 초단, aunque en algunas regiones sí cuenta."
+      }
+    },
+    "5": {
+      "name": "Mayo",
+      "flower": "Orquídea",
+      "korean": "난초 (蘭草), “orquídea”",
+      "lead": "Mayo se llama 난초, “orquídea”. En una carta tradicional la flor es en realidad un iris.",
+      "storyTitle": "Un iris llamado orquídea",
+      "cards": {
+        "animal": "Flores moradas y hojas largas junto a un puentecito de tablas de madera. Cuenta como carta de animal, aunque no muestra ningún animal.",
+        "ribbon": "Un listón rojo liso entre las flores: el segundo de los tres listones del 초단 (chodan).",
+        "junk": "Flores moradas y hojas largas, y nada más. Mayo tiene dos de estas."
+      },
+      "story": {
+        "p1": "En el hanafuda japonés, la flor de mayo es un iris (菖蒲, 창포). La baraja coreana la llama 난초, orquídea, y nuestras cartas se dibujaron a partir del nombre coreano, así que muestran orquídeas.",
+        "p2": "El puente de la carta de animal es un 야쓰하시 (八橋): tablas puestas en zigzag sobre un estanque, como en los jardines japoneses. El nuestro es un puente de tablas más sencillo.",
+        "p3": "La orquídea es uno de los 사군자 (sagunja), los “cuatro caballeros” de la pintura a tinta, apreciada porque desde lo hondo de las montañas esparce un aroma tenue que llega lejos. Las fuentes no dicen si por eso la baraja coreana tomó ese nombre."
+      }
+    },
+    "6": {
+      "name": "Junio",
+      "flower": "Peonía",
+      "korean": "모란 (牡丹), “peonía”",
+      "lead": "Junio es el mes de la peonía, 모란. Tiene el primero de los tres listones azules.",
+      "storyTitle": "La reina de las flores",
+      "cards": {
+        "animal": "Dos mariposas sobre grandes peonías rojas. Cuenta como carta de animal.",
+        "ribbon": "Un listón azul serpentea entre las peonías. Con los de septiembre y octubre forma el 청단 (cheongdan), que vale 3 puntos más.",
+        "junk": "Peonías rojas y hojas, y nada más. Junio tiene dos de estas."
+      },
+      "story": {
+        "p1": "El mes se llama 모란, con los mismos caracteres que el nombre japonés, 牡丹 (botan). En el Go-Stop también se le dice 목단. La carta de animal muestra dos mariposas.",
+        "p2": "En Corea la peonía representaba la riqueza y el honor (부귀영화), y se le llamaba la reina de las flores (화중왕, 花中王). Las familias querían un biombo o un álbum de peonías, y en las bodas se usaban a menudo biombos de peonías de colores vivos.",
+        "p3": "Tres listones son azules y dicen 청단 en una baraja coreana: junio, septiembre y octubre. Como los otros dos juegos de listones, los tres juntos valen 3 puntos."
+      }
+    },
+    "7": {
+      "name": "Julio",
+      "flower": "Trébol de arbusto rojo",
+      "korean": "홍싸리 (紅싸리), “trébol de arbusto rojo”",
+      "lead": "Julio es el mes del trébol de arbusto. En Corea se llama 홍싸리, “trébol de arbusto rojo”.",
+      "storyTitle": "El jabalí en el trébol de arbusto",
+      "cards": {
+        "animal": "Un jabalí camina bajo ramas de trébol de arbusto rojo. Cuenta como carta de animal.",
+        "ribbon": "Un listón rojo liso, sin nada escrito, entre el trébol de arbusto: el último de los tres listones del 초단 (chodan).",
+        "junk": "Trébol de arbusto rojo y hojas verdes, y nada más. Julio tiene dos de estas."
+      },
+      "story": {
+        "p1": "Este es el trébol de arbusto que le da nombre a la carta de abril. Se llama 홍싸리, trébol de arbusto rojo, para distinguirlo del 흑싸리 de abril, el negro. La carta de animal muestra un jabalí.",
+        "p2": "A mediados del periodo Edo las flores de estas cartas eran bastante pálidas; después se dibujaron más oscuras."
+      }
+    },
+    "8": {
+      "name": "Agosto",
+      "flower": "Hierba de la pampa",
+      "korean": "공산 (空山), “montaña vacía”",
+      "lead": "Agosto se llama 공산 (空山), “montaña vacía”: una colina de hierba de la pampa bajo la luna llena. Es el primer mes con brillante desde marzo, y no tiene listón.",
+      "storyTitle": "La luna sobre la montaña vacía",
+      "cards": {
+        "bright": "Una gran luna llena en un cielo rojo, sobre hierba de la pampa y una colina negra. La marca 光 la hace brillante.",
+        "animal": "Tres gansos salvajes vuelan sobre la hierba de la pampa. Sus tres pájaros la hacen la más rica de las cartas de pájaros del 고도리 (godori).",
+        "junk": "Hierba de la pampa sobre una colina negra, en un cielo rojo, y nada más. Agosto tiene dos de estas."
+      },
+      "story": {
+        "p1": "El nombre coreano es 공산, también 공산명월 (空山明月), “montaña vacía, luna brillante”; el nombre japonés es susuki, la hierba misma. La colina de hierba tenía antes su propio dibujo; en las barajas coreanas se pinta toda de negro. El brillante muestra la luna; la carta de animal, tres gansos.",
+        "p2": "Se dice que en las primeras cartas el cielo nocturno rojo era liso o azul claro. Desde el periodo Edo los tres gansos vuelan con la forma de la letra く; los nuestros vuelan en línea recta.",
+        "p3": "En las barajas coreanas el logotipo del fabricante suele ir sobre la luna llena. Nuestra luna es dorada y lisa."
+      }
+    },
+    "9": {
+      "name": "Septiembre",
+      "flower": "Crisantemo",
+      "korean": "국진 (菊-), “crisantemo”",
+      "lead": "Septiembre es el mes del crisantemo. Su nombre coreano habitual es 국진; también se le dice 국준.",
+      "storyTitle": "La copa de la larga vida",
+      "cards": {
+        "animal": "Una copa roja de sake marcada con 壽, entre crisantemos amarillos.",
+        "ribbon": "Un listón azul entre los crisantemos: el segundo de los tres listones del 청단 (cheongdan).",
+        "junk": "Crisantemos amarillos, y nada más. Septiembre tiene dos de estas."
+      },
+      "story": {
+        "p1": "La copa de la carta de animal está marcada con 壽, “larga vida”. Viene de la costumbre de beber vino de crisantemo en el noveno mes.",
+        "p2": "En el Go-Stop esta carta puede usarse como basura doble en lugar de animal. Las barajas coreanas tratan tres cartas como 쌍피, basura doble, que vale por dos cartas de basura: esta copa, la carta de basura de otro color de noviembre y la carta del relámpago de diciembre. Con algunas reglas cuentan como basura común.",
+        "p3": "El crisantemo es uno de los 사군자 (sagunja), los “cuatro caballeros” de la pintura a tinta, admirado porque florece tarde en el otoño, aguantando los primeros fríos."
+      }
+    },
+    "10": {
+      "name": "Octubre",
+      "flower": "Arce",
+      "korean": "단풍 (丹楓), “arce de otoño”",
+      "lead": "Octubre es el mes del arce, 단풍. Tiene el último de los tres listones azules.",
+      "storyTitle": "El venado bajo los arces",
+      "cards": {
+        "animal": "Un venado está de pie entre hojas rojas de arce, mirando hacia atrás. Cuenta como carta de animal.",
+        "ribbon": "Un listón azul entre las hojas de arce. Con los de junio y septiembre completa el 청단 (cheongdan), que vale 3 puntos más.",
+        "junk": "Hojas rojas de arce, y nada más. Octubre tiene dos de estas."
+      },
+      "story": {
+        "p1": "La carta de animal muestra un venado; en las cartas japonesas es un ciervo sika.",
+        "p2": "Como el pino, la grulla y el sol de enero, el venado es uno de los 십장생 (sipjangsaeng), los diez símbolos de la longevidad en el arte coreano."
+      }
+    },
+    "11": {
+      "name": "Noviembre",
+      "flower": "Paulonia",
+      "korean": "오동 (梧桐), “paulonia”",
+      "lead": "Noviembre es el mes de la paulonia, 오동, al que a menudo se le dice solo 똥 o 동. En el hanafuda japonés estas mismas cartas van al final, en diciembre.",
+      "storyTitle": "El fénix y los meses intercambiados",
+      "cards": {
+        "bright": "Un fénix está de pie entre hojas de paulonia y flores moradas. La marca 光 la hace brillante.",
+        "double-junk": "Hojas de paulonia sobre una franja amarilla ancha: la carta de basura de otro color, que cuenta como basura doble.",
+        "junk": "Hojas de paulonia, y nada más. Noviembre tiene dos de estas."
+      },
+      "story": {
+        "p1": "El brillante muestra un fénix (봉황). Las barajas coreanas intercambian noviembre y diciembre respecto al hanafuda japonés, donde la paulonia es el último mes y la lluvia va antes.",
+        "p2": "Una explicación del orden japonés es un juego de palabras: kiri, la paulonia (桐), suena como kiri (切り), “el final”. La fuente marca esta explicación como necesitada de una cita."
+      }
+    },
+    "12": {
+      "name": "Diciembre",
+      "flower": "Lluvia",
+      "korean": "비, “lluvia”",
+      "lead": "Diciembre es el mes de la lluvia, 비: un sauce bajo la lluvia. En el hanafuda japonés estas mismas cartas son de noviembre. Es el único mes sin carta de basura común.",
+      "storyTitle": "La lluvia, el sauce y el relámpago",
+      "cards": {
+        "bright": "Un hombre con una túnica larga camina bajo un paraguas junto a un sauce bajo la lluvia, con una ranita a sus pies. La marca 光 la hace brillante, pero la más débil.",
+        "animal": "Una golondrina vuela sobre un sauce bajo la lluvia. Cuenta como carta de animal.",
+        "ribbon": "Un listón rojo liso, sin nada escrito, cuelga del sauce bajo la lluvia.",
+        "double-junk": "Una tormenta: un rayo y un tambor rojo entre nubes oscuras y ramas. Cuenta como basura doble."
+      },
+      "story": {
+        "p1": "El hombre del brillante es Ono no Michikaze (小野道風). En las primeras cartas, la figura del paraguas era un yōkai, una criatura del folclor japonés. La carta de animal muestra una golondrina.",
+        "p2": "La carta del relámpago no se parece a las otras cartas de la lluvia: su dibujo pasó de un sauce en un día soleado al tambor del relámpago bajo la lluvia. Se dice que la parte negra es la puerta de Rashōmon, la puerta al inframundo; tiene dibujados los pies y el tambor de un demonio, pero las barajas coreanas los cubren de negro. La nuestra muestra el tambor.",
+        "p3": "El brillante de la lluvia nunca hace 3 puntos con otros dos: tres brillantes que lo incluyan valen 2. El listón de diciembre no lleva nada escrito; la mayoría de las reglas lo dejan fuera del 초단, pero en algunas regiones sí cuenta."
+      }
+    }
+  },
+  "tech": {
+    "title": "Detalles técnicos",
+    "lead": "Qué corre dónde, las decisiones detrás y cómo se prueba.",
+    "shortTitle": "La versión corta",
+    "short": {
+      "referee": "Un motor de juego escrito en Go es el árbitro. Los modelos de lenguaje nunca mueven cartas: eligen entre las jugadas que ofrece el motor.",
+      "recorded": "Cada partida se graba, se vuelve a comprobar contra el motor y se publica como un solo archivo JSON.",
+      "static": "Este sitio son archivos estáticos. Reproduce las grabaciones y corre el mismo motor en tu navegador con WebAssembly."
+    },
+    "flowTitle": "De la respuesta de un modelo a esta página",
+    "flow": {
+      "play": {
+        "title": "Jugar",
+        "body": "Los agentes hablan con un modelo local mediante Ollama. El motor ofrece las jugadas válidas; un árbitro rechaza cualquier otra cosa, dice por qué y vuelve a preguntar."
+      },
+      "record": {
+        "title": "Grabar",
+        "body": "Cada decisión se guarda en SQLite con la respuesta cruda del modelo, su razón, sus llamadas a herramientas y cuánto tardó."
+      },
+      "check": {
+        "title": "Comprobar",
+        "body": "Las líneas de comentario se revisan con código (cada número y cada término del juego) y con un modelo juez. Una línea que falla dos veces se descarta."
+      },
+      "export": {
+        "title": "Exportar",
+        "body": "La exportación vuelve a pasar cada respuesta grabada por el motor y se niega a escribir el archivo si el resultado cambia."
+      },
+      "show": {
+        "title": "Mostrar",
+        "body": "El sitio se construye a partir de los archivos de repetición. Nada se genera cuando abres una página."
+      }
+    },
+    "stackTitle": "Tecnologías",
+    "stackHead": {
+      "part": "Parte",
+      "what": "Qué",
+      "why": "Por qué"
+    },
+    "stack": {
+      "engine": {
+        "part": "Motor",
+        "what": "Go 1.26",
+        "why": "Un solo módulo pequeño. El mismo código se vuelve las herramientas de línea de comandos, el servidor MCP y la versión en WebAssembly."
+      },
+      "storage": {
+        "part": "Almacenamiento",
+        "what": "SQLite (modernc.org/sqlite)",
+        "why": "Escrito puramente en Go, así que no hace falta un compilador de C, y todos los registros están en un solo archivo."
+      },
+      "models": {
+        "part": "Modelos",
+        "what": "gpt-oss:20b en Ollama, en una sola laptop",
+        "why": "Corre en local sin costo por llamada. Cada resultado indica el modelo y la fecha."
+      },
+      "mcp": {
+        "part": "MCP",
+        "what": "El SDK oficial para Go",
+        "why": "Cualquier cliente MCP, como Claude Code, puede jugar contra los bots con las mismas herramientas que usan los agentes."
+      },
+      "site": {
+        "part": "Sitio",
+        "what": "Next.js 16 con exportación estática, React 19",
+        "why": "Cada página se renderiza de antemano, así que el sitio son archivos simples sin nada que mantener corriendo."
+      },
+      "languages": {
+        "part": "Idiomas",
+        "what": "next-intl: inglés, coreano y español de México",
+        "why": "Cada texto vive en un archivo de mensajes, y cada página existe en los tres idiomas."
+      },
+      "styling": {
+        "part": "Estilos",
+        "what": "CSS Modules y design tokens",
+        "why": "Cada componente tiene sus propios estilos; los colores, la tipografía y los espacios salen de un solo archivo de tokens."
+      }
+    },
+    "decisionsTitle": "Decisiones, y por qué",
+    "decisions": {
+      "referee": {
+        "title": "El motor es el árbitro",
+        "body": "Los modelos solo eligen entre las jugadas que ofrece el motor, llamadas m1, m2 y así. Una respuesta que nombre cualquier otra cosa se rechaza con la razón, y se le vuelve a preguntar al modelo. En 150 partidas contra el bot codicioso esto pasó cuatro veces, y ninguna partida se perdió por eso."
+      },
+      "tools": {
+        "title": "Las herramientas solo ven lo que ve el jugador",
+        "body": "unseen_cards, score_if y pile_breakdown responden con lo que ese jugador podría saber. Ninguna puede revelar la mano del rival ni el mazo, así que una herramienta puede hacer mejor a un jugador pero nunca dejarlo hacer trampa."
+      },
+      "replays": {
+        "title": "Una repetición publicada no puede estar editada",
+        "body": "Al exportar una partida, cada respuesta grabada se vuelve a pasar por el motor. Si la mesa o el resultado salen distintos, el archivo no se escribe."
+      },
+      "engine": {
+        "title": "Un motor, tres entradas",
+        "body": "El mismo código en Go corre las partidas, el servidor MCP y, compilado a WebAssembly, la página de reglas en tu navegador. El archivo WebAssembly pesa unos 3.5 MB (cerca de 1 MB comprimido), que es el costo del runtime de Go; solo la página de reglas lo carga."
+      },
+      "facts": {
+        "title": "El código decide los hechos; el modelo escribe las palabras",
+        "body": "Para los comentarios, el código elige los momentos que merecen una línea y enumera sus hechos. El modelo solo escribe sobre ellos, y cualquier línea que mencione un número o un suceso que no esté en sus hechos se rechaza."
+      },
+      "server": {
+        "title": "Sin servidor",
+        "body": "El sitio son archivos estáticos para GitHub Pages: sin base de datos, sin claves de API, nada que mantener corriendo. El costo es que lo que produce la IA solo puede mostrarse como grabaciones, así que cada una lleva el modelo y la fecha."
+      }
+    },
+    "testsTitle": "Pruebas",
+    "tests": {
+      "engine": "Motor: pruebas en Go de la baraja y el puntaje, las reglas del juego, el árbitro, la comprobación de repeticiones, las herramientas, el revisor de comentarios y el servidor MCP.",
+      "components": "Componentes: Vitest y Testing Library, contra el motor real compilado a WebAssembly y las partidas grabadas reales, nunca datos de ejemplo.",
+      "browser": "Navegador: Playwright construye el sitio y lo revisa tal como se va a servir, en tamaño de escritorio y de celular: páginas y enlaces, los controles de repetición, los temas y cada fuente citada en las páginas de los meses.",
+      "ci": "GitHub Actions corre las tres en cada push."
+    },
+    "limitsTitle": "Límites",
+    "limits": {
+      "oneModel": "Un solo modelo hace todos los papeles, incluido el de juez de sus propios comentarios. Un juez de otro modelo podría detectar errores distintos.",
+      "small": "Las muestras son pequeñas: 50 partidas por personaje, una partida grabada.",
+      "reasons": "Las razones de los jugadores y espectadores se muestran tal como las dijeron y no se verifican; algunas están equivocadas.",
+      "korean": "Los comentarios en coreano los escribe el modelo y no los ha revisado un hablante nativo.",
+      "spanish": "Las páginas en español las tradujo un modelo y no las ha revisado un hablante nativo. Los comentarios y las razones de los jugadores se grabaron solo en inglés y coreano, así que aquí se muestran en inglés."
+    }
+  },
+  "design": {
+    "title": "Sistema de diseño",
+    "heading": "Cómo se construyen las páginas",
+    "lead": "Léelo de arriba abajo: los principios, las piezas con las que se arma una página y luego los valores que usan esas piezas. Cada ejemplo es el componente real con sus estilos reales, y los valores se leen del archivo de tokens del sitio al construirlo, así que nada aquí puede desfasarse del sitio.",
+    "contents": "Contenido",
+    "nav": {
+      "start": "Inicio",
+      "components": "Componentes",
+      "navigation": "Navegación",
+      "controls": "Controles",
+      "content": "Contenido",
+      "foundations": "Fundamentos",
+      "colour": "Color",
+      "type": "Tipografía",
+      "space": "Espacio",
+      "shape": "Forma",
+      "breakpoints": "Puntos de quiebre"
+    },
+    "principles": {
+      "cards": {
+        "title": "Las cartas son lo más brillante de la pantalla",
+        "body": "Dos temas oscuros de \"escenario\" mantienen la página tranquila para que resalten las cartas pintadas; un tema claro está ahí para la luz del día."
+      },
+      "forecasts": {
+        "title": "Pronósticos, no apuestas",
+        "body": "Los espectadores hacen pronósticos que se califican por lo acertados. Nada de fichas, monedas ni momios."
+      },
+      "labelled": {
+        "title": "Siempre marcado",
+        "body": "Lo que produce la IA lleva el modelo y la fecha siempre que aparece en pantalla."
+      },
+      "tokens": {
+        "title": "Una sola fuente de valores",
+        "body": "Los colores y tamaños viven solo en tokens.css; los componentes usan sus nombres, nunca un color directo."
+      },
+      "breathe": {
+        "title": "Las secciones respiran más que su contenido",
+        "body": "El espacio entre secciones siempre es mayor que el espacio dentro de una, así que cada una se lee como un bloque."
+      },
+      "readable": {
+        "title": "Legible y a la medida del dedo",
+        "body": "El texto tiene al menos 4.5:1 de contraste sobre cualquier fondo; los controles principales miden 2.75 rem de alto; el movimiento se detiene para quien le pida a su sistema reducirlo."
+      }
+    },
+    "usedOn": "Se usa en:",
+    "specimens": {
+      "tabs": {
+        "name": "Pestañas del encabezado",
+        "body": "Las cuatro páginas entre las que se mueve un visitante. En el encabezado de cada página; en un celular tienen su propia fila.",
+        "used": "Todas las páginas"
+      },
+      "pickers": {
+        "name": "Idioma y tema",
+        "body": "Selectores simples, así funcionan tal cual con teclado y con lector de pantalla. El tema se recuerda en este dispositivo.",
+        "used": "Todas las páginas"
+      },
+      "monthNav": {
+        "name": "Anterior y siguiente",
+        "body": "Pasa a la página vecina de una serie, con nombre para que sepas a dónde lleva.",
+        "used": "Páginas de los meses"
+      },
+      "links": {
+        "name": "Acciones principales",
+        "body": "Un botón relleno para la acción principal, y uno con contorno al lado para la segunda.",
+        "used": "Página de inicio"
+      },
+      "playback": {
+        "name": "Controles de reproducción",
+        "body": "Avanza, reproduce y salta por una partida grabada. Una sola altura para todos los controles; el principal va relleno.",
+        "used": "Repeticiones, demostración de inicio"
+      },
+      "filters": {
+        "name": "Filtros",
+        "body": "Reducen un conjunto a un grupo; el filtro elegido va relleno y dice cuántos contiene.",
+        "used": "Cómo jugar"
+      },
+      "switch": {
+        "name": "Interruptor",
+        "body": "De dos a cuatro maneras de ver lo mismo, lado a lado en una sola píldora.",
+        "used": "Repeticiones (vista, velocidad)"
+      },
+      "cards": {
+        "name": "Cartas",
+        "body": "Tres tamaños: chica en los montones capturados, normal en las manos y en la mesa, grande en las páginas de los meses. Cada una tiene un nombre para lectores de pantalla en el idioma de la página.",
+        "used": "En todas partes"
+      },
+      "panel": {
+        "name": "Panel",
+        "body": "La caja junto a la mesa: una fila de título, luego texto y notas.",
+        "used": "Repeticiones"
+      },
+      "recorded": {
+        "name": "Etiqueta de ejecución grabada",
+        "body": "Indica el modelo y la fecha de una grabación. Está en pantalla siempre que lo está una grabación.",
+        "used": "Repeticiones, lista de partidas"
+      },
+      "chat": {
+        "name": "Chat con herramientas",
+        "body": "Cada turno como un mensaje del jugador que movió; las preguntas que le hizo al motor van debajo. Esta es la primera jugada de professor, de una partida grabada real.",
+        "used": "Repeticiones"
+      }
+    },
+    "colourLead": "Cada muestra enseña los tres temas lado a lado: Dorado de escenario, Jade de medianoche y Blanco limpio, de izquierda a derecha. Cada tema se elige color por color, no invirtiendo otro.",
+    "colourGroups": {
+      "surfaces": "Superficies y líneas",
+      "text": "Texto",
+      "accents": "Acentos",
+      "cards": "Cartas"
+    },
+    "contrastTitle": "Contraste",
+    "contrastLead": "Cada par que un tema promete mantener legible, como proporción. 4.5:1 es el mínimo para texto normal; una prueba hace fallar la construcción si algún par baja de ahí.",
+    "pair": "Par",
+    "pairName": "{fg} sobre {bg}",
+    "themeNames": {
+      "gold": "Dorado de escenario",
+      "jade": "Jade de medianoche",
+      "white": "Blanco limpio"
+    },
+    "typeLead": "Dos tipografías, las dos con letras coreanas y latinas, y seis tamaños.",
+    "fonts": {
+      "display": "Black Han Sans: el nombre del sitio y los títulos más grandes, en ningún otro lado.",
+      "sans": "Noto Sans KR: todo lo demás, en regular, medium y bold."
+    },
+    "sample": "화투 Hwatu",
+    "spaceLead": "Una sola escala para cada espacio y margen interno. Los pasos chicos van dentro de un componente; los grandes, entre secciones, y en los celulares se usa un paso o dos más chico.",
+    "shapeLead": "Cuatro tamaños de esquina, una altura para los controles y dos anchos de carta.",
+    "shapeNotes": {
+      "radius-card": "Cartas",
+      "radius-control": "Botones y selectores",
+      "radius-panel": "Paneles y cajas",
+      "radius-pill": "Píldoras, filtros e interruptores",
+      "control-height": "Cada botón y selector",
+      "card-w": "Una carta normal (2:3)",
+      "card-w-small": "Una carta en un montón capturado"
+    },
+    "breakpointsLead": "Cuatro anchos cambian el diseño. Cada uno está donde el contenido lo necesita, no en el tamaño de un dispositivo.",
+    "breakpoints": {
+      "phone": {
+        "width": "40rem (640px) o menos",
+        "body": "Diseño de celular: las pestañas del encabezado tienen su propia fila, los bordes de la página y los espacios entre secciones se reducen, las cartas de los meses se apilan."
+      },
+      "rules": {
+        "width": "860px o menos",
+        "body": "Las demostraciones de la página de reglas ponen su panel lateral debajo de las cartas."
+      },
+      "replay": {
+        "width": "70rem (1120px) o más",
+        "body": "La repetición pone sus paneles en una columna junto a la mesa."
+      },
+      "design": {
+        "width": "60rem (960px) o más",
+        "body": "Esta página muestra su contenido como una columna junto al texto."
+      }
+    }
+  }
+}

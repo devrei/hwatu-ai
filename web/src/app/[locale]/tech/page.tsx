@@ -7,7 +7,7 @@ const FLOW = ["play", "record", "check", "export", "show"] as const;
 const STACK = ["engine", "storage", "models", "mcp", "site", "languages", "styling"] as const;
 const DECISIONS = ["referee", "tools", "replays", "engine", "facts", "server"] as const;
 const TESTS = ["engine", "components", "browser", "ci"] as const;
-const LIMITS = ["oneModel", "small", "reasons", "korean"] as const;
+const LIMITS = ["oneModel", "small", "reasons", "korean", "spanish"] as const;
 
 /** How the project is built: what runs where, the decisions behind it, and how it is tested. */
 export default async function Tech({ params }: PageProps<"/[locale]/tech">) {
