@@ -439,6 +439,23 @@
         "p2": "The red night sky is said to have been plain or light blue on the earliest cards. Since the Edo period the three geese have flown in the shape of the letter く; ours fly in a straight line.",
         "p3": "On Korean decks the card maker's logo usually sits on the full moon. Our moon is plain gold."
       }
+    },
+    "9": {
+      "name": "September",
+      "flower": "Chrysanthemum",
+      "korean": "국진 (菊-), “chrysanthemum”",
+      "lead": "September is the chrysanthemum month. Its standard Korean name is 국진; it is also called 국준.",
+      "storyTitle": "The cup of long life",
+      "cards": {
+        "animal": "A red sake cup marked 壽 among yellow chrysanthemums.",
+        "ribbon": "A blue ribbon among the chrysanthemums: the second of the three ribbons of 청단 (cheongdan).",
+        "junk": "Yellow chrysanthemums, and nothing else. September has two of these."
+      },
+      "story": {
+        "p1": "The cup on the animal card is marked 壽, “long life”. It comes from the custom of drinking chrysanthemum wine in the ninth month.",
+        "p2": "In Go-Stop this card may be used as double junk instead of an animal. Korean decks treat three cards as 쌍피, double junk, worth two junk each: this cup, November's junk card of a different colour and December's lightning card. Under some rules they count as ordinary junk.",
+        "p3": "The chrysanthemum is one of the 사군자 (sagunja), the “four gentlemen” of ink painting, admired for flowering late in autumn through the first cold."
+      }
     }
   }
 }
