@@ -10,9 +10,6 @@ import styles from "./page.module.css";
 // follows show the most of the game in one replay.
 const FEATURED = "2026-12-10-gogo-vs-imo";
 
-// The parts of the project, in the order a visitor meets them.
-const HOW = ["tools", "mcp", "commentary", "forecasts", "engine"] as const;
-
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -46,20 +43,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           <ReplayViewer replay={loadReplay(featured)} id={featured} embedded />
         </section>
       )}
-
-      <section id="how" className={styles.section} aria-labelledby="how-title">
-        <h2 id="how-title" className={styles.heading}>
-          {t("home.howTitle")}
-        </h2>
-        <ul className={styles.how}>
-          {HOW.map((k) => (
-            <li key={k} className={styles.howItem}>
-              <h3 className={styles.howTitle}>{t(`home.how.${k}.title`)}</h3>
-              <p className={styles.howBody}>{t(`home.how.${k}.body`)}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
     </main>
   );
 }

@@ -48,6 +48,7 @@ describe("SiteHeader", () => {
     renderIn(<SiteHeader />, "ko");
     expect(screen.getByRole("link", { name: "게임 방법" }).getAttribute("href")).toMatch(/^\/ko\/rules\/?$/);
     expect(screen.getByRole("link", { name: "게임" }).getAttribute("href")).toMatch(/^\/ko\/games\/?$/);
+    expect(screen.getByRole("link", { name: "작동 방식" }).getAttribute("href")).toMatch(/^\/ko\/how\/?$/);
   });
 
   test("changing language keeps the same page", () => {

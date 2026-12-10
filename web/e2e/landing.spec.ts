@@ -46,6 +46,16 @@ test.describe("games page", () => {
   });
 });
 
+test.describe("how it works page", () => {
+  test("the header's How it works tab opens its own page", async ({ page }) => {
+    await page.goto("/en/");
+    await page.getByRole("navigation").getByRole("link", { name: "How it works" }).click();
+    await expect(page).toHaveURL(/\/en\/how\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("How it works");
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(5);
+  });
+});
+
 test.describe("themes", () => {
   test("Spotlight Gold is the default", async ({ page }) => {
     await page.goto("/en/");
