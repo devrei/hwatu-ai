@@ -658,5 +658,160 @@
       "reasons": "Players' and spectators' reasons are shown as they said them and are not fact-checked; some are wrong.",
       "korean": "The Korean commentary is written by the model and has not been reviewed by a fluent speaker."
     }
+  },
+  "design": {
+    "title": "Design system",
+    "heading": "How the pages are built",
+    "lead": "Read it top-down: the principles, the parts a page is made from, then the values those parts use. Every example is the real component with its real styles, and the values are read from the site's token file when the site is built, so nothing here can drift from the site.",
+    "contents": "Contents",
+    "nav": {
+      "start": "Start",
+      "components": "Components",
+      "navigation": "Navigation",
+      "controls": "Controls",
+      "content": "Content",
+      "foundations": "Foundations",
+      "colour": "Colour",
+      "type": "Type",
+      "space": "Space",
+      "shape": "Shape",
+      "breakpoints": "Breakpoints"
+    },
+    "principles": {
+      "cards": {
+        "title": "The cards are the brightest thing on screen",
+        "body": "Two dark \"stage\" themes keep the page quiet so the painted cards stand out; a light theme is there for daylight."
+      },
+      "forecasts": {
+        "title": "Forecasts, not bets",
+        "body": "Spectators make forecasts scored for accuracy. No chips, coins or odds anywhere."
+      },
+      "labelled": {
+        "title": "Always labelled",
+        "body": "AI output carries the model and the date whenever it is on screen."
+      },
+      "tokens": {
+        "title": "One source of values",
+        "body": "Colours and sizes live only in tokens.css; components use their names, never a raw colour."
+      },
+      "breathe": {
+        "title": "Sections breathe more than their contents",
+        "body": "The gap between sections is always larger than the space inside one, so each reads as a block."
+      },
+      "readable": {
+        "title": "Readable and touch sized",
+        "body": "Text is at least 4.5:1 on every background; the main controls are 2.75 rem tall; motion stops for anyone who asks their system to reduce it."
+      }
+    },
+    "usedOn": "Used on:",
+    "specimens": {
+      "tabs": {
+        "name": "Header tabs",
+        "body": "The four pages a visitor moves between. In the header on every page; on a phone they get a row of their own.",
+        "used": "Every page"
+      },
+      "pickers": {
+        "name": "Language and theme",
+        "body": "Plain selects, so they work with a keyboard and a screen reader as they are. The theme is remembered on this device.",
+        "used": "Every page"
+      },
+      "monthNav": {
+        "name": "Previous and next",
+        "body": "Step to the neighbouring page in a series, named so you know where it leads.",
+        "used": "Month pages"
+      },
+      "links": {
+        "name": "Main actions",
+        "body": "One filled button for the main action, an outlined one beside it for the second.",
+        "used": "Landing page"
+      },
+      "playback": {
+        "name": "Playback controls",
+        "body": "Step, play and jump through a recorded game. One height for every control; the main one is filled.",
+        "used": "Replays, landing demo"
+      },
+      "filters": {
+        "name": "Filter chips",
+        "body": "Narrow a set to one group; the chosen chip is filled, and it says how many it holds.",
+        "used": "How to play"
+      },
+      "switch": {
+        "name": "Switch",
+        "body": "Two to four choices of how to see the same thing, side by side in one pill.",
+        "used": "Replays (view, speed)"
+      },
+      "cards": {
+        "name": "Cards",
+        "body": "Three sizes: small in captured piles, regular in hands and on the table, large on the month pages. Each is named for screen readers in the page's language.",
+        "used": "Everywhere"
+      },
+      "panel": {
+        "name": "Panel",
+        "body": "The box beside the table: a title row, then text and notes.",
+        "used": "Replays"
+      },
+      "recorded": {
+        "name": "Recorded-run label",
+        "body": "Names the model and the date of a recording. On screen whenever a recording is.",
+        "used": "Replays, game list"
+      },
+      "chat": {
+        "name": "Chat with tools",
+        "body": "Each turn as a message from the player who moved; the questions it asked the engine sit under it. This one is professor's first move, from a real recorded game.",
+        "used": "Replays"
+      }
+    },
+    "colourLead": "Each swatch shows the three themes side by side: Spotlight Gold, Midnight Jade and Clean White, left to right. Each theme is chosen colour by colour, not made by flipping another.",
+    "colourGroups": {
+      "surfaces": "Surfaces and lines",
+      "text": "Text",
+      "accents": "Accents",
+      "cards": "Cards"
+    },
+    "contrastTitle": "Contrast",
+    "contrastLead": "Every pair a theme promises to keep readable, as a ratio. 4.5:1 is the minimum for body text; a test fails the build if any pair drops below it.",
+    "pair": "Pair",
+    "pairName": "{fg} on {bg}",
+    "themeNames": {
+      "gold": "Spotlight Gold",
+      "jade": "Midnight Jade",
+      "white": "Clean White"
+    },
+    "typeLead": "Two typefaces, both covering Korean and Latin letters, and six sizes.",
+    "fonts": {
+      "display": "Black Han Sans: the name of the site and the largest titles, nowhere else.",
+      "sans": "Noto Sans KR: everything else, in regular, medium and bold."
+    },
+    "sample": "화투 Hwatu",
+    "spaceLead": "One scale for every gap and padding. Small steps sit inside a component; the large ones sit between sections, and phones use a step or two smaller.",
+    "shapeLead": "Four corner sizes, one height for controls and two card widths.",
+    "shapeNotes": {
+      "radius-card": "Cards",
+      "radius-control": "Buttons and selects",
+      "radius-panel": "Panels and boxes",
+      "radius-pill": "Pills, chips and switches",
+      "control-height": "Every button and select",
+      "card-w": "A regular card (2:3)",
+      "card-w-small": "A card in a captured pile"
+    },
+    "breakpointsLead": "Four widths change the layout. Each is set where the content needs it, not at a device size.",
+    "breakpoints": {
+      "phone": {
+        "width": "40rem (640px) and below",
+        "body": "Phone layout: the header tabs get their own row, page edges and section gaps shrink, month cards stack."
+      },
+      "rules": {
+        "width": "860px and below",
+        "body": "The rules page's demos put their side panel under the cards."
+      },
+      "replay": {
+        "width": "70rem (1120px) and above",
+        "body": "The replay puts its panels in a column beside the board."
+      },
+      "design": {
+        "width": "60rem (960px) and above",
+        "body": "This page shows its contents as a column beside the text."
+      }
+    }
   }
 }
