@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 import { LANGUAGES, routing } from "@/i18n/routing";
 
@@ -27,6 +27,22 @@ export function SiteHeader() {
   const locale = useLocale();
   const router = useRouter();
   const theme = useSyncExternalStore(subscribe, readTheme, () => "jade" as Theme);
+
+  // Switching language swaps the whole <html>, and with it the default
+  // theme; the layout's script only runs on a full page load. So apply the
+  // saved theme again whenever the header mounts.
+  useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("hwatu.theme");
+    } catch {
+      return; // Private browsing: nothing was saved.
+    }
+    if ((THEMES as readonly string[]).includes(saved ?? "") && document.documentElement.dataset.theme !== saved) {
+      document.documentElement.dataset.theme = saved!;
+      window.dispatchEvent(new Event(EVENT));
+    }
+  }, [locale]);
 
   function chooseTheme(next: Theme) {
     document.documentElement.dataset.theme = next;
