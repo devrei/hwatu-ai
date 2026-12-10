@@ -58,6 +58,15 @@ func TestBeatsOfTheRecordedGame(t *testing.T) {
 			t.Errorf("missing fact %q in:\n%s", want, all)
 		}
 	}
+	var goAt [][2]int
+	for _, b := range beats {
+		if slices.Contains(b.Kinds, "go") {
+			goAt = append(goAt, b.Scores)
+		}
+	}
+	if len(goAt) != 2 || goAt[0] != [2]int{7, 0} || goAt[1] != [2]int{8, 3} {
+		t.Errorf("scores when gogo called go: %v", goAt)
+	}
 	last := beats[len(beats)-1]
 	if !slices.Contains(last.Terms, "go-bak") || !slices.Contains(last.Numbers, 16) {
 		t.Errorf("result beat %+v", last)

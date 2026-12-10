@@ -22,6 +22,8 @@ type Beat struct {
 	Reasons  []string `json:"reasons,omitempty"` // what the player said about its own choice
 	Numbers  []int    `json:"numbers"`           // every number a line about this beat may use
 	Terms    []string `json:"terms"`             // game terms that have happened by this beat
+	Kinds    []string `json:"kinds"`             // the notable events in this beat, e.g. "go", "sseul"; "result" for the last
+	Scores   [2]int   `json:"scores"`            // both pile scores after this beat
 }
 
 var monthNames = [...]string{"", "January", "February", "March", "April", "May", "June",
@@ -131,7 +133,7 @@ func Beats(rules game.Rules, rec arena.Record) ([]Beat, error) {
 		for j < len(rec.Events) && rec.Events[j].Turn == turn {
 			j++
 		}
-		var facts, reasons, terms []string
+		var facts, reasons, terms, kinds []string
 		nums := map[int]bool{}
 		for k := i; k < j; k++ {
 			e := rec.Events[k]
@@ -141,6 +143,7 @@ func Beats(rules game.Rules, rec arena.Record) ([]Beat, error) {
 			if !notable(e) {
 				continue
 			}
+			kinds = append(kinds, string(e.Kind))
 			who := names[e.Player]
 			for _, c := range e.Cards {
 				if m := cardMonth(c); m > 0 {
@@ -194,17 +197,22 @@ func Beats(rules game.Rules, rec arena.Record) ([]Beat, error) {
 			beats = append(beats, Beat{
 				ID: fmt.Sprintf("b%d", len(beats)+1), EventSeq: i, Turn: turn,
 				Facts: facts, Reasons: reasons, Numbers: sortedKeys(nums), Terms: sortedTerms(seen),
+				Kinds: kinds, Scores: s,
 			})
 		}
 		i = j
 	}
-	beats = append(beats, resultBeat(rec, names, len(beats)+1, seen))
+	final := resultBeat(rec, names, len(beats)+1, seen)
+	if len(scores) > 0 {
+		final.Scores = scores[len(scores)-1]
+	}
+	beats = append(beats, final)
 	return beats, nil
 }
 
 func resultBeat(rec arena.Record, names [2]string, n int, seen map[string]bool) Beat {
 	r := rec.Result
-	b := Beat{ID: fmt.Sprintf("b%d", n), EventSeq: len(rec.Events), Turn: -1}
+	b := Beat{ID: fmt.Sprintf("b%d", n), EventSeq: len(rec.Events), Turn: -1, Kinds: []string{"result"}}
 	nums := map[int]bool{}
 	if r.Winner < 0 {
 		b.Facts = []string{"The game ended in nagari (나가리): nobody won, and nobody pays."}
