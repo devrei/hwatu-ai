@@ -41,6 +41,16 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
 
   const go = useCallback((n: number) => setStep(Math.max(0, Math.min(last, n))), [last]);
 
+  // A shared link names its move (?move=12): the full page opens there.
+  useEffect(() => {
+    if (embedded) return;
+    const n = Number(new URLSearchParams(window.location.search).get("move"));
+    if (!Number.isInteger(n) || n <= 0) return;
+    // The page is built at move 0; jump once the browser has it.
+    const frame = requestAnimationFrame(() => go(n));
+    return () => cancelAnimationFrame(frame);
+  }, [embedded, go]);
+
   // Auto-play advances one step at a time; at the last move it simply stops.
   const isPlaying = playing && step < last;
   useEffect(() => {
@@ -172,6 +182,7 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
               </button>
             ))}
           </div>
+          <ShareMove id={id} step={step} title={tGames("vs", { a: names[0], b: names[1] })} />
         </div>
         <p className={styles.keys}>{embedded ? t("keysEmbedded") : t("keys")}</p>
       </div>
@@ -236,5 +247,53 @@ function ResultBanner({ replay, names }: { replay: Replay; names: [string, strin
       {r.piBak && <span className={styles.resultNote}>{t("piBak", { loser })}</span>}
       {r.gwangBak && <span className={styles.resultNote}>{t("gwangBak", { loser })}</span>}
     </div>
+  );
+}
+
+/**
+ * A link to this replay at this move. Phones get their own share sheet;
+ * elsewhere the link is copied, and shown if copying is not allowed.
+ */
+function ShareMove({ id, step, title }: { id: string; step: number; title: string }) {
+  const t = useTranslations("replay.share");
+  const locale = useLocale();
+  const [status, setStatus] = useState<"" | "copied" | string>("");
+
+  useEffect(() => {
+    if (status !== "copied") return;
+    const timer = setTimeout(() => setStatus(""), 2500);
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  async function share() {
+    const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+    const url = new URL(`${base}/${locale}/replays/${id}/`, window.location.origin);
+    if (step > 0) url.searchParams.set("move", String(step));
+    const link = url.toString();
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title, url: link });
+      } catch {
+        // Closing the share sheet is not an error worth showing.
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      setStatus("copied");
+    } catch {
+      setStatus(link);
+    }
+  }
+
+  return (
+    <span className={styles.share}>
+      <button type="button" className={styles.button} onClick={share}>
+        {step > 0 ? t("move", { n: step }) : t("game")}
+      </button>
+      <span className={styles.shareStatus} role="status">
+        {status === "copied" ? t("copied") : status && <>{t("copy")} <code>{status}</code></>}
+      </span>
+    </span>
   );
 }

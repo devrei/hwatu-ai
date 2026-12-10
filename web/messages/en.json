@@ -85,7 +85,13 @@
     "none": "none",
     "fullPage": "Open the full page",
     "keysEmbedded": "Click the player first, then: ← → step, space plays or pauses.",
-    "speed": "Speed"
+    "speed": "Speed",
+    "share": {
+      "move": "Share move {n}",
+      "game": "Share this game",
+      "copied": "Link copied",
+      "copy": "Copy this link:"
+    }
   },
   "move": {
     "title": "The move",

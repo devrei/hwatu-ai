@@ -85,7 +85,13 @@
     "none": "ninguna",
     "fullPage": "Abrir la página completa",
     "keysEmbedded": "Primero haz clic en el reproductor; luego: ← → avanzan o retroceden, la barra espaciadora reproduce o pausa.",
-    "speed": "Velocidad"
+    "speed": "Velocidad",
+    "share": {
+      "move": "Compartir la jugada {n}",
+      "game": "Compartir esta partida",
+      "copied": "Enlace copiado",
+      "copy": "Copia este enlace:"
+    }
   },
   "move": {
     "title": "La jugada",
