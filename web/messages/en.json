@@ -321,6 +321,39 @@
     },
     "nav": "Other months",
     "prev": "Previous month",
-    "next": "Next month"
+    "next": "Next month",
+    "2": {
+      "name": "February",
+      "flower": "Plum blossom",
+      "korean": "매조 (梅鳥), “plum and bird”",
+      "lead": "February is the plum blossom month. Its Korean name, 매조 (梅鳥), means “plum and bird”, after its animal card.",
+      "storyTitle": "The plum and the five birds",
+      "cards": {
+        "animal": "A small green bush warbler sits on a branch of red plum blossom. It is one of the three bird cards.",
+        "ribbon": "A red ribbon hangs among the plum blossom: the second of the three red ribbons of 홍단 (hongdan).",
+        "junk": "A branch of plum blossom on a black sky, and nothing else. February has two of these."
+      },
+      "story": {
+        "p1": "The plum is one of the 사군자 (sagunja), the “four gentlemen” of East Asian ink painting, with the orchid, the chrysanthemum and bamboo. Each stands for a virtue of a cultivated person; the plum for braving the cold of early spring to flower before anything else.",
+        "p2": "The bird is a Japanese bush warbler (섬휘파람새). On hanafuda the February ribbon carries the same words as January's, あかよろし (akayoroshi); on a Korean deck both read 홍단.",
+        "p3": "Holding all three bird cards (February, April and August) scores 고도리 (godori), 5 points. Between them the three cards show five birds: on our cards, this warbler, a cuckoo and three geese. The name comes from the Japanese 五鳥 (gotori), “five birds”."
+      }
+    },
+    "3": {
+      "name": "March",
+      "flower": "Cherry blossom",
+      "korean": "벚꽃, “cherry blossom”",
+      "lead": "March is the cherry blossom month, 벚꽃. It is one of the five months with a bright.",
+      "storyTitle": "The curtain and Yoshino",
+      "cards": {
+        "bright": "Cherry blossom over a patterned curtain. The 光 mark in the corner makes it a bright.",
+        "ribbon": "A red ribbon hangs among the cherry blossom. It is the last of the three red ribbons: with January's and February's it makes 홍단 (hongdan), worth 3 more points.",
+        "junk": "Cherry blossom on a black sky, and nothing else. March has two of these."
+      },
+      "story": {
+        "p1": "The curtain on the bright card is a 만마쿠 (幔幕), a long cloth hung around the place of a ceremony or gathering.",
+        "p2": "On hanafuda the March ribbon reads みよしの (mi-Yoshino), “beautiful Yoshino”: Yoshino, in Nara, is known for its cherry trees. On a Korean deck it reads 홍단, like the other two red ribbons. Our ribbon has brush strokes with no words."
+      }
+    }
   }
 }
