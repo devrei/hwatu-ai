@@ -8,15 +8,21 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"hwatu-ai/arena"
+	"hwatu-ai/game"
 )
 
 // connect starts the server and a client joined by an in-memory pipe: the
 // same messages an MCP client would send over stdio, without a process.
-func connect(t *testing.T) *mcp.ClientSession {
+// Saved games are appended to saved.
+func connect(t *testing.T, saved *[]arena.Record) *mcp.ClientSession {
 	t.Helper()
 	ctx := context.Background()
 	st, ct := mcp.NewInMemoryTransports()
-	if _, err := New(arena.Greedy{}).Connect(ctx, st, nil); err != nil {
+	save := func(_ context.Context, _ game.Rules, rec arena.Record) (int64, error) {
+		*saved = append(*saved, rec)
+		return int64(len(*saved)), nil
+	}
+	if _, err := New(arena.Greedy{}, save).Connect(ctx, st, nil); err != nil {
 		t.Fatal(err)
 	}
 	cs, err := mcp.NewClient(&mcp.Implementation{Name: "test", Version: "0"}, nil).Connect(ctx, ct, nil)
@@ -41,7 +47,7 @@ func call(t *testing.T, cs *mcp.ClientSession, name string, args map[string]any)
 }
 
 func TestToolsAreListed(t *testing.T) {
-	cs := connect(t)
+	cs := connect(t, &[]arena.Record{})
 	var names []string
 	for tool, err := range cs.Tools(context.Background(), nil) {
 		if err != nil {
@@ -57,11 +63,12 @@ func TestToolsAreListed(t *testing.T) {
 
 // TestPlayAWholeGame plays seed 5 by always choosing the first move.
 func TestPlayAWholeGame(t *testing.T) {
-	cs := connect(t)
+	var saved []arena.Record
+	cs := connect(t, &saved)
 	if out, isErr := call(t, cs, "my_turn", nil); !isErr || !strings.Contains(out, "new_game first") {
 		t.Errorf("my_turn before a game: %q", out)
 	}
-	out, _ := call(t, cs, "new_game", map[string]any{"seed": 5})
+	out, _ := call(t, cs, "new_game", map[string]any{"seed": 5, "player": "Test Model 1"})
 	if !strings.Contains(out, "seed 5") || !strings.Contains(out, "m1:") {
 		t.Fatalf("new_game: %s", out)
 	}
@@ -81,7 +88,40 @@ func TestPlayAWholeGame(t *testing.T) {
 			t.Fatalf("play_move: %s", out)
 		}
 	}
+	if !strings.Contains(out, "Saved as game 1.") {
+		t.Errorf("last reply does not say it was saved: %s", out)
+	}
 	if out, isErr := call(t, cs, "play_move", map[string]any{"move": "m1", "reason": "again"}); !isErr {
 		t.Errorf("move after the end accepted: %s", out)
+	}
+
+	if len(saved) != 1 {
+		t.Fatalf("%d games saved", len(saved))
+	}
+	rec := saved[0]
+	if err := arena.Verify(game.DefaultRules(), rec); err != nil {
+		t.Fatal(err)
+	}
+	const name = "Test Model 1 (self-reported, via MCP from test)"
+	if rec.Seats[0] != name || rec.Seats[1] != "greedy" {
+		t.Errorf("seats %q", rec.Seats)
+	}
+	// The first move carries everything said before it: the lookup, the
+	// refused move and the play itself, in order, with the reason.
+	first := rec.Decisions[0].Why
+	if first == nil || first.Reason != "first" || first.Model != name || len(first.Attempts) != 3 {
+		t.Fatalf("first explanation %+v", first)
+	}
+	steps := []string{"unseen_cards", "play_move", "play_move"}
+	for i, a := range first.Attempts {
+		if a.Tools[0].Name != steps[i] {
+			t.Errorf("step %d is %s, want %s", i, a.Tools[0].Name, steps[i])
+		}
+	}
+	if first.Attempts[1].Problem == "" || first.Attempts[2].Problem != "" {
+		t.Errorf("problems %q / %q", first.Attempts[1].Problem, first.Attempts[2].Problem)
+	}
+	if second := rec.Decisions[1]; second.Seat == 0 && len(second.Why.Attempts) != 1 {
+		t.Errorf("second move kept earlier steps: %+v", second.Why)
 	}
 }

@@ -37,7 +37,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "mcp: unknown bot %q (greedy or random)\n", *botName)
 		os.Exit(2)
 	}
-	if err := mcpserver.New(bot).Run(context.Background(), &mcp.StdioTransport{}); err != nil {
+	if err := mcpserver.New(bot, nil).Run(context.Background(), &mcp.StdioTransport{}); err != nil {
 		log.Fatal(err)
 	}
 }

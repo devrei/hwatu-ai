@@ -15,6 +15,7 @@ import (
 	"math/rand/v2"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
@@ -31,16 +32,24 @@ unseen_cards, score_if and pile_breakdown help you decide; play_move makes your 
 after which the bot answers at once. The tools only ever show what a real player at the
 table could see.`
 
+// Saver keeps a finished game, for example in the arena database, and
+// returns its id. The record has already passed arena.Verify.
+type Saver func(ctx context.Context, rules game.Rules, rec arena.Record) (int64, error)
+
 // Server holds the one game in progress.
 type Server struct {
-	mu    sync.Mutex
-	table *table.Table
-	bot   arena.Player
+	mu      sync.Mutex
+	table   *table.Table
+	bot     arena.Player
+	save    Saver              // nil: games are not kept
+	pending *arena.Explanation // lookups since the last move, for the next one
+	since   time.Time          // when the player's current turn began
 }
 
-// New returns an MCP server whose games are played against bot.
-func New(bot arena.Player) *mcp.Server {
-	s := &Server{bot: bot}
+// New returns an MCP server whose games are played against bot. Each
+// finished game is passed to save, unless save is nil.
+func New(bot arena.Player, save Saver) *mcp.Server {
+	s := &Server{bot: bot, save: save}
 	srv := mcp.NewServer(&mcp.Implementation{Name: "hwatu", Title: "Hwatu Arena", Version: "0.1.0"},
 		&mcp.ServerOptions{Instructions: Instructions})
 
@@ -50,6 +59,7 @@ func New(bot arena.Player) *mcp.Server {
 		InputSchema: map[string]any{"type": "object", "properties": map[string]any{
 			"seed":     map[string]any{"type": "integer", "minimum": 0, "description": "deal number; the same seed deals the same cards. Leave out for a random deal."},
 			"go_first": map[string]any{"type": "boolean", "description": "true (the default) to move first"},
+			"player":   map[string]any{"type": "string", "description": "your name for the game record, ideally your model, e.g. \"Claude Opus 5.5\""},
 		}},
 	}, s.newGame)
 	srv.AddTool(&mcp.Tool{
@@ -94,6 +104,7 @@ func (s *Server) newGame(_ context.Context, req *mcp.CallToolRequest) (*mcp.Call
 	var in struct {
 		Seed    *uint64 `json:"seed"`
 		GoFirst *bool   `json:"go_first"`
+		Player  string  `json:"player"`
 	}
 	if len(req.Params.Arguments) > 0 {
 		if err := json.Unmarshal(req.Params.Arguments, &in); err != nil {
@@ -108,9 +119,10 @@ func (s *Server) newGame(_ context.Context, req *mcp.CallToolRequest) (*mcp.Call
 	if in.GoFirst != nil && !*in.GoFirst {
 		seat = 1
 	}
-	t := table.New(seed, game.DefaultRules(), s.bot, seat)
+	name := playerName(in.Player, req.Session)
+	t := table.New(seed, game.DefaultRules(), name, s.bot, seat)
 	s.mu.Lock()
-	s.table = t
+	s.table, s.pending, s.since = t, nil, time.Now()
 	s.mu.Unlock()
 	return text("New game, seed %d, against %s.\n\n%s\n\n%s", seed, s.bot.Name(), agents.RulesSummary, s.turnText(t)), nil
 }
@@ -131,27 +143,63 @@ func (s *Server) lookUp(_ context.Context, req *mcp.CallToolRequest) (*mcp.CallT
 	}
 	v, legal := t.Turn()
 	out, err := agents.RunTool(req.Params.Name, req.Params.Arguments, v, legal)
+	use := arena.ToolUse{Name: req.Params.Name, Args: req.Params.Arguments, Result: out}
+	if err != nil {
+		use.Error = err.Error()
+	}
+	s.note(arena.Attempt{Tools: []arena.ToolUse{use}})
 	if err != nil {
 		return refuse("%s", err), nil
 	}
 	return text("%s", out), nil
 }
 
-func (s *Server) playMove(_ context.Context, req *mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+// note keeps one step of the player's thinking for the move it leads to.
+// Ms is the time since the turn began, or since the step before.
+func (s *Server) note(a arena.Attempt) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.pending == nil {
+		s.pending = &arena.Explanation{Model: "", Attempts: []arena.Attempt{}}
+	}
+	now := time.Now()
+	a.Ms = now.Sub(s.since).Milliseconds()
+	s.since = now
+	s.pending.Attempts = append(s.pending.Attempts, a)
+}
+
+// take hands over the explanation gathered for this move and starts the next.
+func (s *Server) take() *arena.Explanation {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	ex := s.pending
+	s.pending, s.since = nil, time.Now()
+	return ex
+}
+
+func (s *Server) playMove(ctx context.Context, req *mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	t := s.current()
 	if t == nil {
 		return refuse("No game yet: call new_game first."), nil
 	}
+	use := arena.ToolUse{Name: agents.PlayMove, Args: req.Params.Arguments}
 	var in struct{ Move, Reason string }
 	if err := json.Unmarshal(req.Params.Arguments, &in); err != nil {
-		return refuse("play_move needs a move id such as m1 and a reason"), nil
+		use.Error = "play_move needs a move id such as m1 and a reason"
+		s.note(arena.Attempt{Problem: use.Error, Tools: []arena.ToolUse{use}})
+		return refuse("%s", use.Error), nil
 	}
 	_, legal := t.Turn()
 	i := agents.MoveIndex(in.Move, len(legal))
 	if i < 0 {
-		return refuse("%q is not one of the offered moves; call my_turn to see them", in.Move), nil
+		use.Error = fmt.Sprintf("%q is not one of the offered moves; call my_turn to see them", in.Move)
+		s.note(arena.Attempt{Problem: use.Error, Tools: []arena.ToolUse{use}})
+		return refuse("%s", use.Error), nil
 	}
-	events, err := t.Play(legal[i])
+	s.note(arena.Attempt{Tools: []arena.ToolUse{use}})
+	why := s.take()
+	why.Model, why.Reason = t.Name(), in.Reason
+	events, err := t.Play(legal[i], why)
 	if err != nil {
 		return refuse("%s", err), nil
 	}
@@ -161,7 +209,43 @@ func (s *Server) playMove(_ context.Context, req *mcp.CallToolRequest) (*mcp.Cal
 		b.WriteString("  " + s.describe(t, e) + "\n")
 	}
 	b.WriteString("\n" + s.turnText(t))
+	if rec, over := t.Record(); over && s.save != nil {
+		b.WriteString("\n" + s.keep(ctx, t, rec))
+	}
 	return text("%s", b.String()), nil
+}
+
+// keep verifies a finished game and saves it. The outcome is told to the
+// player, since a game that fails to save should not pass silently.
+func (s *Server) keep(ctx context.Context, t *table.Table, rec arena.Record) string {
+	if err := arena.Verify(t.Rules(), rec); err != nil {
+		return "Not saved: the record failed verification: " + err.Error()
+	}
+	id, err := s.save(ctx, t.Rules(), rec)
+	if err != nil {
+		return "Not saved: " + err.Error()
+	}
+	return fmt.Sprintf("Saved as game %d.", id)
+}
+
+// playerName is how the outside player appears in the records. The client
+// reports its program's name; the model is whatever the player says it is,
+// so it is marked as self-reported.
+func playerName(said string, ss *mcp.ServerSession) string {
+	client := "unknown client"
+	if ss != nil {
+		if p := ss.InitializeParams(); p != nil && p.ClientInfo != nil {
+			client = p.ClientInfo.Name
+		}
+	}
+	said = strings.TrimSpace(said)
+	if said == "" {
+		said = "unnamed"
+	}
+	if r := []rune(said); len(r) > 40 {
+		said = string(r[:40])
+	}
+	return fmt.Sprintf("%s (self-reported, via MCP from %s)", said, client)
 }
 
 // turnText is the current turn as the agents see it, or the result.
