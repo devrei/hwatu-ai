@@ -15,6 +15,9 @@ import styles from "./ReplayViewer.module.css";
 
 const STEP_MS = 1600;
 
+// Auto-play speeds: 1× is one move every STEP_MS.
+const SPEEDS = [0.5, 1, 2, 4] as const;
+
 /**
  * Plays a recorded game one decision at a time. Step 0 is the deal; step n
  * is the board after the n-th decision. Everything shown comes from the
@@ -32,6 +35,7 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
   const last = replay.frames.length - 1;
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const root = useRef<HTMLElement>(null);
 
   const go = useCallback((n: number) => setStep(Math.max(0, Math.min(last, n))), [last]);
@@ -40,9 +44,9 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
   const isPlaying = playing && step < last;
   useEffect(() => {
     if (!isPlaying) return;
-    const id = setTimeout(() => setStep((s) => s + 1), STEP_MS);
+    const id = setTimeout(() => setStep((s) => s + 1), STEP_MS / speed);
     return () => clearTimeout(id);
-  }, [isPlaying, step]);
+  }, [isPlaying, step, speed]);
 
   // Keyboard: arrows step, space plays or pauses, Home and End jump.
   // A full page listens everywhere; an embedded player only inside itself.
@@ -155,6 +159,19 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
               aria-label={t("step", { n: step, total: last })}
             />
             <span className={styles.step}>{t("step", { n: step, total: last })}</span>
+            <div className={styles.speeds} role="group" aria-label={t("speed")}>
+              {SPEEDS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className={styles.speed}
+                  aria-pressed={speed === s}
+                  onClick={() => setSpeed(s)}
+                >
+                  {s === 0.5 ? "½" : s}×
+                </button>
+              ))}
+            </div>
           </div>
           <p className={styles.keys}>{embedded ? t("keysEmbedded") : t("keys")}</p>
           {isLast && <ResultBanner replay={replay} names={names} />}

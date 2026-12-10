@@ -84,7 +84,8 @@
     },
     "none": "none",
     "fullPage": "Open the full page",
-    "keysEmbedded": "Click the player first, then: ← → step, space plays or pauses."
+    "keysEmbedded": "Click the player first, then: ← → step, space plays or pauses.",
+    "speed": "Speed"
   },
   "move": {
     "title": "The move",

@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { fireEvent, screen } from "@testing-library/react";
-import { describe, expect, test } from "vitest";
+import { act } from "react";
+import { describe, expect, test, vi } from "vitest";
 
 import type { Replay } from "@/lib/replay";
 import { renderIn } from "@/test/render";
@@ -51,6 +52,24 @@ describe("ReplayViewer", () => {
     renderIn(<ReplayViewer replay={replay} id={ID} embedded />);
     fireEvent.keyDown(screen.getByRole("button", { name: "Next move" }), { key: "ArrowRight" });
     expect(position()).toBe(`Move 1 of ${total}`);
+  });
+
+  test("speed sets how fast auto-play moves: 1× is a move every 1.6 s, 4× every 0.4 s", () => {
+    vi.useFakeTimers();
+    try {
+      renderIn(<ReplayViewer replay={replay} id={ID} />);
+      fireEvent.click(screen.getByRole("button", { name: "Play" }));
+      act(() => vi.advanceTimersByTime(1600));
+      expect(position()).toBe(`Move 1 of ${total}`);
+      fireEvent.click(screen.getByRole("button", { name: "4×" }));
+      expect(screen.getByRole("button", { name: "4×" }).getAttribute("aria-pressed")).toBe("true");
+      act(() => vi.advanceTimersByTime(400));
+      expect(position()).toBe(`Move 2 of ${total}`);
+      act(() => vi.advanceTimersByTime(400));
+      expect(position()).toBe(`Move 3 of ${total}`);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   test("on its own page, it leads back to all games", () => {

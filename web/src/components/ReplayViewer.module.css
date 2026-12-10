@@ -118,6 +118,32 @@
   color: var(--muted);
 }
 
+/* Auto-play speed: a small switch at the end of the controls. */
+.speeds {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+
+.speed {
+  min-width: 2.5rem;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.speed[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 .keys {
   font-size: var(--text-xs);
   color: var(--muted);
