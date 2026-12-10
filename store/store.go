@@ -85,6 +85,10 @@ CREATE TABLE decisions (
 	attempts  TEXT,             -- JSON: every raw reply, rejection reason and time
 	PRIMARY KEY (game_id, seq)
 );
+`, `
+-- Every lobby answer in order, rejected ones included (JSON). NULL for
+-- lobbies saved before this column existed.
+ALTER TABLE lobby_choices ADD COLUMN tries TEXT;
 `}
 
 // Store wraps the database connection.
@@ -343,10 +347,14 @@ func (s *Store) SaveLobby(ctx context.Context, tournamentID int64, playerIDs map
 	}
 	defer tx.Rollback()
 	for i, c := range r.Choices {
+		tries, err := json.Marshal(c.Tries)
+		if err != nil {
+			return err
+		}
 		if _, err := tx.ExecContext(ctx, `INSERT INTO lobby_choices
-			(tournament_id, seq, player_id, asked, given, reason, attempts, drafted)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-			tournamentID, i, playerIDs[c.Name], c.Asked, string(c.Given), c.Reason, c.Attempts, c.Drafted); err != nil {
+			(tournament_id, seq, player_id, asked, given, reason, attempts, drafted, tries)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			tournamentID, i, playerIDs[c.Name], c.Asked, string(c.Given), c.Reason, c.Attempts, c.Drafted, string(tries)); err != nil {
 			return err
 		}
 	}

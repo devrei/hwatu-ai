@@ -127,7 +127,7 @@ func (s *Store) events(ctx context.Context, gameID int64) ([]game.Event, error) 
 }
 
 func (s *Store) lobbyChoices(ctx context.Context, tournamentID int64) ([]lobby.Choice, error) {
-	rows, err := s.db.QueryContext(ctx, `SELECT p.name, l.asked, l.given, l.reason, l.attempts, l.drafted
+	rows, err := s.db.QueryContext(ctx, `SELECT p.name, l.asked, l.given, l.reason, l.attempts, l.drafted, l.tries
 		FROM lobby_choices l JOIN players p ON p.id = l.player_id
 		WHERE l.tournament_id = ? ORDER BY l.seq`, tournamentID)
 	if err != nil {
@@ -137,8 +137,14 @@ func (s *Store) lobbyChoices(ctx context.Context, tournamentID int64) ([]lobby.C
 	var out []lobby.Choice
 	for rows.Next() {
 		var c lobby.Choice
-		if err := rows.Scan(&c.Name, &c.Asked, &c.Given, &c.Reason, &c.Attempts, &c.Drafted); err != nil {
+		var tries sql.NullString // NULL for lobbies saved before tries were kept
+		if err := rows.Scan(&c.Name, &c.Asked, &c.Given, &c.Reason, &c.Attempts, &c.Drafted, &tries); err != nil {
 			return nil, err
+		}
+		if tries.Valid {
+			if err := json.Unmarshal([]byte(tries.String), &c.Tries); err != nil {
+				return nil, err
+			}
 		}
 		out = append(out, c)
 	}

@@ -191,7 +191,8 @@ func TestReplayLoadsAndVerifies(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	lob := lobby.Result{Choices: []lobby.Choice{{Name: "explainer", Asked: "player", Given: lobby.Player, Reason: "ready", Attempts: 1}}}
+	lob := lobby.Result{Choices: []lobby.Choice{{Name: "explainer", Asked: "player", Given: lobby.Player, Reason: "ready", Attempts: 2,
+		Tries: []lobby.Try{{Asked: "dealer", Reason: "?", Problem: "not a role"}, {Asked: "player", Reason: "ready"}}}}}
 	if err := s.SaveLobby(ctx, tid, ids, lob); err != nil {
 		t.Fatal(err)
 	}
@@ -208,6 +209,9 @@ func TestReplayLoadsAndVerifies(t *testing.T) {
 	}
 	if r.Seats != rec.Seats || r.Result != rec.Result || len(r.Lobby) != 1 || r.Lobby[0].Reason != "ready" {
 		t.Errorf("replay %+v", r)
+	}
+	if !reflect.DeepEqual(r.Lobby[0].Tries, lob.Choices[0].Tries) {
+		t.Errorf("lobby tries loaded as %+v", r.Lobby[0].Tries)
 	}
 	// The saved game, read back, must replay to exactly the same result.
 	if err := arena.Verify(r.Rules, r.Record()); err != nil {
