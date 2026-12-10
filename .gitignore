@@ -1,11 +1,11 @@
 .DS_Store
 /out/
 *.test
-/data/
+/engine/data/
 
 # Card PNG originals stay local; the committed versions are WebP (scripts/cards-to-webp.sh)
 /assets/cards/*.png
-/bin/
+/engine/bin/
 
 # Private planning notes, kept out of the repo
 /docs/PLAN.md

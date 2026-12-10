@@ -4,7 +4,7 @@
 // game whose result differs from what was saved.
 //
 //	go run ./cmd/replay                       # list the latest tournament's games
-//	go run ./cmd/replay -game 12 -out replays/gogo-vs-imo.json
+//	go run ./cmd/replay -game 12 -out ../replays/gogo-vs-imo.json
 //	go run ./cmd/replay -match 7              # whole scene, to data/scenes/ (not committed)
 package main
 

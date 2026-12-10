@@ -15,7 +15,7 @@ import (
 // that gpt-oss:20b actually played.
 func recorded(t *testing.T) (game.Rules, arena.Record) {
 	t.Helper()
-	b, err := os.ReadFile("../replays/2026-12-10-gogo-vs-imo.json")
+	b, err := os.ReadFile("../../replays/2026-12-10-gogo-vs-imo.json")
 	if err != nil {
 		t.Fatal(err)
 	}
