@@ -13,8 +13,10 @@ export default async function Rules({ params }: PageProps<"/[locale]/rules">) {
   const t = await getTranslations("rules");
   return (
     <main className={styles.page}>
-      <h1 className={styles.heading}>{t("title")}</h1>
-      <p className={styles.intro}>{t("intro")}</p>
+      <header className={styles.head}>
+        <h1 className={styles.heading}>{t("title")}</h1>
+        <p className={styles.intro}>{t("intro")}</p>
+      </header>
       <section className={styles.step} aria-labelledby="deck">
         <h2 id="deck" className={styles.stepTitle}>
           <span className={styles.stepNo}>1</span>
