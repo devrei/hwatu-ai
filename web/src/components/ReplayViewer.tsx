@@ -30,6 +30,7 @@ const SPEEDS = [0.5, 1, 2, 4] as const;
 export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay; id: string; embedded?: boolean }) {
   const t = useTranslations("replay");
   const tl = useTranslations("lobby");
+  const tGames = useTranslations("games");
   const locale = useLocale();
   const names: [string, string] = [shortName(replay.seats[0]), shortName(replay.seats[1])];
   const last = replay.frames.length - 1;
@@ -96,7 +97,7 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
       ref={root}
       className={embedded ? styles.embedded : styles.page}
       tabIndex={embedded ? -1 : undefined}
-      aria-label={embedded ? `${names[0]} vs ${names[1]}` : undefined}
+      aria-label={embedded ? tGames("vs", { a: names[0], b: names[1] }) : undefined}
     >
       <div className={styles.top}>
         <div>
@@ -107,11 +108,11 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
           )}
           {embedded ? (
             <h3 className={styles.title}>
-              {names[0]} vs {names[1]}
+              {tGames("vs", { a: names[0], b: names[1] })}
             </h3>
           ) : (
             <h1 className={styles.title}>
-              {names[0]} vs {names[1]}
+              {tGames("vs", { a: names[0], b: names[1] })}
             </h1>
           )}
         </div>
