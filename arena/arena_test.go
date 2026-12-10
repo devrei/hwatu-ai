@@ -46,3 +46,35 @@ func TestViewHidesOpponentHand(t *testing.T) {
 		t.Errorf("view %+v", v)
 	}
 }
+
+// talker explains every move, like an AI agent.
+type talker struct{ Greedy }
+
+func (talker) Name() string { return "talker" }
+func (talker) Explain() *Explanation {
+	return &Explanation{Model: "test", Reason: "biggest capture"}
+}
+
+func TestDecisionsAreLogged(t *testing.T) {
+	rec := Match(5, game.DefaultRules(), [2]Player{talker{}, cheater{}})
+	if len(rec.Decisions) == 0 {
+		t.Fatal("no decisions logged")
+	}
+	illegal := [2]int{}
+	last := -1
+	for _, d := range rec.Decisions {
+		if d.EventSeq < last || d.EventSeq > len(rec.Events) {
+			t.Fatalf("event index %d out of order", d.EventSeq)
+		}
+		last = d.EventSeq
+		if !d.Legal {
+			illegal[d.Seat]++
+		}
+		if (d.Why != nil) != (d.Seat == 0) {
+			t.Errorf("seat %d: explanation %v", d.Seat, d.Why)
+		}
+	}
+	if illegal != rec.Illegal {
+		t.Errorf("illegal per seat: decisions %v, record %v", illegal, rec.Illegal)
+	}
+}

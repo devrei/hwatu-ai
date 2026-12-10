@@ -159,6 +159,9 @@ func (g *Game) Result() Result { return g.result }
 // Events returns a copy of the log so far.
 func (g *Game) Events() []Event { return slices.Clone(g.events) }
 
+// EventCount is how many events have happened so far, without copying them.
+func (g *Game) EventCount() int { return len(g.events) }
+
 // Score returns a player's current pile score.
 func (g *Game) Score(player int) int { return hwatu.ScorePile(g.piles[player]).Total() }
 

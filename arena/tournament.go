@@ -23,11 +23,42 @@ func (s Stats) Net() int { return s.PointsWon - s.PointsLost }
 
 // Record is everything worth keeping about one finished game.
 type Record struct {
-	Seed    uint64
-	Seats   [2]string // player names; seat 0 moved first
-	Result  game.Result
-	Illegal [2]int
-	Events  []game.Event
+	Seed      uint64
+	Seats     [2]string // player names; seat 0 moved first
+	Result    game.Result
+	Illegal   [2]int
+	Events    []game.Event
+	Decisions []Decision // every move, in order, with the AI's own words when there are any
+}
+
+// Decision is one move a player chose, as the arena saw it.
+type Decision struct {
+	Seat     int          `json:"seat"`
+	EventSeq int          `json:"eventSeq"` // index of the first event this move caused
+	Options  []game.Move  `json:"options"`  // the legal moves offered
+	Chosen   game.Move    `json:"chosen"`   // what the player answered, legal or not
+	Legal    bool         `json:"legal"`    // false: the referee played Options[0] instead
+	Why      *Explanation `json:"why,omitempty"`
+}
+
+// Explanation is what an AI player says about its own decision. Bots have none.
+type Explanation struct {
+	Model    string    `json:"model"`
+	Reason   string    `json:"reason"`
+	Attempts []Attempt `json:"attempts"` // every reply, including invalid ones; empty when there was only one option
+}
+
+// Attempt is one raw reply from the model.
+type Attempt struct {
+	Reply   string `json:"reply"`             // exactly what the model sent
+	Problem string `json:"problem,omitempty"` // why the referee rejected it, if it did
+	Ms      int64  `json:"ms"`                // how long the model took
+}
+
+// Explainer is a Player that can describe its last decision. The arena asks
+// right after each move, so AI players can hand over their raw replies.
+type Explainer interface {
+	Explain() *Explanation
 }
 
 // Match plays one game. Seat 0 moves first. Illegal moves are counted and
@@ -42,11 +73,18 @@ func Match(seed uint64, rules game.Rules, seats [2]Player) Record {
 		// The player only gets its own view and a copy of the legal moves,
 		// so it can neither peek at hidden cards nor change the real list.
 		m := seats[p].Choose(g.ViewFor(p), slices.Clone(legal))
+		d := Decision{Seat: p, EventSeq: g.EventCount(), Options: legal, Chosen: m, Legal: true}
+		// A "type assertion": does this player also have an Explain method?
+		if ex, ok := seats[p].(Explainer); ok {
+			d.Why = ex.Explain()
+		}
 		// "if err := ...; err != nil" runs Apply and checks its error in one line.
 		if err := g.Apply(m); err != nil {
 			rec.Illegal[p]++
+			d.Legal = false
 			_ = g.Apply(legal[0])
 		}
+		rec.Decisions = append(rec.Decisions, d)
 	}
 	rec.Result = g.Result()
 	rec.Events = g.Events()
