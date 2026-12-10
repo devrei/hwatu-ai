@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useSyncExternalStore } from "react";
 
 import { LANGUAGES, routing } from "@/i18n/routing";
+import { BASE_PATH } from "@/lib/base";
 
 import styles from "./SiteHeader.module.css";
 
@@ -63,8 +64,7 @@ export function SiteHeader() {
   // Keep the same page, in the other language, with its ?move= and #section.
   // The router adds the base path itself, so strip it from the current address first.
   function chooseLanguage(next: string) {
-    const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-    const rest = window.location.pathname.slice(base.length).split("/").slice(2).join("/");
+    const rest = window.location.pathname.slice(BASE_PATH.length).split("/").slice(2).join("/");
     router.push(`/${next}/${rest}${window.location.search}${window.location.hash}`);
   }
 

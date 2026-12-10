@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { withBase } from "@/lib/base";
 import { reached, type Replay, replayFacts, shortName, shownLines } from "@/lib/replay";
 
 import { Board } from "./Board";
@@ -270,8 +271,7 @@ function ShareMove({ id, step, title }: { id: string; step: number; title: strin
   }, [status]);
 
   async function share() {
-    const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-    const url = new URL(`${base}/${locale}/replays/${id}/`, window.location.origin);
+    const url = new URL(withBase(`/${locale}/replays/${id}/`), window.location.origin);
     if (step > 0) url.searchParams.set("move", String(step));
     const link = url.toString();
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {

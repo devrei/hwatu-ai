@@ -6,6 +6,7 @@
 // loader, and hwatu.wasm. The engine then lives on globalThis.hwatu, whose
 // functions take and return JSON text; this file wraps them in typed calls.
 
+import { withBase } from "./base";
 import type { GameEvent, Move, Result } from "./replay";
 
 export type DeckCard = {
@@ -132,7 +133,7 @@ export function loadEngine(): Promise<Engine> {
   loading ??= (async () => {
     // Already running on this page (the tests start it themselves).
     if (globalThis.hwatu) return wrap(globalThis.hwatu);
-    const base = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/engine`;
+    const base = withBase("/engine");
     if (!globalThis.Go) await loadScript(`${base}/wasm_exec.js`);
     const go = new globalThis.Go();
     const { instance } = await WebAssembly.instantiateStreaming(fetch(`${base}/hwatu.wasm`), go.importObject);

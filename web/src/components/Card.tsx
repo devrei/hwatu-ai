@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { withBase } from "@/lib/base";
 import { cardName } from "@/lib/cards";
 
 import styles from "./Card.module.css";
@@ -21,7 +22,7 @@ export function Card({
   const classes = [styles.card, small && styles.small, large && styles.large, lit && styles.lit].filter(Boolean).join(" ");
   return (
     <Image
-      src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/cards/${id}.webp`}
+      src={withBase(`/cards/${id}.webp`)}
       alt={cardName(id, locale)}
       title={cardName(id, locale)}
       width={240}

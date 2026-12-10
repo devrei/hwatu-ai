@@ -4,12 +4,12 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { routing } from "@/i18n/routing";
+import { BASE_PATH, withBase } from "@/lib/base";
 
 // Where the site is published. Share images and links must be full
 // addresses, so the build needs it; GitHub Pages puts the site under its
 // base path. SITE_URL overrides it for any other host.
-const BASE = process.env.BASE_PATH ?? "";
-export const SITE_URL = process.env.SITE_URL ?? `https://devrei.github.io${BASE}`;
+export const SITE_URL = process.env.SITE_URL ?? `https://devrei.github.io${BASE_PATH}`;
 
 /** Open Graph wants a language and a region. */
 const OG_LOCALE: Record<string, string> = { en: "en_GB", ko: "ko_KR", "es-MX": "es_MX" };
@@ -64,6 +64,6 @@ export async function messageMetadata(locale: string, path: string, titleKey: st
  * built on the site's address like share links, so they carry the base path.
  */
 export const ICONS: Metadata["icons"] = {
-  icon: [{ url: `${BASE}/icon.png`, type: "image/png", sizes: "512x512" }],
-  apple: [{ url: `${BASE}/apple-icon.png`, sizes: "180x180" }],
+  icon: [{ url: withBase("/icon.png"), type: "image/png", sizes: "512x512" }],
+  apple: [{ url: withBase("/apple-icon.png"), sizes: "180x180" }],
 };
