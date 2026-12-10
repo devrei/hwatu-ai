@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Card } from "@/components/Card";
 import { routing } from "@/i18n/routing";
-import { KIND_ORDER, parseCard, RAIN_BRIGHT, SWING_ANIMAL } from "@/lib/cards";
+import { parseCard, RAIN_BRIGHT, sortByKind, SWING_ANIMAL } from "@/lib/cards";
 import { monthCards } from "@/lib/load";
 import { pageMetadata } from "@/lib/meta";
 import {
@@ -97,13 +97,7 @@ export default async function MonthPage({
           {t("months.cardsTitle")}
         </h2>
         <ul className={styles.cards}>
-          {monthCards(n)
-            .sort(
-              (a, b) =>
-                KIND_ORDER.indexOf(parseCard(a).kind) -
-                KIND_ORDER.indexOf(parseCard(b).kind),
-            )
-            .map((id) => {
+          {sortByKind(monthCards(n)).map((id) => {
               const { kind } = parseCard(id);
               return (
                 <li key={id} className={styles.card}>

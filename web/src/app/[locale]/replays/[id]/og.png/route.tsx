@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { routing } from "@/i18n/routing";
-import { KIND_ORDER, parseCard } from "@/lib/cards";
+import { sortByKind } from "@/lib/cards";
 import { loadReplay, replayIds } from "@/lib/load";
 import { CardFan, cardImage, OgFrame, ogColours, ogResponse, WRAP } from "@/lib/og";
 import { replayFacts } from "@/lib/replay";
@@ -25,7 +25,7 @@ export async function GET(_: Request, { params }: RouteContext<"/[locale]/replay
   const foot = t("replay.recorded", { model, date });
   // The winner's captured cards, best kinds first; after a nagari, the first player's.
   const pile = r.frames[r.frames.length - 1].piles[Math.max(r.result.winner, 0)];
-  const best = [...pile].sort((a, b) => KIND_ORDER.indexOf(parseCard(a).kind) - KIND_ORDER.indexOf(parseCard(b).kind)).slice(0, 5);
+  const best = sortByKind(pile).slice(0, 5);
   const cards = await Promise.all(best.map((cid) => cardImage(cid, 132)));
   return ogResponse(
     <OgFrame foot={foot}>

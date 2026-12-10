@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "vitest";
 
-import { cardName, groupPile, parseCard } from "./cards.ts";
+import { cardName, groupPile, parseCard, sortByKind } from "./cards.ts";
 import { modelOf, reached, replayFacts, shortName } from "./replay.ts";
 
 test("card names in English, Korean and Spanish", () => {
@@ -41,4 +41,10 @@ test("a replay's facts: short names, winner, points, model and day", () => {
   const r = JSON.parse(readFileSync(join(process.cwd(), "..", "replays", "2026-12-10-gogo-vs-imo.json"), "utf8"));
   assert.deepEqual(replayFacts(r), { names: ["gogo", "imo"], winner: "imo", points: 16, model: "gpt-oss:20b", date: "2026-12-10" });
   assert.equal(replayFacts({ ...r, result: { ...r.result, winner: -1 } }).winner, null);
+});
+
+test("cards sort brights first and junk last, without changing the input", () => {
+  const ids = ["01-junk-1", "01-ribbon", "11-double-junk", "01-bright"];
+  assert.deepEqual(sortByKind(ids), ["01-bright", "01-ribbon", "11-double-junk", "01-junk-1"]);
+  assert.equal(ids[0], "01-junk-1");
 });

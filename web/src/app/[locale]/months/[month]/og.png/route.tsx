@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { routing } from "@/i18n/routing";
-import { KIND_ORDER, parseCard } from "@/lib/cards";
+import { sortByKind } from "@/lib/cards";
 import { monthCards } from "@/lib/load";
 import { MONTH_PAGES } from "@/lib/months";
 import { cardImage, OgFrame, ogColours, ogResponse, WRAP } from "@/lib/og";
@@ -22,7 +22,7 @@ export async function GET(_: Request, { params }: RouteContext<"/[locale]/months
   const flower = t(`months.${n}.flower`);
   const korean = t(`months.${n}.korean`);
   const foot = t("months.indexTitle");
-  const ids = monthCards(n).sort((a, b) => KIND_ORDER.indexOf(parseCard(a).kind) - KIND_ORDER.indexOf(parseCard(b).kind));
+  const ids = sortByKind(monthCards(n));
   const cards = await Promise.all(ids.map((id) => cardImage(id, 120)));
   return ogResponse(
     <OgFrame foot={foot}>

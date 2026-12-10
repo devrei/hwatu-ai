@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Card } from "@/components/Card";
-import { KIND_ORDER, parseCard } from "@/lib/cards";
+import { sortByKind } from "@/lib/cards";
 import { monthCards } from "@/lib/load";
 import { MONTH_PAGES } from "@/lib/months";
 import { messageMetadata } from "@/lib/meta";
@@ -27,9 +27,7 @@ export default async function Months({ params }: PageProps<"/[locale]/months">) 
       <ul className={styles.months}>
         {MONTH_PAGES.map((n) => {
           // Same order as on the month's page: brights first, junk last.
-          const cards = monthCards(n).sort(
-            (a, b) => KIND_ORDER.indexOf(parseCard(a).kind) - KIND_ORDER.indexOf(parseCard(b).kind),
-          );
+          const cards = sortByKind(monthCards(n));
           return (
             <li key={n}>
               <Link href={`/${locale}/months/${n}/`} className={styles.month}>

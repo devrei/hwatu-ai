@@ -39,6 +39,11 @@ export const SWING_ANIMAL = "09-animal";
 /** Display order inside a captured pile: brights, animals, ribbons, junk. */
 export const KIND_ORDER: CardKind[] = ["bright", "animal", "ribbon", "double-junk", "junk"];
 
+/** Card ids in display order, brights first and junk last; the input is left as it was. */
+export function sortByKind(ids: string[]): string[] {
+  return [...ids].sort((a, b) => KIND_ORDER.indexOf(parseCard(a).kind) - KIND_ORDER.indexOf(parseCard(b).kind));
+}
+
 export function groupPile(ids: string[]): Record<"bright" | "animal" | "ribbon" | "junk", string[]> {
   const g = { bright: [] as string[], animal: [] as string[], ribbon: [] as string[], junk: [] as string[] };
   for (const id of ids) {
