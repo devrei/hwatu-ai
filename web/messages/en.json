@@ -98,7 +98,30 @@
     "said": "{name} said:",
     "tries": "The first {n, plural, one {answer was} other {# answers were}} refused by the referee.",
     "illegal": "The referee refused this move and played the first legal one instead.",
-    "time": "Thought for {s} s"
+    "time": "Thought for {s} s",
+    "tools": {
+      "used": "{n, plural, one {Used 1 tool} other {Used # tools}}",
+      "scoreIf": "Score if: {move}",
+      "scoreIfAnswer": "Captures {cards}. Score {now} now, {after} after (before the flip).",
+      "scoreIfNothing": "Captures nothing. Score {now} now, {after} after (before the flip).",
+      "unseen": "Cards not yet seen: {month}",
+      "unseenNone": "None: all four have been seen.",
+      "other": "Asked: {name}",
+      "go": "go",
+      "stop": "stop"
+    },
+    "view": {
+      "label": "View",
+      "chat": "Chat",
+      "move": "This move"
+    },
+    "chat": {
+      "play": "Plays the {card}.",
+      "playOn": "Plays the {card} on the {target}.",
+      "take": "Takes the {target}.",
+      "go": "Calls go!",
+      "stop": "Calls stop."
+    }
   },
   "commentary": {
     "title": "Commentary",

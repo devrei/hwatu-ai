@@ -1,0 +1,141 @@
+/* Chat or this move: a small two-way switch beside the panel's title. */
+.views {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+
+.viewButton {
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.viewButton[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The chat scrolls on its own, so a long game never stretches the page. */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: 32rem;
+  margin: 0;
+  padding: 0 var(--space-1) 0 0;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+
+.system {
+  align-self: center;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* The first player speaks from the left, the second from the right. */
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 88%;
+  font-size: var(--text-sm);
+  opacity: 0.75;
+}
+
+.latest {
+  opacity: 1;
+}
+
+.seat0 {
+  align-self: flex-start;
+}
+
+.seat1 {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.who {
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.seat0 .who {
+  color: var(--accent);
+}
+
+.seat1 .who {
+  color: var(--accent-2);
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.seat0 .bubble {
+  border-top-left-radius: 2px;
+}
+
+.seat1 .bubble {
+  border-top-right-radius: 2px;
+}
+
+.latest .bubble {
+  border-color: var(--accent);
+}
+
+.reason {
+  color: var(--muted);
+}
+
+/* Tools sit under the message as extra detail: what was asked, and the engine's answer. */
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-1);
+  padding: var(--space-3);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-control);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.toolsLabel {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.toolList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ask {
+  color: var(--text);
+  font-weight: 700;
+}
