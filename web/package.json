@@ -8,6 +8,7 @@
     "prebuild": "node scripts/copy-assets.mjs && sh ../scripts/build-wasm.sh",
     "build": "next build",
     "lint": "eslint",
+    "pretest": "sh ../scripts/build-wasm.sh",
     "test": "vitest run",
     "test:watch": "vitest"
   },

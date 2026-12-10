@@ -130,6 +130,8 @@ let loading: Promise<Engine> | null = null;
 /** Loads the engine once per page; later calls share the same promise. */
 export function loadEngine(): Promise<Engine> {
   loading ??= (async () => {
+    // Already running on this page (the tests start it themselves).
+    if (globalThis.hwatu) return wrap(globalThis.hwatu);
     const base = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/engine`;
     if (!globalThis.Go) await loadScript(`${base}/wasm_exec.js`);
     const go = new globalThis.Go();
