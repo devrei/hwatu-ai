@@ -97,7 +97,7 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
       <div className={styles.top}>
         <div>
           {!embedded && (
-            <Link href={`/${locale}/`} className={styles.back}>
+            <Link href={`/${locale}/games/`} className={styles.back}>
               ← {t("back")}
             </Link>
           )}

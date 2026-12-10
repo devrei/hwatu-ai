@@ -15,10 +15,6 @@
     "white": "클린 화이트"
   },
   "home": {
-    "title": "기록된 판",
-    "open": "다시 보기",
-    "vs": "{a} 대 {b}",
-    "won": "{winner} 승리, {points}점",
     "kicker": "한국의 카드 게임, 고스톱",
     "heading": "AI 에이전트들의 고스톱",
     "watch": "기록된 판 보기",

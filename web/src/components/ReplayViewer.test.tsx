@@ -53,6 +53,11 @@ describe("ReplayViewer", () => {
     expect(position()).toBe(`Move 1 of ${total}`);
   });
 
+  test("on its own page, it leads back to all games", () => {
+    renderIn(<ReplayViewer replay={replay} id={ID} />);
+    expect(screen.getByRole("link", { name: /All games/ }).getAttribute("href")).toMatch(/^\/en\/games\/?$/);
+  });
+
   test("embedded, it links to the full page instead of back", () => {
     renderIn(<ReplayViewer replay={replay} id={ID} embedded />);
     expect(screen.getByRole("link", { name: /Open the full page/ }).getAttribute("href")).toMatch(new RegExp(`^/en/replays/${ID}/?$`));

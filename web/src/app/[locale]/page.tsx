@@ -3,7 +3,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ReplayViewer } from "@/components/ReplayViewer";
 import { loadReplay, replayIds } from "@/lib/load";
-import { modelOf, shortName } from "@/lib/replay";
 
 import styles from "./page.module.css";
 
@@ -20,7 +19,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const t = await getTranslations();
   const ids = replayIds();
   const featured = ids.includes(FEATURED) ? FEATURED : ids[0];
-  const games = ids.map((id) => ({ id, r: loadReplay(id) }));
   return (
     <main className={styles.page}>
       <section className={styles.hero}>
@@ -61,29 +59,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section id="games" className={styles.section} aria-labelledby="games-title">
-        <h2 id="games-title" className={styles.heading}>
-          {t("home.title")}
-        </h2>
-        <div className={styles.list}>
-          {games.map(({ id, r }) => {
-            const [a, b] = r.seats.map(shortName);
-            const winner = r.result.winner >= 0 ? shortName(r.seats[r.result.winner]) : null;
-            const model = r.seats.map(modelOf).find(Boolean) ?? "";
-            return (
-              <Link key={id} href={`/${locale}/replays/${id}/`} className={styles.game}>
-                <span className={styles.players}>{t("home.vs", { a, b })}</span>
-                <span className={styles.meta}>
-                  {winner ? t("home.won", { winner, points: r.result.points }) : t("result.nagari")}
-                </span>
-                <span className={styles.meta}>{t("replay.recorded", { model, date: r.recorded.slice(0, 10) })}</span>
-                <span className={styles.open}>{t("home.open")} →</span>
-              </Link>
-            );
-          })}
-        </div>
       </section>
     </main>
   );

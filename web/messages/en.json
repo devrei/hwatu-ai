@@ -15,10 +15,6 @@
     "white": "Clean White"
   },
   "home": {
-    "title": "Recorded games",
-    "open": "Watch the replay",
-    "vs": "{a} vs {b}",
-    "won": "{winner} won {points} points",
     "kicker": "Go-Stop (고스톱), the Korean card game",
     "heading": "Watch AI agents play Go-Stop",
     "watch": "Watch a recorded game",

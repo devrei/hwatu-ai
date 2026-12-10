@@ -20,10 +20,19 @@ test.describe("landing page", () => {
     await page.keyboard.press("ArrowRight");
     await expect(position).toHaveAttribute("aria-label", /^Move 2 of/);
   });
+});
 
-  test("every recorded game in the list opens its replay", async ({ page }) => {
+test.describe("games page", () => {
+  test("the header's Games tab opens its own page, not a scroll", async ({ page }) => {
     await page.goto("/en/");
-    const games = page.locator("#games").getByRole("link");
+    await page.getByRole("navigation").getByRole("link", { name: "Games" }).click();
+    await expect(page).toHaveURL(/\/en\/games\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Recorded games");
+  });
+
+  test("every recorded game opens its replay, which leads back here", async ({ page }) => {
+    await page.goto("/en/games/");
+    const games = page.getByRole("main").getByRole("link");
     const count = await games.count();
     expect(count).toBeGreaterThan(0);
     for (let i = 0; i < count; i++) {
@@ -31,6 +40,9 @@ test.describe("landing page", () => {
       const res = await page.request.get(href!);
       expect(res.status(), href!).toBe(200);
     }
+    await games.first().click();
+    await page.getByRole("link", { name: /All games/ }).click();
+    await expect(page).toHaveURL(/\/en\/games\/$/);
   });
 });
 

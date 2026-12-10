@@ -72,7 +72,7 @@ export function SiteHeader() {
         <span className={styles.brandEn}>Hwatu Arena</span>
       </Link>
       <nav className={styles.nav}>
-        <Link href={`/${locale}/#games`} className={styles.navLink}>
+        <Link href={`/${locale}/games/`} className={styles.navLink}>
           {t("games")}
         </Link>
         <Link href={`/${locale}/rules/`} className={styles.navLink}>
