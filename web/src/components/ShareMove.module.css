@@ -1,0 +1,24 @@
+/* Share: the button, and under it a short note once the link is copied. */
+.share {
+  position: relative;
+  display: inline-flex;
+}
+
+.shareStatus {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  z-index: 1;
+  font-size: var(--text-xs);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.shareStatus:empty {
+  display: none;
+}
+
+.shareStatus code {
+  user-select: all;
+  color: var(--text);
+}

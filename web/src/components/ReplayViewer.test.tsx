@@ -83,6 +83,7 @@ describe("ReplayViewer", () => {
     expect(screen.getByRole("link", { name: /Open the full page/ }).getAttribute("href")).toMatch(new RegExp(`^/en/replays/${ID}/?$`));
     expect(screen.queryByRole("link", { name: /All games/ })).toBeNull();
   });
+
   test("space on the lobby's summary opens it, and does not start playback", () => {
     renderIn(<ReplayViewer replay={replay} id={ID} />);
     const summary = document.querySelector("summary");

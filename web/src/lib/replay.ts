@@ -108,3 +108,26 @@ export function shownLines(r: Replay): CommentaryLine[] {
 export function reached(eventSeq: number, frame: Frame, isLast: boolean): boolean {
   return eventSeq === 0 || eventSeq < frame.eventSeq || isLast;
 }
+
+/** The cards that moved in a step: everything its events name. Step 0, the deal, moved none. */
+export function movedAt(r: Replay, step: number): Set<string> {
+  const from = step === 0 ? 0 : r.frames[step - 1].eventSeq;
+  return new Set(r.events.slice(from, r.frames[step].eventSeq).flatMap((e) => e.cards ?? []));
+}
+
+/**
+ * The spectators' forecasts on screen at a step: those from the latest
+ * moment they were asked about (before the game, or after a go call) that
+ * the replay has reached, and the turn of that moment (null before the game).
+ */
+export function forecastsAt(r: Replay, step: number): { predictions: Prediction[]; turn: number | null } {
+  const frame = r.frames[step];
+  const isLast = step === r.frames.length - 1;
+  const all = r.predictions ?? [];
+  const moments = [...new Set(all.map((p) => p.eventSeq))].filter((s) => reached(s, frame, isLast));
+  const moment = moments.length ? Math.max(...moments) : null;
+  return {
+    predictions: all.filter((p) => p.eventSeq === moment),
+    turn: moment ? (r.events[moment]?.turn ?? null) : null,
+  };
+}

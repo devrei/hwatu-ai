@@ -1,0 +1,12 @@
+/* Each agent's chosen role and its reason. */
+.lobbyRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-sm);
+}
+
+.role {
+  color: var(--accent);
+  font-weight: 700;
+}
