@@ -1,0 +1,1545 @@
+{
+  "format": "hwatu-replay/1",
+  "gameId": 658,
+  "tournament": 7,
+  "note": "lobby match (seed 2)",
+  "recorded": "2026-12-10T04:03:19Z",
+  "rules": {
+    "StopAt": 7,
+    "PiBakMax": 7
+  },
+  "seed": 2,
+  "seats": [
+    "gogo (v2, gpt-oss:20b)",
+    "imo (v2, gpt-oss:20b)"
+  ],
+  "result": {
+    "winner": 1,
+    "points": 16,
+    "base": 8,
+    "gos": 0,
+    "piBak": false,
+    "gwangBak": false,
+    "goBak": true
+  },
+  "illegal": [
+    0,
+    0
+  ],
+  "lobby": [
+    {
+      "name": "rookie (v2, gpt-oss:20b)",
+      "asked": "spectator",
+      "given": "spectator",
+      "reason": "I’m new to playing, but I want to watch and learn.",
+      "attempts": 1,
+      "drafted": false
+    },
+    {
+      "name": "gogo (v2, gpt-oss:20b)",
+      "asked": "player",
+      "given": "player",
+      "reason": "게임이야, 승리의 스릴을 즐기려면 플레이어가 제일 좋지!",
+      "attempts": 1,
+      "drafted": false
+    },
+    {
+      "name": "imo (v2, gpt-oss:20b)",
+      "asked": "player",
+      "given": "player",
+      "reason": "I need to win this match and stop gogo from taking another holiday victory.",
+      "attempts": 1,
+      "drafted": false
+    },
+    {
+      "name": "neighbor (v2, gpt-oss:20b)",
+      "asked": "commentator",
+      "given": "commentator",
+      "reason": "I enjoy narrating the strategy and history of each hand.",
+      "attempts": 1,
+      "drafted": false
+    },
+    {
+      "name": "professor (v2, gpt-oss:20b)",
+      "asked": "spectator",
+      "given": "spectator",
+      "reason": "I prefer to analyze the game calmly and predict outcomes based on probability.",
+      "attempts": 1,
+      "drafted": false
+    },
+    {
+      "name": "halmeoni (v2, gpt-oss:20b)",
+      "asked": "spectator",
+      "given": "spectator",
+      "reason": "저는 관중으로서 경기를 지켜볼게요.",
+      "attempts": 2,
+      "drafted": false
+    },
+    {
+      "name": "chatterbox (v2, gpt-oss:20b)",
+      "asked": "spectator",
+      "given": "spectator",
+      "reason": "Let me cheer and predict the drama!",
+      "attempts": 2,
+      "drafted": false
+    }
+  ],
+  "events": [
+    {
+      "turn": 1,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "02-junk-1"
+      ]
+    },
+    {
+      "turn": 1,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "06-junk-1"
+      ]
+    },
+    {
+      "turn": 1,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "02-junk-1",
+        "02-animal"
+      ]
+    },
+    {
+      "turn": 1,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "06-junk-1",
+        "06-ribbon"
+      ]
+    },
+    {
+      "turn": 2,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "03-junk-1"
+      ]
+    },
+    {
+      "turn": 2,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "08-junk-2"
+      ]
+    },
+    {
+      "turn": 2,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "03-junk-1",
+        "03-ribbon"
+      ]
+    },
+    {
+      "turn": 3,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "07-ribbon"
+      ]
+    },
+    {
+      "turn": 3,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "02-ribbon"
+      ]
+    },
+    {
+      "turn": 3,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "07-ribbon",
+        "07-junk-2"
+      ]
+    },
+    {
+      "turn": 3,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "02-ribbon",
+        "02-junk-2"
+      ]
+    },
+    {
+      "turn": 4,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "08-junk-1"
+      ]
+    },
+    {
+      "turn": 4,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "10-ribbon"
+      ]
+    },
+    {
+      "turn": 4,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "08-junk-1",
+        "08-junk-2"
+      ]
+    },
+    {
+      "turn": 5,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "10-junk-1"
+      ]
+    },
+    {
+      "turn": 5,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "05-junk-2"
+      ]
+    },
+    {
+      "turn": 5,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "10-junk-1",
+        "10-ribbon"
+      ]
+    },
+    {
+      "turn": 5,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "05-junk-2",
+        "05-ribbon"
+      ]
+    },
+    {
+      "turn": 6,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "06-animal"
+      ]
+    },
+    {
+      "turn": 6,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "12-ribbon"
+      ]
+    },
+    {
+      "turn": 7,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "06-junk-2"
+      ]
+    },
+    {
+      "turn": 7,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "03-bright"
+      ]
+    },
+    {
+      "turn": 7,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "06-junk-2",
+        "06-animal"
+      ]
+    },
+    {
+      "turn": 8,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "12-bright"
+      ]
+    },
+    {
+      "turn": 8,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "09-junk-2"
+      ]
+    },
+    {
+      "turn": 8,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "12-bright",
+        "12-ribbon"
+      ]
+    },
+    {
+      "turn": 8,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "09-junk-2",
+        "09-junk-1"
+      ]
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "03-junk-2"
+      ]
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "09-animal"
+      ]
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "03-junk-2",
+        "03-bright"
+      ]
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "09-animal",
+        "09-ribbon"
+      ]
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "sseul"
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "steal",
+      "cards": [
+        "03-junk-1"
+      ]
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "go",
+      "score": 7
+    },
+    {
+      "turn": 10,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "12-double-junk"
+      ]
+    },
+    {
+      "turn": 10,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "08-animal"
+      ]
+    },
+    {
+      "turn": 11,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "04-animal"
+      ]
+    },
+    {
+      "turn": 11,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "10-animal"
+      ]
+    },
+    {
+      "turn": 12,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "04-ribbon"
+      ]
+    },
+    {
+      "turn": 12,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "10-junk-2"
+      ]
+    },
+    {
+      "turn": 12,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "04-ribbon",
+        "04-animal"
+      ]
+    },
+    {
+      "turn": 12,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "10-junk-2",
+        "10-animal"
+      ]
+    },
+    {
+      "turn": 13,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "11-bright"
+      ]
+    },
+    {
+      "turn": 13,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "07-junk-1"
+      ]
+    },
+    {
+      "turn": 14,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "11-double-junk"
+      ]
+    },
+    {
+      "turn": 14,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "08-bright"
+      ]
+    },
+    {
+      "turn": 14,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "11-double-junk",
+        "11-bright"
+      ]
+    },
+    {
+      "turn": 14,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "08-bright",
+        "08-animal"
+      ]
+    },
+    {
+      "turn": 15,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "01-ribbon"
+      ]
+    },
+    {
+      "turn": 15,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "05-junk-1"
+      ]
+    },
+    {
+      "turn": 16,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "01-junk-2"
+      ]
+    },
+    {
+      "turn": 16,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "12-animal"
+      ]
+    },
+    {
+      "turn": 16,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "01-junk-2",
+        "01-ribbon"
+      ]
+    },
+    {
+      "turn": 16,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "12-animal",
+        "12-double-junk"
+      ]
+    },
+    {
+      "turn": 17,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "04-junk-2"
+      ]
+    },
+    {
+      "turn": 17,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "05-animal"
+      ]
+    },
+    {
+      "turn": 17,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "05-animal",
+        "05-junk-1"
+      ]
+    },
+    {
+      "turn": 17,
+      "player": 0,
+      "kind": "go",
+      "score": 8
+    },
+    {
+      "turn": 18,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "04-junk-1"
+      ]
+    },
+    {
+      "turn": 18,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "07-animal"
+      ]
+    },
+    {
+      "turn": 18,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "04-junk-1",
+        "04-junk-2"
+      ]
+    },
+    {
+      "turn": 18,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "07-animal",
+        "07-junk-1"
+      ]
+    },
+    {
+      "turn": 18,
+      "player": 1,
+      "kind": "sseul"
+    },
+    {
+      "turn": 18,
+      "player": 1,
+      "kind": "steal",
+      "cards": [
+        "02-junk-1"
+      ]
+    },
+    {
+      "turn": 18,
+      "player": 1,
+      "kind": "stop",
+      "score": 8
+    }
+  ],
+  "decisions": [
+    {
+      "seat": 0,
+      "eventSeq": 0,
+      "options": [
+        {
+          "action": "play",
+          "card": "11-bright"
+        },
+        {
+          "action": "play",
+          "card": "03-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "02-junk-1",
+          "target": "02-animal"
+        },
+        {
+          "action": "play",
+          "card": "02-junk-1",
+          "target": "02-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "06-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "04-animal"
+        },
+        {
+          "action": "play",
+          "card": "07-ribbon"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "02-junk-1",
+        "target": "02-animal"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Grab a godori bird for quick points",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m6\",\"reason\":\"Grab a godori bird for quick points\"}",
+            "ms": 3065
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 4,
+      "options": [
+        {
+          "action": "play",
+          "card": "01-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "06-animal"
+        },
+        {
+          "action": "play",
+          "card": "04-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "12-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "08-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "12-bright"
+        },
+        {
+          "action": "play",
+          "card": "11-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "03-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "03-junk-1"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capture the 03-ribbon for a quick point",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m10\",\"reason\":\"Capture the 03-ribbon for a quick point\"}",
+            "ms": 3253
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 7,
+      "options": [
+        {
+          "action": "play",
+          "card": "11-bright"
+        },
+        {
+          "action": "play",
+          "card": "03-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "06-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "04-animal"
+        },
+        {
+          "action": "play",
+          "card": "07-ribbon"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "07-ribbon"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capture a junk card for a quick point.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m9\",\"reason\":\"Capture a junk card for a quick point.\"}",
+            "ms": 6336
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 11,
+      "options": [
+        {
+          "action": "play",
+          "card": "01-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "06-animal"
+        },
+        {
+          "action": "play",
+          "card": "04-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "12-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "08-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "12-bright"
+        },
+        {
+          "action": "play",
+          "card": "11-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "08-junk-1"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capture the 08-junk-2 for extra junk and potential bonus.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m6\",\"reason\":\"Capture the 08-junk-2 for extra junk and potential bonus.\"}",
+            "ms": 3153
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 14,
+      "options": [
+        {
+          "action": "play",
+          "card": "11-bright"
+        },
+        {
+          "action": "play",
+          "card": "03-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "06-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "04-animal"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "10-junk-1"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capture the 10-ribbon for a solid point boost",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m5\",\"reason\":\"Capture the 10-ribbon for a solid point boost\"}",
+            "ms": 2897
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 18,
+      "options": [
+        {
+          "action": "play",
+          "card": "01-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "06-animal"
+        },
+        {
+          "action": "play",
+          "card": "04-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "12-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "12-bright"
+        },
+        {
+          "action": "play",
+          "card": "11-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "06-animal"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "No capture possible; play 06-animal to keep options open.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m3\",\"reason\":\"No capture possible; play 06-animal to keep options open.\"}",
+            "ms": 17971
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 20,
+      "options": [
+        {
+          "action": "play",
+          "card": "11-bright"
+        },
+        {
+          "action": "play",
+          "card": "03-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "06-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "04-animal"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "06-junk-2"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capture the peony animal for a quick gain",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m5\",\"reason\":\"Capture the peony animal for a quick gain\"}",
+            "ms": 5923
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 23,
+      "options": [
+        {
+          "action": "play",
+          "card": "01-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "04-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "12-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "12-bright"
+        },
+        {
+          "action": "play",
+          "card": "11-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "12-bright"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capture the 12-ribbon with the bright for a quick point and a strong card.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m5\",\"reason\":\"Capture the 12-ribbon with the bright for a quick point and a strong card.\"}",
+            "ms": 4984
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 26,
+      "options": [
+        {
+          "action": "take",
+          "target": "09-ribbon"
+        },
+        {
+          "action": "take",
+          "target": "09-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "take",
+        "target": "09-junk-1"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Collect the 09-junk to move closer to a 10‑junk set.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m2\",\"reason\":\"Collect the 09-junk to move closer to a 10‑junk set.\"}",
+            "ms": 11274
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 27,
+      "options": [
+        {
+          "action": "play",
+          "card": "11-bright"
+        },
+        {
+          "action": "play",
+          "card": "03-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "04-animal"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "03-junk-2"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capture the bright 3 and hope the draw gives a good card.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m2\",\"reason\":\"Capture the bright 3 and hope the draw gives a good card.\"}",
+            "ms": 5371
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 33,
+      "options": [
+        {
+          "action": "stop"
+        },
+        {
+          "action": "go"
+        }
+      ],
+      "chosen": {
+        "action": "go"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "I love the thrill, so I'll go for more points!",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m2\",\"reason\":\"I love the thrill, so I'll go for more points!\"}",
+            "ms": 2749
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 34,
+      "options": [
+        {
+          "action": "play",
+          "card": "01-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "04-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "12-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "11-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "12-double-junk"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Play the 12‑double‑junk to keep options open for future captures.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m4\",\"reason\":\"Play the 12‑double‑junk to keep options open for future captures.\"}",
+            "ms": 6586
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 36,
+      "options": [
+        {
+          "action": "play",
+          "card": "11-bright"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "04-animal"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "04-animal"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Play the animal for a potential future capture and keep options open.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m5\",\"reason\":\"Play the animal for a potential future capture and keep options open.\"}",
+            "ms": 3914
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 38,
+      "options": [
+        {
+          "action": "play",
+          "card": "01-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "04-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "11-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "04-ribbon"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capture 04-animal for extra animal points and set up ribbon collection.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m3\",\"reason\":\"Capture 04-animal for extra animal points and set up ribbon collection.\"}",
+            "ms": 4568
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 42,
+      "options": [
+        {
+          "action": "play",
+          "card": "11-bright"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-ribbon"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "11-bright"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Play bright to try a quick capture and boost points.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m1\",\"reason\":\"Play bright to try a quick capture and boost points.\"}",
+            "ms": 3097
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 44,
+      "options": [
+        {
+          "action": "play",
+          "card": "01-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "11-double-junk"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "11-double-junk"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capture the 11-bright for 3 points to close the gap.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m3\",\"reason\":\"Capture the 11-bright for 3 points to close the gap.\"}",
+            "ms": 4459
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 48,
+      "options": [
+        {
+          "action": "play",
+          "card": "04-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-ribbon"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "01-ribbon"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Play 01-ribbon to risk more points",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m3\",\"reason\":\"Play 01-ribbon to risk more points\"}",
+            "ms": 5750
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 50,
+      "options": [
+        {
+          "action": "play",
+          "card": "01-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "01-junk-2"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capture the 01-ribbon to add a point.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m1\",\"reason\":\"Capture the 01-ribbon to add a point.\"}",
+            "ms": 9402
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 54,
+      "options": [
+        {
+          "action": "play",
+          "card": "04-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "04-junk-2"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "No immediate capture, just add junk to table",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m1\",\"reason\":\"No immediate capture, just add junk to table\"}",
+            "ms": 18186
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 57,
+      "options": [
+        {
+          "action": "stop"
+        },
+        {
+          "action": "go"
+        }
+      ],
+      "chosen": {
+        "action": "go"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Feeling lucky, go for more points",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m2\",\"reason\":\"Feeling lucky, go for more points\"}",
+            "ms": 4362
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 58,
+      "options": [
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "04-junk-1"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capturing a junk gives a point and may allow further capture from the draw pile.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m2\",\"reason\":\"Capturing a junk gives a point and may allow further capture from the draw pile.\"}",
+            "ms": 6149
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 64,
+      "options": [
+        {
+          "action": "stop"
+        },
+        {
+          "action": "go"
+        }
+      ],
+      "chosen": {
+        "action": "stop"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Already 8 points, safe to win",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m1\",\"reason\":\"Already 8 points, safe to win\"}",
+            "ms": 2997
+          }
+        ]
+      }
+    }
+  ]
+}
