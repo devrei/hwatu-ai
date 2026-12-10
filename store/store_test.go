@@ -221,6 +221,18 @@ func TestReplayLoadsAndVerifies(t *testing.T) {
 	if _, err := s.LoadReplay(ctx, gid+100); err == nil {
 		t.Error("a missing game should be an error")
 	}
+
+	// The whole scene: the lobby once, then the game without it.
+	m, err := s.LoadMatch(ctx, tid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(m.Lobby) != 1 || len(m.Games) != 1 || m.Games[0].Lobby != nil || m.Games[0].GameID != gid {
+		t.Errorf("match %+v", m)
+	}
+	if _, err := s.LoadMatch(ctx, tid+100); err == nil {
+		t.Error("a missing tournament should be an error")
+	}
 }
 
 func TestCommentaryRoundTrip(t *testing.T) {

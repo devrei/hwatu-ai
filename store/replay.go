@@ -159,3 +159,46 @@ func (s *Store) lobbyChoices(ctx context.Context, tournamentID int64) ([]lobby.C
 	}
 	return out, rows.Err()
 }
+
+// Match is a whole scene: the lobby once, then every game of the tournament.
+type Match struct {
+	Format     string         `json:"format"` // "hwatu-match/1"
+	Tournament int64          `json:"tournament"`
+	Note       string         `json:"note"`
+	Recorded   string         `json:"recorded"`
+	Rules      game.Rules     `json:"rules"`
+	Lobby      []lobby.Choice `json:"lobby,omitempty"`
+	Games      []Replay       `json:"games"` // each without the lobby, which is above
+}
+
+// LoadMatch reads a tournament's lobby and all its games, in play order.
+func (s *Store) LoadMatch(ctx context.Context, tournamentID int64) (Match, error) {
+	m := Match{Format: "hwatu-match/1", Tournament: tournamentID}
+	var rules string
+	err := s.db.QueryRowContext(ctx, `SELECT note, started, rules FROM tournaments WHERE id = ?`, tournamentID).
+		Scan(&m.Note, &m.Recorded, &rules)
+	if err == sql.ErrNoRows {
+		return m, fmt.Errorf("no tournament %d", tournamentID)
+	} else if err != nil {
+		return m, err
+	}
+	if err := json.Unmarshal([]byte(rules), &m.Rules); err != nil {
+		return m, err
+	}
+	if m.Lobby, err = s.lobbyChoices(ctx, tournamentID); err != nil {
+		return m, err
+	}
+	games, err := s.Games(ctx, tournamentID)
+	if err != nil {
+		return m, err
+	}
+	for _, g := range games {
+		r, err := s.LoadReplay(ctx, g.ID)
+		if err != nil {
+			return m, err
+		}
+		r.Lobby = nil
+		m.Games = append(m.Games, r)
+	}
+	return m, nil
+}
