@@ -58,3 +58,12 @@ export async function messageMetadata(locale: string, path: string, titleKey: st
   const siteName = t("meta.title");
   return pageMetadata({ locale, path, title: `${t(titleKey)} — ${siteName}`, description: t(descriptionKey), siteName });
 }
+
+/**
+ * The site icon, for every page including the front door. Icon links are not
+ * built on the site's address like share links, so they carry the base path.
+ */
+export const ICONS: Metadata["icons"] = {
+  icon: [{ url: `${BASE}/icon.png`, type: "image/png", sizes: "512x512" }],
+  apple: [{ url: `${BASE}/apple-icon.png`, sizes: "180x180" }],
+};

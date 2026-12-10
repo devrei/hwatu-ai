@@ -9,7 +9,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { routing } from "@/i18n/routing";
-import { pageMetadata, SITE_URL } from "@/lib/meta";
+import { ICONS, pageMetadata, SITE_URL } from "@/lib/meta";
 
 // One family for English and Korean text, and a bold display face for the brand.
 const sans = Noto_Sans_KR({ variable: "--font-sans", subsets: ["latin"], weight: ["400", "500", "700"] });
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
     metadataBase: new URL(SITE_URL),
+    icons: ICONS,
     ...pageMetadata({ locale, path: "", title: t("title"), description: t("description"), siteName: t("title") }),
   };
 }

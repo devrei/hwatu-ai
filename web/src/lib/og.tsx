@@ -118,3 +118,36 @@ export async function ogResponse(node: ReactElement, text: string): Promise<Imag
 
 /** Text that wraps between words in Korean too, as on the site. */
 export const WRAP = { wordBreak: "keep-all" as const };
+
+/**
+ * The site icon: 화 in the brand face, gold on the stage colour. Browser tabs
+ * get rounded corners; Apple's home screen icon is square, as iOS rounds it.
+ */
+export async function iconResponse(size: number, rounded: boolean): Promise<ImageResponse> {
+  const c = ogColours();
+  const fonts = (await ogFonts("화")).filter((f) => f.name === "Black Han Sans");
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: c.bg,
+          borderRadius: rounded ? size * 0.22 : 0,
+          color: c.accent,
+          fontFamily: "Black Han Sans",
+          fontSize: size * 0.72,
+          lineHeight: 1,
+          // The face sits high in its line; this centres the glyph by eye.
+          paddingTop: size * 0.08,
+        }}
+      >
+        화
+      </div>
+    ),
+    { width: size, height: size, fonts },
+  );
+}

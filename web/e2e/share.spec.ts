@@ -65,3 +65,16 @@ test.describe("sharing a move", () => {
     expect(shared[0].url).toMatch(`/en/replays/${REPLAY}/?move=3`);
   });
 });
+
+test("every page, the front door too, links the site icon and it loads", async ({ page, request }) => {
+  for (const path of ["/", "/en/", "/es-MX/months/8/"]) {
+    await page.goto(path);
+    for (const rel of ["icon", "apple-touch-icon"]) {
+      const href = await page.locator(`head link[rel="${rel}"]`).getAttribute("href");
+      expect(href, `${path} ${rel}`).toMatch(/icon\.png$/);
+      const res = await request.get(href!);
+      expect(res.headers()["content-type"]).toBe("image/png");
+    }
+    if (path === "/") await page.waitForURL(/\/en\/$/);
+  }
+});
