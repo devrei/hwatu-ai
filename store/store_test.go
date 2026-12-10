@@ -171,3 +171,49 @@ func TestDecisionsRoundTrip(t *testing.T) {
 		t.Errorf("first decision loaded as %+v, saved as %+v", got[0], rec.Decisions[0])
 	}
 }
+
+func TestReplayLoadsAndVerifies(t *testing.T) {
+	ctx := context.Background()
+	s, err := Open(filepath.Join(t.TempDir(), "arena.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	rules := game.DefaultRules()
+	rec := arena.Match(11, rules, [2]arena.Player{explainer{}, arena.NewRandom(4)})
+	ids := map[string]int64{}
+	for _, name := range rec.Seats {
+		if ids[name], err = s.Player(ctx, name, "bot"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	tid, err := s.StartTournament(ctx, rules, "replay test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	lob := lobby.Result{Choices: []lobby.Choice{{Name: "explainer", Asked: "player", Given: lobby.Player, Reason: "ready", Attempts: 1}}}
+	if err := s.SaveLobby(ctx, tid, ids, lob); err != nil {
+		t.Fatal(err)
+	}
+	gid, err := s.SaveGame(ctx, tid, [2]int64{ids[rec.Seats[0]], ids[rec.Seats[1]]}, rec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if latest, err := s.LatestTournament(ctx); err != nil || latest != tid {
+		t.Errorf("latest tournament %d (err %v), want %d", latest, err, tid)
+	}
+	r, err := s.LoadReplay(ctx, gid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Seats != rec.Seats || r.Result != rec.Result || len(r.Lobby) != 1 || r.Lobby[0].Reason != "ready" {
+		t.Errorf("replay %+v", r)
+	}
+	// The saved game, read back, must replay to exactly the same result.
+	if err := arena.Verify(r.Rules, r.Record()); err != nil {
+		t.Error(err)
+	}
+	if _, err := s.LoadReplay(ctx, gid+100); err == nil {
+		t.Error("a missing game should be an error")
+	}
+}
