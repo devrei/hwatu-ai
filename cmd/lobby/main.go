@@ -70,8 +70,9 @@ func run() error {
 		note := ""
 		if c.Drafted {
 			note = " (drafted to fill a seat)"
-		} else if c.Attempts > 1 {
-			note = fmt.Sprintf(" (first answer was invalid; asked %q)", c.Asked)
+		} else if c.Attempts > 1 && len(c.Tries) > 0 {
+			first := c.Tries[0]
+			note = fmt.Sprintf(" (first asked %q, refused: %s)", first.Asked, first.Problem)
 		}
 		fmt.Printf("  %-26s → %-11s %q%s\n", c.Name, c.Given, c.Reason, note)
 	}

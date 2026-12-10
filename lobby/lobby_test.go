@@ -82,6 +82,15 @@ func TestFullSeatsAndInventedRoles(t *testing.T) {
 	if given(r)["d"] != Spectator {
 		t.Errorf("agent with invented roles got %s", given(r)["d"])
 	}
+	// Rejected answers are kept with the reason they were refused.
+	for _, c := range r.Choices {
+		if len(c.Tries) != c.Attempts {
+			t.Errorf("%s: %d tries for %d attempts", c.Name, len(c.Tries), c.Attempts)
+		}
+		if c.Name == "d" && (c.Tries[0].Asked != "referee" || c.Tries[0].Problem == "" || c.Tries[1].Asked != "dealer") {
+			t.Errorf("invented roles not kept: %+v", c.Tries)
+		}
+	}
 }
 
 func TestDraftsSpectatorsWhenNobodyPlays(t *testing.T) {

@@ -48,7 +48,15 @@ type Choice struct {
 	Given    Role   `json:"given"`  // the role the lobby assigned
 	Reason   string `json:"reason"` // the agent's own words
 	Attempts int    `json:"attempts"`
-	Drafted  bool   `json:"drafted"` // moved by the lobby to fill an empty player seat
+	Drafted  bool   `json:"drafted"`         // moved by the lobby to fill an empty player seat
+	Tries    []Try  `json:"tries,omitempty"` // every answer in order, rejected ones included
+}
+
+// Try is one answer to the invitation and, if the lobby refused it, why.
+type Try struct {
+	Asked   string `json:"asked"`
+	Reason  string `json:"reason"`
+	Problem string `json:"problem,omitempty"`
 }
 
 // Result is the lobby's outcome.
@@ -87,6 +95,7 @@ func Run(choosers []Chooser, records map[string]string, seed uint64) (Result, er
 			asked, reason, err := c.ChooseRole(inv, problem)
 			if err != nil {
 				problem = "your answer could not be read"
+				choice.Tries = append(choice.Tries, Try{Problem: problem})
 				continue
 			}
 			choice.Asked, choice.Reason = asked, reason
@@ -95,11 +104,14 @@ func Run(choosers []Chooser, records map[string]string, seed uint64) (Result, er
 			switch {
 			case !known:
 				problem = fmt.Sprintf("%q is not a role; choose player, commentator or spectator", asked)
+				choice.Tries = append(choice.Tries, Try{asked, reason, problem})
 				continue
 			case left == 0:
 				problem = fmt.Sprintf("there is no free %s seat left", role)
+				choice.Tries = append(choice.Tries, Try{asked, reason, problem})
 				continue
 			}
+			choice.Tries = append(choice.Tries, Try{Asked: asked, Reason: reason})
 			choice.Given = role
 			problem = ""
 			break // leaves the attempt loop: the choice is valid
