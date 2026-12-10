@@ -91,7 +91,8 @@
       "game": "Compartir esta partida",
       "copied": "Enlace copiado",
       "copy": "Copia este enlace:"
-    }
+    },
+    "slider": "Jugada"
   },
   "move": {
     "title": "La jugada",

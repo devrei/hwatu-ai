@@ -91,7 +91,8 @@
       "game": "Share this game",
       "copied": "Link copied",
       "copy": "Copy this link:"
-    }
+    },
+    "slider": "Move"
   },
   "move": {
     "title": "The move",

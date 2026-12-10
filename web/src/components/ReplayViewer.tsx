@@ -170,7 +170,8 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
             max={last}
             value={step}
             onChange={(e) => go(Number(e.target.value))}
-            aria-label={t("step", { n: step, total: last })}
+            aria-label={t("slider")}
+            aria-valuetext={t("step", { n: step, total: last })}
           />
           <span className={styles.step}>{t("step", { n: step, total: last })}</span>
           <div className={styles.speeds} role="group" aria-label={t("speed")}>

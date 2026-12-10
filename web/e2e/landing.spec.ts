@@ -13,12 +13,12 @@ test.describe("landing page", () => {
     await page.goto("/en/");
     const demo = page.locator("#demo");
     const position = demo.getByRole("slider");
-    await expect(position).toHaveAttribute("aria-label", /^Move 0 of/);
+    await expect(position).toHaveAttribute("aria-valuetext", /^Move 0 of/);
     await page.keyboard.press("ArrowRight");
-    await expect(position).toHaveAttribute("aria-label", /^Move 0 of/);
+    await expect(position).toHaveAttribute("aria-valuetext", /^Move 0 of/);
     await demo.getByRole("button", { name: "Next move" }).click();
     await page.keyboard.press("ArrowRight");
-    await expect(position).toHaveAttribute("aria-label", /^Move 2 of/);
+    await expect(position).toHaveAttribute("aria-valuetext", /^Move 2 of/);
   });
 });
 

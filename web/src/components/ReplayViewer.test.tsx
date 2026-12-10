@@ -15,7 +15,8 @@ const ID = "2026-12-10-gogo-vs-imo";
 const replay = JSON.parse(readFileSync(path.join(process.cwd(), "..", "replays", `${ID}.json`), "utf8")) as Replay;
 const total = replay.frames.length - 1;
 
-const position = () => screen.getByRole("slider").getAttribute("aria-label");
+// The slider keeps one name ("Move") and says where it is in its value text.
+const position = () => screen.getByRole("slider", { name: "Move" }).getAttribute("aria-valuetext");
 
 describe("ReplayViewer", () => {
   test("starts at the deal and steps with the buttons", () => {
