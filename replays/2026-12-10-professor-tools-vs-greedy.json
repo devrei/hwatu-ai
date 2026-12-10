@@ -1,0 +1,3041 @@
+{
+  "format": "hwatu-replay/1",
+  "gameId": 660,
+  "tournament": 9,
+  "note": "live demo: professor with tools vs greedy",
+  "recorded": "2026-12-10T08:45:17Z",
+  "rules": {
+    "StopAt": 7,
+    "PiBakMax": 7
+  },
+  "seed": 0,
+  "seats": [
+    "professor (v2, gpt-oss:20b, tools)",
+    "greedy"
+  ],
+  "result": {
+    "winner": 0,
+    "points": 8,
+    "base": 8,
+    "gos": 0,
+    "piBak": false,
+    "gwangBak": false,
+    "goBak": false
+  },
+  "illegal": [
+    0,
+    0
+  ],
+  "events": [
+    {
+      "turn": 1,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "02-junk-2"
+      ]
+    },
+    {
+      "turn": 1,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "02-animal"
+      ]
+    },
+    {
+      "turn": 1,
+      "player": 0,
+      "kind": "ppeok"
+    },
+    {
+      "turn": 2,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "02-junk-1"
+      ]
+    },
+    {
+      "turn": 2,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "11-junk-1"
+      ]
+    },
+    {
+      "turn": 2,
+      "player": 1,
+      "kind": "ppeok_taken"
+    },
+    {
+      "turn": 2,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "02-junk-1",
+        "02-ribbon",
+        "02-junk-2",
+        "02-animal"
+      ]
+    },
+    {
+      "turn": 3,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "07-ribbon"
+      ]
+    },
+    {
+      "turn": 3,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "03-junk-2"
+      ]
+    },
+    {
+      "turn": 3,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "07-ribbon",
+        "07-junk-2"
+      ]
+    },
+    {
+      "turn": 3,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "03-junk-2",
+        "03-junk-1"
+      ]
+    },
+    {
+      "turn": 4,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "05-animal"
+      ]
+    },
+    {
+      "turn": 4,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "11-double-junk"
+      ]
+    },
+    {
+      "turn": 4,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "05-animal",
+        "05-ribbon"
+      ]
+    },
+    {
+      "turn": 4,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "11-double-junk",
+        "11-junk-1"
+      ]
+    },
+    {
+      "turn": 5,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "11-junk-2"
+      ]
+    },
+    {
+      "turn": 5,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "01-ribbon"
+      ]
+    },
+    {
+      "turn": 6,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "01-junk-1"
+      ]
+    },
+    {
+      "turn": 6,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "05-junk-2"
+      ]
+    },
+    {
+      "turn": 6,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "01-junk-1",
+        "01-ribbon"
+      ]
+    },
+    {
+      "turn": 6,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "05-junk-2",
+        "05-junk-1"
+      ]
+    },
+    {
+      "turn": 7,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "01-bright"
+      ]
+    },
+    {
+      "turn": 7,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "09-animal"
+      ]
+    },
+    {
+      "turn": 8,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "04-junk-1"
+      ]
+    },
+    {
+      "turn": 8,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "04-junk-2"
+      ]
+    },
+    {
+      "turn": 8,
+      "player": 1,
+      "kind": "ppeok"
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "09-junk-2"
+      ]
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "12-double-junk"
+      ]
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "09-junk-2",
+        "09-animal"
+      ]
+    },
+    {
+      "turn": 9,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "12-double-junk",
+        "12-bright"
+      ]
+    },
+    {
+      "turn": 10,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "10-junk-1"
+      ]
+    },
+    {
+      "turn": 10,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "06-junk-2"
+      ]
+    },
+    {
+      "turn": 11,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "10-ribbon"
+      ]
+    },
+    {
+      "turn": 11,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "01-junk-2"
+      ]
+    },
+    {
+      "turn": 11,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "10-ribbon",
+        "10-junk-1"
+      ]
+    },
+    {
+      "turn": 11,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "01-junk-2",
+        "01-bright"
+      ]
+    },
+    {
+      "turn": 12,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "06-animal"
+      ]
+    },
+    {
+      "turn": 12,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "11-bright"
+      ]
+    },
+    {
+      "turn": 12,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "06-animal",
+        "06-junk-2"
+      ]
+    },
+    {
+      "turn": 12,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "11-bright",
+        "11-junk-2"
+      ]
+    },
+    {
+      "turn": 13,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "10-junk-2"
+      ]
+    },
+    {
+      "turn": 13,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "08-animal"
+      ]
+    },
+    {
+      "turn": 14,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "10-animal"
+      ]
+    },
+    {
+      "turn": 14,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "08-junk-2"
+      ]
+    },
+    {
+      "turn": 14,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "10-animal",
+        "10-junk-2"
+      ]
+    },
+    {
+      "turn": 14,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "08-junk-2",
+        "08-animal"
+      ]
+    },
+    {
+      "turn": 15,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "08-junk-1"
+      ]
+    },
+    {
+      "turn": 15,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "04-animal"
+      ]
+    },
+    {
+      "turn": 15,
+      "player": 0,
+      "kind": "ppeok_taken"
+    },
+    {
+      "turn": 15,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "04-animal",
+        "04-ribbon",
+        "04-junk-1",
+        "04-junk-2"
+      ]
+    },
+    {
+      "turn": 15,
+      "player": 0,
+      "kind": "steal",
+      "cards": [
+        "02-junk-1"
+      ]
+    },
+    {
+      "turn": 16,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "06-ribbon"
+      ]
+    },
+    {
+      "turn": 16,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "08-bright"
+      ]
+    },
+    {
+      "turn": 16,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "08-bright",
+        "08-junk-1"
+      ]
+    },
+    {
+      "turn": 17,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "07-junk-1"
+      ]
+    },
+    {
+      "turn": 17,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "07-animal"
+      ]
+    },
+    {
+      "turn": 17,
+      "player": 0,
+      "kind": "jjok"
+    },
+    {
+      "turn": 17,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "07-junk-1",
+        "07-animal"
+      ]
+    },
+    {
+      "turn": 17,
+      "player": 0,
+      "kind": "steal",
+      "cards": [
+        "02-junk-2"
+      ]
+    },
+    {
+      "turn": 18,
+      "player": 1,
+      "kind": "play",
+      "cards": [
+        "03-ribbon"
+      ]
+    },
+    {
+      "turn": 18,
+      "player": 1,
+      "kind": "flip",
+      "cards": [
+        "12-animal"
+      ]
+    },
+    {
+      "turn": 18,
+      "player": 1,
+      "kind": "capture",
+      "cards": [
+        "12-animal",
+        "12-ribbon"
+      ]
+    },
+    {
+      "turn": 19,
+      "player": 0,
+      "kind": "play",
+      "cards": [
+        "09-junk-1"
+      ]
+    },
+    {
+      "turn": 19,
+      "player": 0,
+      "kind": "flip",
+      "cards": [
+        "09-ribbon"
+      ]
+    },
+    {
+      "turn": 19,
+      "player": 0,
+      "kind": "jjok"
+    },
+    {
+      "turn": 19,
+      "player": 0,
+      "kind": "capture",
+      "cards": [
+        "09-junk-1",
+        "09-ribbon"
+      ]
+    },
+    {
+      "turn": 19,
+      "player": 0,
+      "kind": "steal",
+      "cards": [
+        "11-junk-1"
+      ]
+    },
+    {
+      "turn": 19,
+      "player": 0,
+      "kind": "stop",
+      "score": 8
+    }
+  ],
+  "decisions": [
+    {
+      "seat": 0,
+      "eventSeq": 0,
+      "options": [
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "08-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "02-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "01-bright"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "07-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "07-ribbon"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "02-junk-2"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capturing the 02-ribbon gives me a ribbon set and a junk, improving my score prospects. I prefer a tangible gain now.",
+        "attempts": [
+          {
+            "reply": "",
+            "ms": 8287,
+            "tools": [
+              {
+                "name": "score_if",
+                "args": {
+                  "move": "m4"
+                },
+                "result": "{\"captures\":[\"02-junk-2 (month 2 plum, junk)\",\"02-ribbon (month 2 plum, ribbon, red poem set)\"],\"score_now\":0,\"score_after\":0,\"note\":\"before the flip: the flipped card may capture more, or match this month and change it\"}"
+              }
+            ]
+          },
+          {
+            "reply": "",
+            "ms": 3390,
+            "tools": [
+              {
+                "name": "play_move",
+                "args": {
+                  "move": "m4",
+                  "reason": "Capturing the 02-ribbon gives me a ribbon set and a junk, improving my score prospects. I prefer a tangible gain now."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 3,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-animal"
+        },
+        {
+          "action": "play",
+          "card": "02-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "06-animal"
+        },
+        {
+          "action": "play",
+          "card": "06-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "05-animal",
+          "target": "05-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "05-animal",
+          "target": "05-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "03-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-bright"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "02-junk-1"
+      },
+      "legal": true
+    },
+    {
+      "seat": 0,
+      "eventSeq": 7,
+      "options": [
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "08-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "01-bright"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "07-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "07-ribbon"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "07-ribbon"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Completing the grass ribbon set gives an extra 3 points, and I still capture a junk card. A solid move.",
+        "attempts": [
+          {
+            "reply": "",
+            "ms": 9356,
+            "tools": [
+              {
+                "name": "play_move",
+                "args": {
+                  "move": "m9",
+                  "reason": "Completing the grass ribbon set gives an extra 3 points, and I still capture a junk card. A solid move."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 11,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-animal"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "06-animal"
+        },
+        {
+          "action": "play",
+          "card": "06-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "05-animal",
+          "target": "05-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "05-animal",
+          "target": "05-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "03-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-bright"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "05-animal",
+        "target": "05-ribbon"
+      },
+      "legal": true
+    },
+    {
+      "seat": 0,
+      "eventSeq": 15,
+      "options": [
+        {
+          "action": "play",
+          "card": "11-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "08-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "01-bright"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "07-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "11-junk-2"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Play the 11‑junk‑2 to keep the table free of matches and avoid giving you a chance to capture a bright or ribbon later.",
+        "attempts": [
+          {
+            "reply": "",
+            "ms": 10762,
+            "tools": [
+              {
+                "name": "play_move",
+                "args": {
+                  "move": "m1",
+                  "reason": "Play the 11‑junk‑2 to keep the table free of matches and avoid giving you a chance to capture a bright or ribbon later."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 17,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-animal"
+        },
+        {
+          "action": "play",
+          "card": "01-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "06-animal"
+        },
+        {
+          "action": "play",
+          "card": "06-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "03-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-bright"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "01-junk-1"
+      },
+      "legal": true
+    },
+    {
+      "seat": 0,
+      "eventSeq": 21,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "08-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "01-bright"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "07-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "01-bright"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "The table offers no immediate capture; playing the bright keeps my junk cards for later opportunities while preserving my hand balance.",
+        "attempts": [
+          {
+            "reply": "{\n  \"name\": \"play_move\",\n  \"arguments\": {\n    \"move\": \"m3\",\n    \"reason\": \"The table offers no immediate capture; playing the bright keeps my junk cards for later opportunities while preserving my hand balance.\"\n  }\n}",
+            "problem": "no tool was called",
+            "ms": 10456
+          },
+          {
+            "reply": "",
+            "ms": 857,
+            "tools": [
+              {
+                "name": "play_move",
+                "args": {
+                  "move": "m3",
+                  "reason": "The table offers no immediate capture; playing the bright keeps my junk cards for later opportunities while preserving my hand balance."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 23,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-animal"
+        },
+        {
+          "action": "play",
+          "card": "06-animal"
+        },
+        {
+          "action": "play",
+          "card": "06-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "04-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "03-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-bright"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "04-junk-1"
+      },
+      "legal": true
+    },
+    {
+      "seat": 0,
+      "eventSeq": 26,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "08-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "10-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "07-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "09-junk-2"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "A clear 10-point swing—capture the animal, then the ribbon to complete all sets.",
+        "attempts": [
+          {
+            "reply": "",
+            "ms": 4742,
+            "tools": [
+              {
+                "name": "score_if",
+                "args": {
+                  "move": "m3"
+                },
+                "result": "{\"captures\":[\"09-junk-2 (month 9 chrysanthemum, junk)\",\"09-animal (month 9 chrysanthemum, animal, can count as double junk)\"],\"score_now\":0,\"score_after\":0,\"note\":\"before the flip: the flipped card may capture more, or match this month and change it\"}"
+              }
+            ]
+          },
+          {
+            "reply": "",
+            "ms": 789,
+            "tools": [
+              {
+                "name": "unseen_cards",
+                "args": {
+                  "month": 9
+                },
+                "result": "{\"month\":9,\"name\":\"chrysanthemum\",\"seen\":[\"09-animal (table)\",\"09-junk-1 (your hand)\",\"09-junk-2 (your hand)\"],\"unseen\":[\"09-ribbon (month 9 chrysanthemum, ribbon, blue set)\"]}"
+              }
+            ]
+          },
+          {
+            "reply": "",
+            "ms": 3457,
+            "tools": [
+              {
+                "name": "play_move",
+                "args": {
+                  "move": "m3",
+                  "reason": "A clear 10-point swing—capture the animal, then the ribbon to complete all sets."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 29,
+      "options": [
+        {
+          "action": "take",
+          "target": "12-bright"
+        },
+        {
+          "action": "take",
+          "target": "12-ribbon"
+        }
+      ],
+      "chosen": {
+        "action": "take",
+        "target": "12-bright"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "가장 유리한 선택은 12‑빛을 잡는 것이다. 현재 12‑빛은 내 컬렉션에 3번째 빛이 되며, 상대가 빛을 더 수집할 기회를 주지 않는다. 또한 12‑리본을 남겨 두면 상대가 나중에 3개의 빛을 모아 3점을 얻을 가능성이 있다. 따라서 12‑빛을 잡아 두려.",
+        "attempts": [
+          {
+            "reply": "",
+            "ms": 4660,
+            "tools": [
+              {
+                "name": "unseen_cards",
+                "args": {
+                  "month": 12
+                },
+                "result": "{\"month\":12,\"name\":\"rain\",\"seen\":[\"12-bright (table)\",\"12-ribbon (table)\",\"12-double-junk (just flipped)\"],\"unseen\":[\"12-animal (month 12 rain, animal)\"]}"
+              }
+            ]
+          },
+          {
+            "reply": "",
+            "ms": 1516,
+            "tools": [
+              {
+                "name": "score_if",
+                "args": {
+                  "move": "m1"
+                },
+                "result": "{\"captures\":[\"12-double-junk (month 12 rain, double_junk)\",\"12-bright (month 12 rain, bright, rain bright)\"],\"score_now\":0,\"score_after\":0,\"note\":\"the flipped card captures the card you choose\"}"
+              }
+            ]
+          },
+          {
+            "reply": "",
+            "ms": 394,
+            "tools": [
+              {
+                "name": "score_if",
+                "args": {
+                  "move": "m2"
+                },
+                "result": "{\"captures\":[\"12-double-junk (month 12 rain, double_junk)\",\"12-ribbon (month 12 rain, ribbon)\"],\"score_now\":0,\"score_after\":0,\"note\":\"the flipped card captures the card you choose\"}"
+              }
+            ]
+          },
+          {
+            "reply": "{\"move\":\"m1\",\"reason\":\"가장 유리한 선택은 12‑빛을 잡는 것이다. 현재 12‑빛은 내 컬렉션에 3번째 빛이 되며, 상대가 빛을 더 수집할 기회를 주지 않는다. 또한 12‑리본을 남겨 두면 상대가 나중에 3개의 빛을 모아 3점을 얻을 가능성이 있다. 따라서 12‑빛을 잡아 두려.\"}",
+            "ms": 12408
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 30,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-animal"
+        },
+        {
+          "action": "play",
+          "card": "06-animal"
+        },
+        {
+          "action": "play",
+          "card": "06-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "10-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "03-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-bright"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "10-junk-1"
+      },
+      "legal": true
+    },
+    {
+      "seat": 0,
+      "eventSeq": 32,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "08-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "10-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "07-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "10-ribbon"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "Capturing the table junk gives a clean start; the blue ribbon may add a set soon.",
+        "attempts": [
+          {
+            "reply": "",
+            "ms": 2912,
+            "tools": [
+              {
+                "name": "score_if",
+                "args": {
+                  "move": "m3"
+                },
+                "result": "{\"captures\":[\"10-ribbon (month 10 maple, ribbon, blue set)\",\"10-junk-1 (month 10 maple, junk)\"],\"score_now\":0,\"score_after\":0,\"note\":\"before the flip: the flipped card may capture more, or match this month and change it\"}"
+              }
+            ]
+          },
+          {
+            "reply": "",
+            "ms": 1005,
+            "tools": [
+              {
+                "name": "play_move",
+                "args": {
+                  "move": "m3",
+                  "reason": "Capturing the table junk gives a clean start; the blue ribbon may add a set soon."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 36,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-animal"
+        },
+        {
+          "action": "play",
+          "card": "06-animal"
+        },
+        {
+          "action": "play",
+          "card": "06-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-bright"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "06-animal"
+      },
+      "legal": true
+    },
+    {
+      "seat": 0,
+      "eventSeq": 40,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-junk-2"
+        },
+        {
+          "action": "play",
+          "card": "08-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "07-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "10-junk-2"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "I play the 10‑maple junk; it will sit on the table, keeping options open for a future 10‑ribbon or bright capture.",
+        "attempts": [
+          {
+            "reply": "",
+            "ms": 3704,
+            "tools": [
+              {
+                "name": "unseen_cards",
+                "args": {
+                  "month": 8
+                },
+                "result": "{\"month\":8,\"name\":\"pampas\",\"seen\":[\"08-junk-1 (your hand)\"],\"unseen\":[\"08-bright (month 8 pampas, bright)\",\"08-animal (month 8 pampas, animal, godori bird)\",\"08-junk-2 (month 8 pampas, junk)\"]}"
+              }
+            ]
+          },
+          {
+            "reply": "",
+            "ms": 2260,
+            "tools": [
+              {
+                "name": "unseen_cards",
+                "args": {
+                  "month": 4
+                },
+                "result": "{\"month\":4,\"name\":\"black clover\",\"seen\":[\"04-ribbon (table)\",\"04-junk-1 (table)\",\"04-junk-2 (table)\"],\"unseen\":[\"04-animal (month 4 black clover, animal, godori bird)\"]}"
+              }
+            ]
+          },
+          {
+            "reply": "",
+            "ms": 4460,
+            "tools": [
+              {
+                "name": "play_move",
+                "args": {
+                  "move": "m1",
+                  "reason": "I play the 10‑maple junk; it will sit on the table, keeping options open for a future 10‑ribbon or bright capture."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 42,
+      "options": [
+        {
+          "action": "play",
+          "card": "10-animal"
+        },
+        {
+          "action": "play",
+          "card": "06-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-bright"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "10-animal"
+      },
+      "legal": true
+    },
+    {
+      "seat": 0,
+      "eventSeq": 46,
+      "options": [
+        {
+          "action": "play",
+          "card": "08-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "07-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "08-junk-1"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "I play 08-junk-1, hoping the next draw will reveal the bright and grant a capture.",
+        "attempts": [
+          {
+            "reply": "",
+            "ms": 6949,
+            "tools": [
+              {
+                "name": "unseen_cards",
+                "args": {
+                  "month": 8
+                },
+                "result": "{\"month\":8,\"name\":\"pampas\",\"seen\":[\"08-animal (opponent's pile)\",\"08-junk-1 (your hand)\",\"08-junk-2 (opponent's pile)\"],\"unseen\":[\"08-bright (month 8 pampas, bright)\"]}"
+              }
+            ]
+          },
+          {
+            "reply": "",
+            "ms": 2253,
+            "tools": [
+              {
+                "name": "play_move",
+                "args": {
+                  "move": "m1",
+                  "reason": "I play 08-junk-1, hoping the next draw will reveal the bright and grant a capture."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 51,
+      "options": [
+        {
+          "action": "play",
+          "card": "06-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-bright"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "06-ribbon"
+      },
+      "legal": true
+    },
+    {
+      "seat": 0,
+      "eventSeq": 54,
+      "options": [
+        {
+          "action": "play",
+          "card": "07-junk-1"
+        },
+        {
+          "action": "play",
+          "card": "09-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "07-junk-1"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "가능성 있는 07-동물로 세 점을 확보",
+        "attempts": [
+          {
+            "reply": "",
+            "ms": 2003,
+            "tools": [
+              {
+                "name": "unseen_cards",
+                "args": {
+                  "month": 7
+                },
+                "result": "{\"month\":7,\"name\":\"red clover\",\"seen\":[\"07-ribbon (your pile)\",\"07-junk-1 (your hand)\",\"07-junk-2 (your pile)\"],\"unseen\":[\"07-animal (month 7 red clover, animal)\"]}"
+              }
+            ]
+          },
+          {
+            "reply": "",
+            "ms": 6099,
+            "tools": [
+              {
+                "name": "play_move",
+                "args": {
+                  "move": "m1",
+                  "reason": "가능성 있는 07-동물로 세 점을 확보"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seat": 1,
+      "eventSeq": 59,
+      "options": [
+        {
+          "action": "play",
+          "card": "03-ribbon"
+        },
+        {
+          "action": "play",
+          "card": "03-bright"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "03-ribbon"
+      },
+      "legal": true
+    },
+    {
+      "seat": 0,
+      "eventSeq": 62,
+      "options": [
+        {
+          "action": "play",
+          "card": "09-junk-1"
+        }
+      ],
+      "chosen": {
+        "action": "play",
+        "card": "09-junk-1"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "",
+        "attempts": []
+      }
+    },
+    {
+      "seat": 0,
+      "eventSeq": 67,
+      "options": [
+        {
+          "action": "stop"
+        },
+        {
+          "action": "go"
+        }
+      ],
+      "chosen": {
+        "action": "stop"
+      },
+      "legal": true,
+      "why": {
+        "model": "gpt-oss:20b",
+        "reason": "한 번 더 할 필요가 없다. 내 포인트는 이미 8점이고, 상대가 이기면 두 배 손해가 된다. 끝내야 승리할 수 있다.",
+        "attempts": [
+          {
+            "reply": "{\"move\":\"m1\",\"reason\":\"한 번 더 할 필요가 없다. 내 포인트는 이미 8점이고, 상대가 이기면 두 배 손해가 된다. 끝내야 승리할 수 있다.\"}",
+            "ms": 4154
+          }
+        ]
+      }
+    }
+  ],
+  "frames": [
+    {
+      "eventSeq": 0,
+      "turn": 0,
+      "hands": [
+        [
+          "11-junk-2",
+          "10-junk-2",
+          "08-junk-1",
+          "02-junk-2",
+          "01-bright",
+          "09-junk-2",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1",
+          "07-ribbon"
+        ],
+        [
+          "10-animal",
+          "02-junk-1",
+          "01-junk-1",
+          "06-animal",
+          "06-ribbon",
+          "05-animal",
+          "10-junk-1",
+          "04-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "02-ribbon",
+        "07-junk-2",
+        "04-ribbon",
+        "12-bright",
+        "12-ribbon",
+        "05-ribbon",
+        "05-junk-1",
+        "03-junk-1"
+      ],
+      "piles": [
+        [],
+        []
+      ],
+      "drawCount": 20,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 3,
+      "turn": 1,
+      "hands": [
+        [
+          "11-junk-2",
+          "10-junk-2",
+          "08-junk-1",
+          "01-bright",
+          "09-junk-2",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1",
+          "07-ribbon"
+        ],
+        [
+          "10-animal",
+          "02-junk-1",
+          "01-junk-1",
+          "06-animal",
+          "06-ribbon",
+          "05-animal",
+          "10-junk-1",
+          "04-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "02-ribbon",
+        "07-junk-2",
+        "04-ribbon",
+        "12-bright",
+        "12-ribbon",
+        "05-ribbon",
+        "05-junk-1",
+        "03-junk-1",
+        "02-junk-2",
+        "02-animal"
+      ],
+      "piles": [
+        [],
+        []
+      ],
+      "drawCount": 19,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 7,
+      "turn": 0,
+      "hands": [
+        [
+          "11-junk-2",
+          "10-junk-2",
+          "08-junk-1",
+          "01-bright",
+          "09-junk-2",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1",
+          "07-ribbon"
+        ],
+        [
+          "10-animal",
+          "01-junk-1",
+          "06-animal",
+          "06-ribbon",
+          "05-animal",
+          "10-junk-1",
+          "04-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "07-junk-2",
+        "04-ribbon",
+        "12-bright",
+        "12-ribbon",
+        "05-ribbon",
+        "05-junk-1",
+        "03-junk-1",
+        "11-junk-1"
+      ],
+      "piles": [
+        [],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal"
+        ]
+      ],
+      "drawCount": 18,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 11,
+      "turn": 1,
+      "hands": [
+        [
+          "11-junk-2",
+          "10-junk-2",
+          "08-junk-1",
+          "01-bright",
+          "09-junk-2",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "01-junk-1",
+          "06-animal",
+          "06-ribbon",
+          "05-animal",
+          "10-junk-1",
+          "04-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-bright",
+        "12-ribbon",
+        "05-ribbon",
+        "05-junk-1",
+        "11-junk-1"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal"
+        ]
+      ],
+      "drawCount": 17,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 15,
+      "turn": 0,
+      "hands": [
+        [
+          "11-junk-2",
+          "10-junk-2",
+          "08-junk-1",
+          "01-bright",
+          "09-junk-2",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "01-junk-1",
+          "06-animal",
+          "06-ribbon",
+          "10-junk-1",
+          "04-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-bright",
+        "12-ribbon",
+        "05-junk-1"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1"
+        ]
+      ],
+      "drawCount": 16,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 17,
+      "turn": 1,
+      "hands": [
+        [
+          "10-junk-2",
+          "08-junk-1",
+          "01-bright",
+          "09-junk-2",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "01-junk-1",
+          "06-animal",
+          "06-ribbon",
+          "10-junk-1",
+          "04-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-bright",
+        "12-ribbon",
+        "05-junk-1",
+        "11-junk-2",
+        "01-ribbon"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1"
+        ]
+      ],
+      "drawCount": 15,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 21,
+      "turn": 0,
+      "hands": [
+        [
+          "10-junk-2",
+          "08-junk-1",
+          "01-bright",
+          "09-junk-2",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "06-animal",
+          "06-ribbon",
+          "10-junk-1",
+          "04-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-bright",
+        "12-ribbon",
+        "11-junk-2"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1"
+        ]
+      ],
+      "drawCount": 14,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 23,
+      "turn": 1,
+      "hands": [
+        [
+          "10-junk-2",
+          "08-junk-1",
+          "09-junk-2",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "06-animal",
+          "06-ribbon",
+          "10-junk-1",
+          "04-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-bright",
+        "12-ribbon",
+        "11-junk-2",
+        "01-bright",
+        "09-animal"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1"
+        ]
+      ],
+      "drawCount": 13,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 26,
+      "turn": 0,
+      "hands": [
+        [
+          "10-junk-2",
+          "08-junk-1",
+          "09-junk-2",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "06-animal",
+          "06-ribbon",
+          "10-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-bright",
+        "12-ribbon",
+        "11-junk-2",
+        "01-bright",
+        "09-animal",
+        "04-junk-1",
+        "04-junk-2"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1"
+        ]
+      ],
+      "drawCount": 12,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 29,
+      "turn": 0,
+      "hands": [
+        [
+          "10-junk-2",
+          "08-junk-1",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "06-animal",
+          "06-ribbon",
+          "10-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-bright",
+        "12-ribbon",
+        "11-junk-2",
+        "01-bright",
+        "04-junk-1",
+        "04-junk-2"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1"
+        ]
+      ],
+      "drawCount": 11,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ],
+      "flipped": "12-double-junk"
+    },
+    {
+      "eventSeq": 30,
+      "turn": 1,
+      "hands": [
+        [
+          "10-junk-2",
+          "08-junk-1",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "06-animal",
+          "06-ribbon",
+          "10-junk-1",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-ribbon",
+        "11-junk-2",
+        "01-bright",
+        "04-junk-1",
+        "04-junk-2"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1"
+        ]
+      ],
+      "drawCount": 11,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 32,
+      "turn": 0,
+      "hands": [
+        [
+          "10-junk-2",
+          "08-junk-1",
+          "10-ribbon",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "06-animal",
+          "06-ribbon",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-ribbon",
+        "11-junk-2",
+        "01-bright",
+        "04-junk-1",
+        "04-junk-2",
+        "10-junk-1",
+        "06-junk-2"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1"
+        ]
+      ],
+      "drawCount": 10,
+      "scores": [
+        0,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 36,
+      "turn": 1,
+      "hands": [
+        [
+          "10-junk-2",
+          "08-junk-1",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "06-animal",
+          "06-ribbon",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-ribbon",
+        "11-junk-2",
+        "04-junk-1",
+        "04-junk-2",
+        "06-junk-2"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright",
+          "10-ribbon",
+          "10-junk-1",
+          "01-junk-2",
+          "01-bright"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1"
+        ]
+      ],
+      "drawCount": 9,
+      "scores": [
+        1,
+        0
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 40,
+      "turn": 0,
+      "hands": [
+        [
+          "10-junk-2",
+          "08-junk-1",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "06-ribbon",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-ribbon",
+        "04-junk-1",
+        "04-junk-2"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright",
+          "10-ribbon",
+          "10-junk-1",
+          "01-junk-2",
+          "01-bright"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1",
+          "06-animal",
+          "06-junk-2",
+          "11-bright",
+          "11-junk-2"
+        ]
+      ],
+      "drawCount": 8,
+      "scores": [
+        1,
+        1
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 42,
+      "turn": 1,
+      "hands": [
+        [
+          "08-junk-1",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "10-animal",
+          "06-ribbon",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-ribbon",
+        "04-junk-1",
+        "04-junk-2",
+        "10-junk-2",
+        "08-animal"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright",
+          "10-ribbon",
+          "10-junk-1",
+          "01-junk-2",
+          "01-bright"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1",
+          "06-animal",
+          "06-junk-2",
+          "11-bright",
+          "11-junk-2"
+        ]
+      ],
+      "drawCount": 7,
+      "scores": [
+        1,
+        1
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 46,
+      "turn": 0,
+      "hands": [
+        [
+          "08-junk-1",
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "06-ribbon",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "04-ribbon",
+        "12-ribbon",
+        "04-junk-1",
+        "04-junk-2"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright",
+          "10-ribbon",
+          "10-junk-1",
+          "01-junk-2",
+          "01-bright"
+        ],
+        [
+          "02-junk-1",
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1",
+          "06-animal",
+          "06-junk-2",
+          "11-bright",
+          "11-junk-2",
+          "10-animal",
+          "10-junk-2",
+          "08-junk-2",
+          "08-animal"
+        ]
+      ],
+      "drawCount": 6,
+      "scores": [
+        1,
+        4
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 51,
+      "turn": 1,
+      "hands": [
+        [
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "06-ribbon",
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "12-ribbon",
+        "08-junk-1"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright",
+          "10-ribbon",
+          "10-junk-1",
+          "01-junk-2",
+          "01-bright",
+          "04-animal",
+          "04-ribbon",
+          "04-junk-1",
+          "04-junk-2",
+          "02-junk-1"
+        ],
+        [
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1",
+          "06-animal",
+          "06-junk-2",
+          "11-bright",
+          "11-junk-2",
+          "10-animal",
+          "10-junk-2",
+          "08-junk-2",
+          "08-animal"
+        ]
+      ],
+      "drawCount": 5,
+      "scores": [
+        4,
+        3
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 54,
+      "turn": 0,
+      "hands": [
+        [
+          "07-junk-1",
+          "09-junk-1"
+        ],
+        [
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "12-ribbon",
+        "06-ribbon"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright",
+          "10-ribbon",
+          "10-junk-1",
+          "01-junk-2",
+          "01-bright",
+          "04-animal",
+          "04-ribbon",
+          "04-junk-1",
+          "04-junk-2",
+          "02-junk-1"
+        ],
+        [
+          "02-ribbon",
+          "02-junk-2",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1",
+          "06-animal",
+          "06-junk-2",
+          "11-bright",
+          "11-junk-2",
+          "10-animal",
+          "10-junk-2",
+          "08-junk-2",
+          "08-animal",
+          "08-bright",
+          "08-junk-1"
+        ]
+      ],
+      "drawCount": 4,
+      "scores": [
+        4,
+        4
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 59,
+      "turn": 1,
+      "hands": [
+        [
+          "09-junk-1"
+        ],
+        [
+          "03-ribbon",
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "12-ribbon",
+        "06-ribbon"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright",
+          "10-ribbon",
+          "10-junk-1",
+          "01-junk-2",
+          "01-bright",
+          "04-animal",
+          "04-ribbon",
+          "04-junk-1",
+          "04-junk-2",
+          "02-junk-1",
+          "07-junk-1",
+          "07-animal",
+          "02-junk-2"
+        ],
+        [
+          "02-ribbon",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1",
+          "06-animal",
+          "06-junk-2",
+          "11-bright",
+          "11-junk-2",
+          "10-animal",
+          "10-junk-2",
+          "08-junk-2",
+          "08-animal",
+          "08-bright",
+          "08-junk-1"
+        ]
+      ],
+      "drawCount": 3,
+      "scores": [
+        6,
+        3
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 62,
+      "turn": 0,
+      "hands": [
+        [
+          "09-junk-1"
+        ],
+        [
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "06-ribbon",
+        "03-ribbon"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright",
+          "10-ribbon",
+          "10-junk-1",
+          "01-junk-2",
+          "01-bright",
+          "04-animal",
+          "04-ribbon",
+          "04-junk-1",
+          "04-junk-2",
+          "02-junk-1",
+          "07-junk-1",
+          "07-animal",
+          "02-junk-2"
+        ],
+        [
+          "02-ribbon",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "11-junk-1",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1",
+          "06-animal",
+          "06-junk-2",
+          "11-bright",
+          "11-junk-2",
+          "10-animal",
+          "10-junk-2",
+          "08-junk-2",
+          "08-animal",
+          "08-bright",
+          "08-junk-1",
+          "12-animal",
+          "12-ribbon"
+        ]
+      ],
+      "drawCount": 2,
+      "scores": [
+        6,
+        4
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 67,
+      "turn": 0,
+      "hands": [
+        [],
+        [
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "06-ribbon",
+        "03-ribbon"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright",
+          "10-ribbon",
+          "10-junk-1",
+          "01-junk-2",
+          "01-bright",
+          "04-animal",
+          "04-ribbon",
+          "04-junk-1",
+          "04-junk-2",
+          "02-junk-1",
+          "07-junk-1",
+          "07-animal",
+          "02-junk-2",
+          "09-junk-1",
+          "09-ribbon",
+          "11-junk-1"
+        ],
+        [
+          "02-ribbon",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1",
+          "06-animal",
+          "06-junk-2",
+          "11-bright",
+          "11-junk-2",
+          "10-animal",
+          "10-junk-2",
+          "08-junk-2",
+          "08-animal",
+          "08-bright",
+          "08-junk-1",
+          "12-animal",
+          "12-ribbon"
+        ]
+      ],
+      "drawCount": 1,
+      "scores": [
+        8,
+        3
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    },
+    {
+      "eventSeq": 68,
+      "turn": 0,
+      "hands": [
+        [],
+        [
+          "03-bright"
+        ]
+      ],
+      "table": [
+        "06-ribbon",
+        "03-ribbon"
+      ],
+      "piles": [
+        [
+          "07-ribbon",
+          "07-junk-2",
+          "03-junk-2",
+          "03-junk-1",
+          "09-junk-2",
+          "09-animal",
+          "12-double-junk",
+          "12-bright",
+          "10-ribbon",
+          "10-junk-1",
+          "01-junk-2",
+          "01-bright",
+          "04-animal",
+          "04-ribbon",
+          "04-junk-1",
+          "04-junk-2",
+          "02-junk-1",
+          "07-junk-1",
+          "07-animal",
+          "02-junk-2",
+          "09-junk-1",
+          "09-ribbon",
+          "11-junk-1"
+        ],
+        [
+          "02-ribbon",
+          "02-animal",
+          "05-animal",
+          "05-ribbon",
+          "11-double-junk",
+          "01-junk-1",
+          "01-ribbon",
+          "05-junk-2",
+          "05-junk-1",
+          "06-animal",
+          "06-junk-2",
+          "11-bright",
+          "11-junk-2",
+          "10-animal",
+          "10-junk-2",
+          "08-junk-2",
+          "08-animal",
+          "08-bright",
+          "08-junk-1",
+          "12-animal",
+          "12-ribbon"
+        ]
+      ],
+      "drawCount": 1,
+      "scores": [
+        8,
+        3
+      ],
+      "gos": [
+        0,
+        0
+      ]
+    }
+  ]
+}
