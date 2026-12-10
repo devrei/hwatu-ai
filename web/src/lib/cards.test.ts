@@ -4,10 +4,12 @@ import { test } from "vitest";
 import { cardName, groupPile, parseCard } from "./cards.ts";
 import { modelOf, reached, shortName } from "./replay.ts";
 
-test("card names in English and Korean", () => {
+test("card names in English, Korean and Spanish", () => {
   assert.equal(cardName("08-animal", "en"), "August animal");
   assert.equal(cardName("11-double-junk", "ko"), "11월 쌍피");
   assert.equal(cardName("02-junk-1", "en"), "February junk");
+  assert.equal(cardName("11-double-junk", "es-MX"), "basura doble de noviembre");
+  assert.equal(cardName("05-ribbon", "es-MX"), "listón de mayo");
   assert.deepEqual(parseCard("12-bright"), { month: 12, kind: "bright" });
 });
 

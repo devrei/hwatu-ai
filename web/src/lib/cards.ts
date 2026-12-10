@@ -4,6 +4,8 @@
 const MONTHS_EN = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 const KIND_EN: Record<string, string> = { bright: "bright", animal: "animal", ribbon: "ribbon", junk: "junk", "double-junk": "double junk" };
+const MONTHS_ES = ["", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const KIND_ES: Record<string, string> = { bright: "brillante", animal: "animal", ribbon: "listón", junk: "basura", "double-junk": "basura doble" };
 const KIND_KO: Record<string, string> = { bright: "광", animal: "열끗", ribbon: "띠", junk: "피", "double-junk": "쌍피" };
 
 export type CardKind = "bright" | "animal" | "ribbon" | "junk" | "double-junk";
@@ -14,10 +16,15 @@ export function parseCard(id: string): { month: number; kind: CardKind } {
   return { month, kind: rest as CardKind };
 }
 
-/** "08-animal" → "August animal" or "8월 열끗". */
+/**
+ * "08-animal" → "August animal", "8월 열끗" or "animal de agosto". The Spanish
+ * name reads after "la carta" ("juega la carta animal de agosto"), so it
+ * starts lower case; a heading capitalises it with CSS.
+ */
 export function cardName(id: string, locale: string): string {
   const { month, kind } = parseCard(id);
   if (locale === "ko") return `${month}월 ${KIND_KO[kind] ?? kind}`;
+  if (locale.startsWith("es")) return `${KIND_ES[kind] ?? kind} de ${MONTHS_ES[month] ?? month}`;
   return `${MONTHS_EN[month] ?? month} ${KIND_EN[kind] ?? kind}`;
 }
 

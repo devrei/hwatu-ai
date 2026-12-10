@@ -128,6 +128,11 @@
   font-weight: 700;
 }
 
+/* Spanish card names start lower case so they can sit mid-sentence. */
+.detailTitle::first-letter {
+  text-transform: uppercase;
+}
+
 .monthLink {
   font-weight: 700;
   color: var(--accent);

@@ -159,14 +159,14 @@ export function MatchingDemo() {
                     <Card key={id} id={id} locale={locale} small />
                   ))}
                 </span>
-                <span>{t(`steps.${s.key}`, { who: t(s.who), cards: names(s.cards), score: s.score ?? 0 })}</span>
+                <span>{t(`steps.${s.key}`, { who: t(s.who), side: s.who, cards: names(s.cards), score: s.score ?? 0 })}</span>
               </li>
             ))}
           </ol>
         )}
         {state.over && (
           <p className={styles.prompt}>
-            {state.winner ? t("over", { winner: state.winner === "you" ? t("you") : t("them"), points: state.result!.points }) : t("steps.nagari")}
+            {state.winner ? t("over", { winner: state.winner === "you" ? t("you") : t("them"), side: state.winner, points: state.result!.points }) : t("steps.nagari")}
           </p>
         )}
         <p className={styles.score}>{t("score", { me: view.myScore, them: view.theirScore })}</p>
