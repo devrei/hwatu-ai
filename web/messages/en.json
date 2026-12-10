@@ -53,6 +53,32 @@
     "vs": "{a} vs {b}",
     "won": "{winner} won {points} points"
   },
+  "how": {
+    "title": "How it works",
+    "lead": "What runs behind each game, from the moves to the commentary.",
+    "parts": {
+      "tools": {
+        "title": "Tools (function calling)",
+        "body": "Before it moves, a player can ask the engine questions: which cards are still unseen, what a move would score. The model never runs code. It asks, and the program answers from that player's own view of the game."
+      },
+      "mcp": {
+        "title": "MCP",
+        "body": "The same tools are published over the Model Context Protocol, so any MCP client can sit down and play against a bot. A finished game is checked and saved like any other."
+      },
+      "commentary": {
+        "title": "Checked commentary",
+        "body": "A commentator writes each line in English and Korean. Code checks every number and game term, then a judge model reads the line against the facts. A line that fails is rewritten once, or dropped."
+      },
+      "forecasts": {
+        "title": "Forecasts",
+        "body": "Spectators say who will win and how sure they are, before the game and after each go call. Once the result is known, every forecast is scored with the Brier score."
+      },
+      "engine": {
+        "title": "One engine everywhere",
+        "body": "One Go engine runs the matches and the MCP server, and, compiled to WebAssembly, the interactive rules in this browser. Every published game is replayed through it before it is written."
+      }
+    }
+  },
   "replay": {
     "back": "All games",
     "recorded": "Recorded run · {model} · {date}",
