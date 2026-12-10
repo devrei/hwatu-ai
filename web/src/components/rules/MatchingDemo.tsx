@@ -29,9 +29,13 @@ export function MatchingDemo() {
   const [pending, setPending] = useState<string | null>(null); // a hand card with two possible targets
   const [failed, setFailed] = useState(false);
 
+  // False once the demo has left the page, so a late engine load starts no game.
+  const mounted = useRef(false);
+
   function deal() {
     loadEngine()
       .then((e) => {
+        if (!mounted.current) return;
         game.current?.end();
         game.current = e.newGame(SEED, true);
         setState(game.current.start);
@@ -41,8 +45,13 @@ export function MatchingDemo() {
       .catch(() => setFailed(true));
   }
   useEffect(() => {
+    mounted.current = true;
     deal();
-    return () => game.current?.end();
+    return () => {
+      mounted.current = false;
+      game.current?.end();
+      game.current = null;
+    };
   }, []);
 
   if (failed) return <p className={styles.status}>{t("failed")}</p>;
