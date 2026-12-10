@@ -115,6 +115,19 @@ CREATE TABLE commentary (
 -- The judge that read each line against its facts; NULL when none was used.
 ALTER TABLE commentary_runs ADD COLUMN judge_model TEXT;
 ALTER TABLE commentary_runs ADD COLUMN judge_calls TEXT;
+`, `
+-- Spectators' forecasts of the winner, before the game and after each go.
+CREATE TABLE predictions (
+	game_id    INTEGER NOT NULL REFERENCES games(id),
+	spectator  TEXT NOT NULL,
+	model      TEXT NOT NULL,
+	event_seq  INTEGER NOT NULL, -- 0 is before the game
+	winner     TEXT,             -- NULL if no valid answer was given
+	confidence REAL,
+	reason     TEXT,
+	tries      TEXT NOT NULL,    -- JSON: every raw reply
+	PRIMARY KEY (game_id, spectator, event_seq)
+);
 `}
 
 // Store wraps the database connection.

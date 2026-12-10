@@ -11,6 +11,7 @@ import (
 	"hwatu-ai/commentary"
 	"hwatu-ai/game"
 	"hwatu-ai/lobby"
+	"hwatu-ai/spectate"
 )
 
 func TestSaveAndStandings(t *testing.T) {
@@ -270,5 +271,43 @@ func TestCommentaryRoundTrip(t *testing.T) {
 	got, ok, err := s.LatestCommentary(ctx, gid)
 	if err != nil || !ok || !reflect.DeepEqual(got, want) {
 		t.Errorf("loaded %+v (ok %v, err %v), saved %+v", got, ok, err, want)
+	}
+}
+
+func TestPredictionsRoundTripAndReplace(t *testing.T) {
+	ctx := context.Background()
+	s, err := Open(filepath.Join(t.TempDir(), "arena.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	rec := arena.Match(4, game.DefaultRules(), [2]arena.Player{arena.Greedy{}, arena.NewRandom(1)})
+	ids := [2]int64{}
+	for i, name := range rec.Seats {
+		ids[i], _ = s.Player(ctx, name, "bot")
+	}
+	tid, _ := s.StartTournament(ctx, game.DefaultRules(), "")
+	gid, err := s.SaveGame(ctx, tid, ids, rec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := []spectate.Prediction{
+		{Spectator: "professor", EventSeq: 0, Winner: "greedy", Confidence: 0.7, Reason: "better odds",
+			Tries: []arena.Attempt{{Reply: `{"winner":"greedy"}`, Ms: 5}}},
+		{Spectator: "rookie", EventSeq: 0, Tries: []arena.Attempt{{Reply: "?", Problem: "that was not valid JSON"}}},
+	}
+	if err := s.SavePredictions(ctx, gid, "test", first); err != nil {
+		t.Fatal(err)
+	}
+	got, err := s.Predictions(ctx, gid)
+	if err != nil || !reflect.DeepEqual(got, first) {
+		t.Errorf("loaded %+v (err %v)", got, err)
+	}
+	// A new run replaces the old one.
+	if err := s.SavePredictions(ctx, gid, "test", first[:1]); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := s.Predictions(ctx, gid); len(got) != 1 {
+		t.Errorf("after replacing: %d predictions", len(got))
 	}
 }
