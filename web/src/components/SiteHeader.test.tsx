@@ -58,4 +58,11 @@ describe("SiteHeader", () => {
     fireEvent.change(screen.getByLabelText("Language"), { target: { value: "ko" } });
     expect(push).toHaveBeenCalledWith("/ko/months/2/");
   });
+
+  test("changing language keeps a shared move and a section link", () => {
+    window.history.pushState({}, "", "/en/replays/x/?move=12#top");
+    renderIn(<SiteHeader />);
+    fireEvent.change(screen.getByLabelText("Language"), { target: { value: "es-MX" } });
+    expect(push).toHaveBeenCalledWith("/es-MX/replays/x/?move=12#top");
+  });
 });

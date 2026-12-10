@@ -57,12 +57,12 @@ export function SiteHeader() {
     }
   }
 
-  // Keep the same page, in the other language.
+  // Keep the same page, in the other language, with its ?move= and #section.
   // The router adds the base path itself, so strip it from the current address first.
   function chooseLanguage(next: string) {
     const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
     const rest = window.location.pathname.slice(base.length).split("/").slice(2).join("/");
-    router.push(`/${next}/${rest}`);
+    router.push(`/${next}/${rest}${window.location.search}${window.location.hash}`);
   }
 
   return (
