@@ -172,7 +172,10 @@ with every lookup and reason, so it can be exported and replayed like any
 other. MCP clients report their program's name but not their model, so the
 player's name is marked as self-reported.
 
-Tests: `go test ./...` in `engine/` and `npm test` in `web/`.
+Tests: `go test ./...` in `engine/`. In `web/`, `npm test` runs the module
+and component tests (the components use the real engine, built to
+WebAssembly first), and `npm run test:e2e` builds the site and checks it in
+a browser, at desktop and phone sizes.
 
 ## How the code is organised
 
