@@ -94,9 +94,10 @@ later, and, for the AI parts, [Ollama](https://ollama.com/) with a model:
 ollama pull gpt-oss:20b
 ```
 
-Bots only, no model needed:
+The Go commands run from `engine/`. Bots only, no model needed:
 
 ```sh
+cd engine
 go run ./cmd/arena -games 500 -a greedy -b random
 ```
 
@@ -107,14 +108,14 @@ go run ./cmd/lobby -games 3          # agents choose roles, the players play
 go run ./cmd/commentate -match 0     # 0 means the latest match
 go run ./cmd/predict -match 0
 go run ./cmd/replay                  # list the match's games
-go run ./cmd/replay -game 12 -out replays/my-game.json
+go run ./cmd/replay -game 12 -out ../replays/my-game.json
 ```
 
-Games are saved in `data/arena.db` (SQLite, not committed). A whole match
+Games are saved in `engine/data/arena.db` (SQLite, not committed). A whole match
 can be exported with `go run ./cmd/replay -match 0`, which writes to
-`data/scenes/`.
+`engine/data/scenes/`.
 
-The replay viewer, which shows every file in `replays/`:
+The replay viewer, which shows every file in `replays/`, from the repo root:
 
 ```sh
 cd web
@@ -123,23 +124,25 @@ npm run dev        # http://localhost:3000/en/
 npm run build      # static site in web/out/, for any static host
 ```
 
-Tests: `go test ./...` and, in `web/`, `npm test`.
+Tests: `go test ./...` in `engine/` and `npm test` in `web/`.
 
 ## How the code is organised
 
 | Folder | What it does |
 |---|---|
-| `hwatu/` | The 48-card deck and Go-Stop pile scoring |
-| `game/` | The two-player (Matgo) engine; emits events such as `ppeok` and `go`, never sentences |
-| `arena/` | Bots, matches, the referee, decision logs, replay checks and board frames |
-| `agents/` | The characters and the Ollama client; prompts, answer parsing, retries |
-| `lobby/` | Role choice, checked like a move |
-| `commentary/` | Moments, the fact checker, the judge and the commentator |
-| `spectate/` | Winner forecasts and Brier scores |
-| `store/` | SQLite storage and the replay export |
-| `cmd/` | Command-line tools: `arena`, `lobby`, `commentate`, `predict`, `replay` |
+| `engine/` | The Go module: the game, the agents and every command-line tool |
+| `engine/hwatu/` | The 48-card deck and Go-Stop pile scoring |
+| `engine/game/` | The two-player (Matgo) engine; emits events such as `ppeok` and `go`, never sentences |
+| `engine/arena/` | Bots, matches, the referee, decision logs, replay checks and board frames |
+| `engine/agents/` | The characters and the Ollama client; prompts, answer parsing, retries |
+| `engine/lobby/` | Role choice, checked like a move |
+| `engine/commentary/` | Moments, the fact checker, the judge and the commentator |
+| `engine/spectate/` | Winner forecasts and Brier scores |
+| `engine/store/` | SQLite storage and the replay export |
+| `engine/cmd/` | Command-line tools: `arena`, `lobby`, `commentate`, `predict`, `replay` |
 | `web/` | The replay viewer (Next.js, static export; English and Korean) |
-| `replays/` | Published recorded games |
+| `replays/` | Published recorded games: written by the engine, read by the web |
+| `assets/cards/` | The card art, shared by the web and the docs |
 
 New to the game? [docs/HOW-TO-PLAY.md](docs/HOW-TO-PLAY.md) explains the rules
 the engine uses. New to Go? [docs/GO-PRIMER.md](docs/GO-PRIMER.md) covers just

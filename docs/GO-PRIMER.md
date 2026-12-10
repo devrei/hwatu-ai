@@ -5,6 +5,8 @@ The official interactive tutorial is [A Tour of Go](https://go.dev/tour/).
 
 ## Running things
 
+The Go code lives in `engine/`; run these from there (`cd engine`).
+
 | Command | What it does |
 |---|---|
 | `go run ./cmd/arena` | Compile and run the arena program |
@@ -77,7 +79,7 @@ if err != nil {
 }
 ```
 Errors are ordinary values. `errors.Is(err, game.ErrIllegal)` checks which
-error it is. See `cmd/arena/main.go`, where `run()` returns errors and `main()`
+error it is. See `engine/cmd/arena/main.go`, where `run()` returns errors and `main()`
 prints them once.
 
 `defer db.Close()` runs when the function exits, like a `finally` block.
@@ -95,7 +97,7 @@ Any type with these two methods **is** a Player. No `implements` keyword.
 any of them. See `arena/player.go`.
 
 Checking the real type behind an interface: `ag, ok := p.(*agents.Agent)`
-(a *type assertion*). See the end of `cmd/arena/main.go`.
+(a *type assertion*). See the end of `engine/cmd/arena/main.go`.
 
 ## Switch and loops
 
