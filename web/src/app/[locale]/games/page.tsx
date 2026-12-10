@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { loadReplay, replayIds } from "@/lib/load";
-import { modelOf, shortName } from "@/lib/replay";
+import { replayFacts } from "@/lib/replay";
 import { messageMetadata } from "@/lib/meta";
 
 import styles from "./page.module.css";
@@ -25,16 +25,14 @@ export default async function Games({ params }: PageProps<"/[locale]/games">) {
       </header>
       <div className={styles.list}>
         {games.map(({ id, r }) => {
-          const [a, b] = r.seats.map(shortName);
-          const winner = r.result.winner >= 0 ? shortName(r.seats[r.result.winner]) : null;
-          const model = r.seats.map(modelOf).find(Boolean) ?? "";
+          const { names, winner, points, model, date } = replayFacts(r);
           return (
             <Link key={id} href={`/${locale}/replays/${id}/`} className={styles.game}>
-              <span className={styles.players}>{t("games.vs", { a, b })}</span>
+              <span className={styles.players}>{t("games.vs", { a: names[0], b: names[1] })}</span>
               <span className={styles.meta}>
-                {winner ? t("games.won", { winner, points: r.result.points }) : t("result.nagari")}
+                {winner ? t("games.won", { winner, points }) : t("result.nagari")}
               </span>
-              <span className={styles.meta}>{t("replay.recorded", { model, date: r.recorded.slice(0, 10) })}</span>
+              <span className={styles.meta}>{t("replay.recorded", { model, date })}</span>
               <span className={styles.open}>{t("games.open")} →</span>
             </Link>
           );

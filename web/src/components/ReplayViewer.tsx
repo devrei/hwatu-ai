@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { modelOf, reached, type Replay, shortName, shownLines } from "@/lib/replay";
+import { reached, type Replay, replayFacts, shortName, shownLines } from "@/lib/replay";
 
 import { Board } from "./Board";
 import { CommentaryPanel } from "./CommentaryPanel";
@@ -32,7 +32,7 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
   const tl = useTranslations("lobby");
   const tGames = useTranslations("games");
   const locale = useLocale();
-  const names: [string, string] = [shortName(replay.seats[0]), shortName(replay.seats[1])];
+  const { names, model, date } = replayFacts(replay);
   const last = replay.frames.length - 1;
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -107,7 +107,6 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
   const current = predictions.filter((p) => p.eventSeq === moment);
   const momentTurn = moment ? replay.events[moment]?.turn ?? null : null;
 
-  const model = replay.seats.map(modelOf).find(Boolean) ?? "";
   const Root = embedded ? "section" : "main";
   return (
     <Root
@@ -133,7 +132,7 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
             </h1>
           )}
         </div>
-        <span className={styles.recorded}>{t("recorded", { model, date: replay.recorded.slice(0, 10) })}</span>
+        <span className={styles.recorded}>{t("recorded", { model, date })}</span>
         {embedded && (
           <Link href={`/${locale}/replays/${id}/`} className={styles.fullPage}>
             {t("fullPage")} →

@@ -9,7 +9,7 @@ import viewer from "@/components/ReplayViewer.module.css";
 import deck from "@/components/rules/DeckExplorer.module.css";
 import header from "@/components/SiteHeader.module.css";
 import { loadReplay, loadTokens } from "@/lib/load";
-import { shortName } from "@/lib/replay";
+import { replayFacts } from "@/lib/replay";
 import { contrast, PAIRS, THEMES } from "@/lib/tokens";
 import { messageMetadata } from "@/lib/meta";
 
@@ -55,7 +55,8 @@ export default async function Design({ params }: PageProps<"/[locale]/design">) 
   const tokens = loadTokens();
   const shared = tokens.shared;
   const chat = loadReplay(CHAT_GAME);
-  const chatNames = chat.seats.map(shortName) as [string, string];
+  const chatFacts = replayFacts(chat);
+  const chatNames = chatFacts.names;
 
   const nav: NavItem[] = [
     { id: "start", label: t("nav.start") },
@@ -254,7 +255,7 @@ export default async function Design({ params }: PageProps<"/[locale]/design">) 
               "ReplayViewer · .recorded",
               <div className={styles.row}>
                 <span className={viewer.recorded}>
-                  {tr("recorded", { model: "gpt-oss:20b", date: chat.recorded.slice(0, 10) })}
+                  {tr("recorded", { model: chatFacts.model, date: chatFacts.date })}
                 </span>
               </div>,
             )}

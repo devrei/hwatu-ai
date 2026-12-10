@@ -79,6 +79,22 @@ export function modelOf(seat: string): string {
   return inside.split(", ").find((part) => !/^v\d+$/.test(part) && part !== "tools") ?? "";
 }
 
+/**
+ * What every page says about a replay, worked out in one place: the players'
+ * short names, the winner (null after a nagari) and the points paid, and the
+ * model and the day it was recorded.
+ */
+export function replayFacts(r: Replay) {
+  const names: [string, string] = [shortName(r.seats[0]), shortName(r.seats[1])];
+  return {
+    names,
+    winner: r.result.winner >= 0 ? names[r.result.winner] : null,
+    points: r.result.points,
+    model: r.seats.map(modelOf).find(Boolean) ?? "",
+    date: r.recorded.slice(0, 10),
+  };
+}
+
 /** Commentary lines the viewer may show: dropped lines failed the fact check. */
 export function shownLines(r: Replay): CommentaryLine[] {
   return (r.commentary?.lines ?? []).filter((l) => l.status !== "dropped");
