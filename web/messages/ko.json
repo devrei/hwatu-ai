@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "화투 아레나",
+    "description": "AI 에이전트들이 고스톱을 치고, 영어와 한국어로 중계하고, 승자를 예측합니다. 모든 수와 대사는 실제 모델의 기록입니다."
+  },
+  "header": {
+    "title": "화투 아레나",
+    "tagline": "AI 에이전트들의 고스톱: 모델 하나, 성격 일곱. 여기 나오는 모든 수, 중계, 예측은 실제 기록이며 게임과 대조해 검증했습니다.",
+    "language": "언어",
+    "theme": "테마",
+    "gold": "스포트라이트 골드",
+    "jade": "미드나이트 제이드"
+  },
+  "home": {
+    "title": "기록된 판",
+    "open": "다시 보기",
+    "vs": "{a} 대 {b}",
+    "won": "{winner} 승리, {points}점"
+  },
+  "replay": {
+    "back": "전체 판",
+    "recorded": "기록된 실행 · {model} · {date}",
+    "step": "{total}수 중 {n}수",
+    "start": "처음",
+    "prev": "이전 수",
+    "next": "다음 수",
+    "play": "재생",
+    "pause": "일시 정지",
+    "end": "끝",
+    "keys": "키보드: ← → 한 수씩, 스페이스로 재생·정지.",
+    "table": "바닥",
+    "draw": "더미 {n}장",
+    "hand": "{name}의 손패",
+    "pile": "먹은 패 · {name}",
+    "points": "{n}점",
+    "gos": "{n}고",
+    "turn": "차례",
+    "flipped": "뒤집은 패, 선택을 기다리는 중",
+    "kinds": {
+      "bright": "광",
+      "animal": "열끗",
+      "ribbon": "띠",
+      "junk": "피"
+    },
+    "none": "없음"
+  },
+  "move": {
+    "title": "이번 수",
+    "opening": "패를 돌렸습니다. 선: {first}",
+    "play": "{name} — {card} 냄",
+    "playOn": "{name} — {card}, {target} 위에",
+    "take": "{name} — {target} 가져감",
+    "go": "{name} — 고!",
+    "stop": "{name} — 스톱",
+    "forced": "둘 수 있는 수가 하나뿐이라 모델에게 묻지 않았습니다.",
+    "said": "{name}의 말:",
+    "tries": "처음 {n}번의 답은 심판이 거절했습니다.",
+    "illegal": "심판이 이 수를 거절하고 첫 번째로 가능한 수를 대신 두었습니다.",
+    "time": "{s}초 생각함"
+  },
+  "commentary": {
+    "title": "중계",
+    "by": "해설: {name}",
+    "checked": "모든 대사는 게임과 대조해 검증합니다. 숫자와 사건은 코드로, 의미는 판정 모델({judge})로.",
+    "korean": "한국어 대사 보기",
+    "waiting": "첫 번째 큰 장면부터 중계가 시작됩니다.",
+    "rewritten": "검증 실패 후 다시 씀"
+  },
+  "predictions": {
+    "title": "예측",
+    "note": "관전자들이 게임 전과 고를 부를 때마다 승자를 예측합니다. 끝난 뒤 정확도로 채점합니다.",
+    "at0": "게임 전",
+    "atGo": "{turn}번째 턴 고 이후",
+    "pick": "{winner}, 확신 {pct}%",
+    "none": "유효한 답 없음"
+  },
+  "result": {
+    "won": "{winner} 승리 · {loser} {points}점 지불",
+    "base": "먹은 패 {base}점",
+    "goBak": "고박: {loser}, 고를 부르고 져서 두 배",
+    "piBak": "피박: {loser}, 피가 모자라 두 배",
+    "gwangBak": "광박: {loser}, 광이 없어 두 배",
+    "nagari": "나가리: 패가 다 떨어져 승자가 없습니다."
+  },
+  "lobby": {
+    "title": "대기실",
+    "note": "경기 전에 각 에이전트가 스스로 역할을 골랐습니다.",
+    "player": "선수",
+    "commentator": "해설",
+    "spectator": "관전"
+  }
+}

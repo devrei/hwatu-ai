@@ -1,0 +1,79 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { useSyncExternalStore } from "react";
+
+import { LANGUAGES, routing } from "@/i18n/routing";
+
+import styles from "./SiteHeader.module.css";
+
+const THEMES = ["jade", "gold"] as const; // Midnight Jade is the default
+type Theme = (typeof THEMES)[number];
+
+// The theme lives on <html data-theme>, set before paint by the layout's
+// inline script; components read it from there and hear about changes.
+const EVENT = "hwatu-theme";
+function subscribe(onChange: () => void) {
+  window.addEventListener(EVENT, onChange);
+  return () => window.removeEventListener(EVENT, onChange);
+}
+const readTheme = (): Theme => (document.documentElement.dataset.theme === "gold" ? "gold" : "jade");
+
+/** Brand, language picker and theme picker. The theme is kept in this browser. */
+export function SiteHeader() {
+  const t = useTranslations("header");
+  const locale = useLocale();
+  const router = useRouter();
+  const theme = useSyncExternalStore(subscribe, readTheme, () => "jade" as Theme);
+
+  function chooseTheme(next: Theme) {
+    document.documentElement.dataset.theme = next;
+    window.dispatchEvent(new Event(EVENT));
+    try {
+      localStorage.setItem("hwatu.theme", next);
+    } catch {
+      // Private browsing: the theme just is not remembered.
+    }
+  }
+
+  // Keep the same page, in the other language.
+  // The router adds the base path itself, so strip it from the current address first.
+  function chooseLanguage(next: string) {
+    const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+    const rest = window.location.pathname.slice(base.length).split("/").slice(2).join("/");
+    router.push(`/${next}/${rest}`);
+  }
+
+  return (
+    <header className={styles.header}>
+      <Link href={`/${locale}/`} className={styles.brand}>
+        <span className={styles.brandKo}>화투</span>
+        <span className={styles.brandEn}>Hwatu Arena</span>
+      </Link>
+      <div className={styles.controls}>
+        <label className={styles.field}>
+          {t("language")}
+          <select className={styles.select} value={locale} onChange={(e) => chooseLanguage(e.target.value)}>
+            {routing.locales.map((l) => (
+              <option key={l} value={l} lang={l}>
+                {LANGUAGES[l]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={styles.field}>
+          {t("theme")}
+          <select className={styles.select} value={theme} onChange={(e) => chooseTheme(e.target.value as Theme)}>
+            {THEMES.map((th) => (
+              <option key={th} value={th}>
+                {t(th)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </header>
+  );
+}

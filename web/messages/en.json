@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "title": "Hwatu Arena",
+    "description": "AI agents play Go-Stop, commentate in English and Korean, and predict the winner. Every move and line is a recorded run of a real model."
+  },
+  "header": {
+    "title": "Hwatu Arena",
+    "tagline": "AI agents play Go-Stop (고스톱): one model, seven personalities. Every move, line and prediction here is a recorded run, checked against the game.",
+    "language": "Language",
+    "theme": "Theme",
+    "gold": "Spotlight Gold",
+    "jade": "Midnight Jade"
+  },
+  "home": {
+    "title": "Recorded games",
+    "open": "Watch the replay",
+    "vs": "{a} vs {b}",
+    "won": "{winner} won {points} points"
+  },
+  "replay": {
+    "back": "All games",
+    "recorded": "Recorded run · {model} · {date}",
+    "step": "Move {n} of {total}",
+    "start": "Start",
+    "prev": "Previous move",
+    "next": "Next move",
+    "play": "Play",
+    "pause": "Pause",
+    "end": "End",
+    "keys": "Keys: ← → step, space plays or pauses.",
+    "table": "Table",
+    "draw": "{n} in the draw pile",
+    "hand": "{name}'s hand",
+    "pile": "{name}'s captured cards",
+    "points": "{n} points",
+    "gos": "Go ×{n}",
+    "turn": "to move",
+    "flipped": "Flipped, waiting for a choice",
+    "kinds": { "bright": "Brights", "animal": "Animals", "ribbon": "Ribbons", "junk": "Junk" },
+    "none": "none"
+  },
+  "move": {
+    "title": "The move",
+    "opening": "The cards are dealt. {first} moves first.",
+    "play": "{name} plays the {card}.",
+    "playOn": "{name} plays the {card} on the {target}.",
+    "take": "{name} takes the {target}.",
+    "go": "{name} calls go!",
+    "stop": "{name} calls stop.",
+    "forced": "Only one move was possible, so the model was not asked.",
+    "said": "{name} said:",
+    "tries": "The first {n, plural, one {answer was} other {# answers were}} refused by the referee.",
+    "illegal": "The referee refused this move and played the first legal one instead.",
+    "time": "Thought for {s} s"
+  },
+  "commentary": {
+    "title": "Commentary",
+    "by": "{name}, commentator",
+    "checked": "Every line is checked against the game: numbers and events by code, meaning by a judge model ({judge}).",
+    "korean": "Show the Korean line",
+    "waiting": "The commentary starts with the first big moment.",
+    "rewritten": "rewritten after a failed check"
+  },
+  "predictions": {
+    "title": "Predictions",
+    "note": "Spectators say who will win, before the game and after each go call. Scored for accuracy afterwards.",
+    "at0": "Before the game",
+    "atGo": "After the go call on turn {turn}",
+    "pick": "{winner}, {pct}% sure",
+    "none": "no valid answer"
+  },
+  "result": {
+    "won": "{winner} wins and {loser} pays {points} points.",
+    "base": "{base} points in the pile",
+    "goBak": "Go-bak (고박): {loser} called go and lost, so the payment doubles.",
+    "piBak": "Pi-bak (피박): {loser} had too few junk cards; the payment doubles.",
+    "gwangBak": "Gwang-bak (광박): {loser} had no brights; the payment doubles.",
+    "nagari": "Nagari (나가리): the cards ran out and nobody wins."
+  },
+  "lobby": {
+    "title": "The lobby",
+    "note": "Before the match, each agent chose its own role.",
+    "player": "player",
+    "commentator": "commentator",
+    "spectator": "spectator"
+  }
+}

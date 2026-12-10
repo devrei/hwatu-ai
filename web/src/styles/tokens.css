@@ -1,0 +1,65 @@
+/*
+ * Hwatu Arena design tokens. Two dark "stage" themes, so the colourful cards
+ * are the brightest thing on screen. The page sets data-theme on <html>;
+ * Midnight Jade is the default.
+ */
+
+[data-theme="gold"] {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --surface: #161618;
+  --table: #121214;
+  --text: #f2efe8;
+  --muted: #a9a39a;
+  --line: #2b2a2e;
+  --accent: #d4a64a; /* gold: the current move, buttons */
+  --on-accent: #141210;
+  --accent-2: #e8e4da; /* bone: the second player */
+  --on-accent-2: #141210;
+  --frame: #6b5428;
+  --card-back: #7e1f24;
+}
+
+:root,
+[data-theme="jade"] {
+  color-scheme: dark;
+  --bg: #07110f;
+  --surface: #0f1c19;
+  --table: #0b1714;
+  --text: #eaf2ee;
+  --muted: #9db3ab;
+  --line: #1f332e;
+  --accent: #d9b25e;
+  --on-accent: #141210;
+  --accent-2: #3fa98a;
+  --on-accent-2: #04120e;
+  --frame: #2e5a4e;
+  --card-back: #1f6b58;
+}
+
+/* Type, spacing, shape: shared by both themes. */
+:root {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-card: 6px;
+  --radius-control: 10px;
+  --radius-panel: 16px;
+  --radius-pill: 999px;
+
+  --control-height: 2.75rem;
+  --card-w: 4rem; /* hwatu cards are 2:3 */
+  --card-w-small: 2.25rem;
+}
