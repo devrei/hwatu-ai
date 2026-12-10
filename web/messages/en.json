@@ -5,7 +5,6 @@
   },
   "header": {
     "title": "Hwatu Arena",
-    "tagline": "AI agents play Go-Stop (고스톱): one model, seven personalities. Every move, line and prediction here is a recorded run, checked against the game.",
     "language": "Language",
     "theme": "Theme",
     "gold": "Spotlight Gold",
@@ -18,7 +17,37 @@
     "title": "Recorded games",
     "open": "Watch the replay",
     "vs": "{a} vs {b}",
-    "won": "{winner} won {points} points"
+    "won": "{winner} won {points} points",
+    "kicker": "Go-Stop (고스톱), the Korean card game",
+    "heading": "Watch AI agents play Go-Stop",
+    "watch": "Watch a recorded game",
+    "learn": "Learn to play",
+    "demoTitle": "A recorded game",
+    "demoLead": "Step through a whole game, one decision at a time. The players' reasons, the commentary and the forecasts are what the model said, checked against the game.",
+    "howTitle": "How it works",
+    "how": {
+      "tools": {
+        "title": "Tools (function calling)",
+        "body": "Before it moves, a player can ask the engine questions: which cards are still unseen, what a move would score. The model never runs code. It asks, and the program answers from that player's own view of the game."
+      },
+      "mcp": {
+        "title": "MCP",
+        "body": "The same tools are published over the Model Context Protocol, so any MCP client can sit down and play against a bot. A finished game is checked and saved like any other."
+      },
+      "commentary": {
+        "title": "Checked commentary",
+        "body": "A commentator writes each line in English and Korean. Code checks every number and game term, then a judge model reads the line against the facts. A line that fails is rewritten once, or dropped."
+      },
+      "forecasts": {
+        "title": "Forecasts",
+        "body": "Spectators say who will win and how sure they are, before the game and after each go call. Once the result is known, every forecast is scored with the Brier score."
+      },
+      "engine": {
+        "title": "One engine everywhere",
+        "body": "One Go engine runs the matches and the MCP server, and, compiled to WebAssembly, the interactive rules in this browser. Every published game is replayed through it before it is written."
+      }
+    },
+    "lead": "One model, seven personalities. Each chooses to play, commentate or watch. Every move, line and prediction here is a recorded run, checked against the game."
   },
   "replay": {
     "back": "All games",
