@@ -71,6 +71,20 @@ CREATE TABLE lobby_choices (
 	drafted       INTEGER NOT NULL,
 	PRIMARY KEY (tournament_id, seq)
 );
+`, `
+CREATE TABLE decisions (
+	game_id   INTEGER NOT NULL REFERENCES games(id),
+	seq       INTEGER NOT NULL, -- order of the decision in the game
+	seat      INTEGER NOT NULL CHECK (seat IN (0, 1)),
+	event_seq INTEGER NOT NULL, -- first event this move caused
+	options   TEXT NOT NULL,    -- JSON: the legal moves offered
+	chosen    TEXT NOT NULL,    -- JSON: the move the player answered
+	legal     INTEGER NOT NULL,
+	model     TEXT,             -- NULL for bots
+	reason    TEXT,
+	attempts  TEXT,             -- JSON: every raw reply, rejection reason and time
+	PRIMARY KEY (game_id, seq)
+);
 `}
 
 // Store wraps the database connection.
@@ -194,7 +208,78 @@ func (s *Store) SaveGame(ctx context.Context, tournamentID int64, seats [2]int64
 			return 0, err
 		}
 	}
+	if err := saveDecisions(ctx, tx, gameID, rec.Decisions); err != nil {
+		return 0, err
+	}
 	return gameID, tx.Commit()
+}
+
+func saveDecisions(ctx context.Context, tx *sql.Tx, gameID int64, ds []arena.Decision) error {
+	stmt, err := tx.PrepareContext(ctx, `INSERT INTO decisions
+		(game_id, seq, seat, event_seq, options, chosen, legal, model, reason, attempts)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+	if err != nil {
+		return err
+	}
+	defer stmt.Close()
+	for i, d := range ds {
+		options, err := json.Marshal(d.Options)
+		if err != nil {
+			return err
+		}
+		chosen, err := json.Marshal(d.Chosen)
+		if err != nil {
+			return err
+		}
+		// A nil value is saved as SQL NULL: bots leave these columns empty.
+		var model, reason, attempts any
+		if d.Why != nil {
+			b, err := json.Marshal(d.Why.Attempts)
+			if err != nil {
+				return err
+			}
+			model, reason, attempts = d.Why.Model, d.Why.Reason, string(b)
+		}
+		if _, err := stmt.ExecContext(ctx, gameID, i, d.Seat, d.EventSeq, string(options), string(chosen),
+			d.Legal, model, reason, attempts); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// Decisions loads every decision of a game, in order, as SaveGame stored them.
+func (s *Store) Decisions(ctx context.Context, gameID int64) ([]arena.Decision, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT seat, event_seq, options, chosen, legal, model, reason, attempts
+		FROM decisions WHERE game_id = ? ORDER BY seq`, gameID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []arena.Decision
+	for rows.Next() {
+		var d arena.Decision
+		var options, chosen string
+		// sql.NullString can hold SQL NULL, which a plain string cannot.
+		var model, reason, attempts sql.NullString
+		if err := rows.Scan(&d.Seat, &d.EventSeq, &options, &chosen, &d.Legal, &model, &reason, &attempts); err != nil {
+			return nil, err
+		}
+		if err := json.Unmarshal([]byte(options), &d.Options); err != nil {
+			return nil, err
+		}
+		if err := json.Unmarshal([]byte(chosen), &d.Chosen); err != nil {
+			return nil, err
+		}
+		if model.Valid {
+			d.Why = &arena.Explanation{Model: model.String, Reason: reason.String}
+			if err := json.Unmarshal([]byte(attempts.String), &d.Why.Attempts); err != nil {
+				return nil, err
+			}
+		}
+		out = append(out, d)
+	}
+	return out, rows.Err()
 }
 
 // Standings totals every player's record in one tournament, straight from the

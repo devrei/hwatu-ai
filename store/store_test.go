@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -124,5 +125,49 @@ func TestLobbyAndRecord(t *testing.T) {
 	s.db.QueryRow(`SELECT COUNT(*) FROM lobby_choices WHERE drafted = 1`).Scan(&n)
 	if n != 1 {
 		t.Errorf("%d drafted rows, want 1", n)
+	}
+}
+
+// explainer is greedy with an AI-style account of each move.
+type explainer struct{ arena.Greedy }
+
+func (explainer) Name() string { return "explainer" }
+func (explainer) Explain() *arena.Explanation {
+	return &arena.Explanation{Model: "test-model", Reason: "take the most cards",
+		Attempts: []arena.Attempt{{Reply: `{"move":"m9"}`, Problem: "not offered", Ms: 12}, {Reply: `{"move":"m1"}`, Ms: 8}}}
+}
+
+func TestDecisionsRoundTrip(t *testing.T) {
+	ctx := context.Background()
+	s, err := Open(filepath.Join(t.TempDir(), "arena.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	rec := arena.Match(7, game.DefaultRules(), [2]arena.Player{explainer{}, arena.NewRandom(1)})
+	ids := [2]int64{}
+	for i, name := range rec.Seats {
+		if ids[i], err = s.Player(ctx, name, "bot"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	tid, err := s.StartTournament(ctx, game.DefaultRules(), "decisions")
+	if err != nil {
+		t.Fatal(err)
+	}
+	gid, err := s.SaveGame(ctx, tid, ids, rec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := s.Decisions(ctx, gid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != len(rec.Decisions) {
+		t.Fatalf("loaded %d decisions, saved %d", len(got), len(rec.Decisions))
+	}
+	// reflect.DeepEqual compares nested slices and pointers by value.
+	if !reflect.DeepEqual(got, rec.Decisions) {
+		t.Errorf("first decision loaded as %+v, saved as %+v", got[0], rec.Decisions[0])
 	}
 }
