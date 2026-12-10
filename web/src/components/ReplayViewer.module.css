@@ -1,0 +1,143 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-6) var(--space-8);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.back {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+/* "Recorded run · model · date": always visible, so nobody mistakes it for live play. */
+.recorded {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 70rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Playback controls under the table. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.button {
+  height: var(--control-height);
+  min-width: var(--control-height);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.button:disabled {
+  opacity: 0.4;
+}
+
+.primary {
+  min-width: 6rem;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.slider {
+  flex: 1 1 12rem;
+  accent-color: var(--accent);
+}
+
+.step {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.keys {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* The result, once the last move is reached. */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.resultMain {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.resultNote {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.lobbyRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-sm);
+}
+
+.role {
+  color: var(--accent);
+  font-weight: 700;
+}

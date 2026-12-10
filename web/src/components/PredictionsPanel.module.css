@@ -1,0 +1,26 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-sm);
+}
+
+.who {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.pick {
+  font-variant-numeric: tabular-nums;
+}
+
+.reason {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.5;
+}

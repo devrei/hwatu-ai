@@ -1,0 +1,188 @@
+"use client";
+
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { modelOf, reached, type Replay, shortName, shownLines } from "@/lib/replay";
+
+import { Board } from "./Board";
+import { CommentaryPanel } from "./CommentaryPanel";
+import { MovePanel } from "./MovePanel";
+import panel from "./Panel.module.css";
+import { PredictionsPanel } from "./PredictionsPanel";
+import styles from "./ReplayViewer.module.css";
+
+const STEP_MS = 1600;
+
+/**
+ * Plays a recorded game one decision at a time. Step 0 is the deal; step n
+ * is the board after the n-th decision. Everything shown comes from the
+ * replay file: no move, line or forecast is generated here.
+ */
+export function ReplayViewer({ replay }: { replay: Replay }) {
+  const t = useTranslations("replay");
+  const tl = useTranslations("lobby");
+  const locale = useLocale();
+  const names: [string, string] = [shortName(replay.seats[0]), shortName(replay.seats[1])];
+  const last = replay.frames.length - 1;
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  const go = useCallback((n: number) => setStep(Math.max(0, Math.min(last, n))), [last]);
+
+  // Auto-play advances one step at a time; at the last move it simply stops.
+  const isPlaying = playing && step < last;
+  useEffect(() => {
+    if (!isPlaying) return;
+    const id = setTimeout(() => setStep((s) => s + 1), STEP_MS);
+    return () => clearTimeout(id);
+  }, [isPlaying, step]);
+
+  // Keyboard: arrows step, space plays or pauses, Home and End jump.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+      if (e.key === "ArrowRight") go(step + 1);
+      else if (e.key === "ArrowLeft") go(step - 1);
+      else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(last);
+      else if (e.key === " ") setPlaying(!isPlaying);
+      else return;
+      e.preventDefault();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go, step, last, isPlaying]);
+
+  const frame = replay.frames[step];
+  const isLast = step === last;
+
+  // Cards that moved in this step: everything named by its events.
+  const lit = useMemo(() => {
+    const from = step === 0 ? 0 : replay.frames[step - 1].eventSeq;
+    return new Set(replay.events.slice(from, frame.eventSeq).flatMap((e) => e.cards ?? []));
+  }, [replay, step, frame.eventSeq]);
+
+  const lines = shownLines(replay).filter((l) => reached(l.eventSeq, frame, isLast));
+
+  // The latest moment the spectators were asked about, and their answers then.
+  const predictions = replay.predictions ?? [];
+  const moments = [...new Set(predictions.map((p) => p.eventSeq))].filter((s) => reached(s, frame, isLast));
+  const moment = moments.length ? Math.max(...moments) : null;
+  const current = predictions.filter((p) => p.eventSeq === moment);
+  const momentTurn = moment ? replay.events[moment]?.turn ?? null : null;
+
+  const model = modelOf(replay.seats[0]);
+  return (
+    <main className={styles.page}>
+      <div className={styles.top}>
+        <div>
+          <Link href={`/${locale}/`} className={styles.back}>
+            ← {t("back")}
+          </Link>
+          <h1 className={styles.title}>
+            {names[0]} vs {names[1]}
+          </h1>
+        </div>
+        <span className={styles.recorded}>{t("recorded", { model, date: replay.recorded.slice(0, 10) })}</span>
+      </div>
+
+      <div className={styles.layout}>
+        <div className={styles.main}>
+          <Board frame={frame} names={names} lit={lit} over={isLast} />
+          <div className={styles.controls}>
+            <button type="button" className={styles.button} onClick={() => go(0)} disabled={step === 0} aria-label={t("start")}>
+              ⏮
+            </button>
+            <button type="button" className={styles.button} onClick={() => go(step - 1)} disabled={step === 0} aria-label={t("prev")}>
+              ◀
+            </button>
+            <button
+              type="button"
+              className={`${styles.button} ${styles.primary}`}
+              onClick={() => {
+                if (isLast) go(0); // play again from the deal
+                setPlaying(isLast || !isPlaying);
+              }}
+            >
+              {isPlaying ? t("pause") : t("play")}
+            </button>
+            <button type="button" className={styles.button} onClick={() => go(step + 1)} disabled={isLast} aria-label={t("next")}>
+              ▶
+            </button>
+            <button type="button" className={styles.button} onClick={() => go(last)} disabled={isLast} aria-label={t("end")}>
+              ⏭
+            </button>
+            <input
+              type="range"
+              className={styles.slider}
+              min={0}
+              max={last}
+              value={step}
+              onChange={(e) => go(Number(e.target.value))}
+              aria-label={t("step", { n: step, total: last })}
+            />
+            <span className={styles.step}>{t("step", { n: step, total: last })}</span>
+          </div>
+          <p className={styles.keys}>{t("keys")}</p>
+          {isLast && <ResultBanner replay={replay} names={names} />}
+        </div>
+
+        <aside className={styles.aside}>
+          <MovePanel replay={replay} step={step} names={names} />
+          {replay.commentary && (
+            <CommentaryPanel
+              lines={lines}
+              commentator={replay.commentary.commentator}
+              judge={replay.commentary.judgeModel}
+            />
+          )}
+          <PredictionsPanel predictions={current} turn={momentTurn} />
+          {replay.lobby && (
+            <details className={panel.panel}>
+              <summary className={panel.title}>{tl("title")}</summary>
+              <p className={panel.note}>{tl("note")}</p>
+              <div className={panel.list}>
+                {replay.lobby.map((c) => (
+                  <div key={c.name} className={styles.lobbyRow}>
+                    <span>
+                      <strong>{shortName(c.name)}</strong> · <span className={styles.role}>{tl(c.given as "player")}</span>
+                    </span>
+                    <span className={panel.note} lang="en">
+                      “{c.reason}”
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
+        </aside>
+      </div>
+    </main>
+  );
+}
+
+function ResultBanner({ replay, names }: { replay: Replay; names: [string, string] }) {
+  const t = useTranslations("result");
+  const r = replay.result;
+  if (r.winner < 0) {
+    return (
+      <div className={styles.result} role="status">
+        <span className={styles.resultMain}>{t("nagari")}</span>
+      </div>
+    );
+  }
+  const winner = names[r.winner];
+  const loser = names[1 - r.winner];
+  return (
+    <div className={styles.result} role="status">
+      <span className={styles.resultMain}>{t("won", { winner, loser, points: r.points })}</span>
+      <span className={styles.resultNote}>{t("base", { base: r.base })}</span>
+      {r.goBak && <span className={styles.resultNote}>{t("goBak", { loser })}</span>}
+      {r.piBak && <span className={styles.resultNote}>{t("piBak", { loser })}</span>}
+      {r.gwangBak && <span className={styles.resultNote}>{t("gwangBak", { loser })}</span>}
+    </div>
+  );
+}
