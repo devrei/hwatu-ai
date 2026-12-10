@@ -55,9 +55,11 @@ func run() error {
 	if len(r.Decisions) == 0 {
 		return fmt.Errorf("game %d has no saved decisions: it was played before decisions were recorded", *gameID)
 	}
-	if err := arena.Verify(r.Rules, r.Record()); err != nil {
+	frames, err := arena.Frames(r.Rules, r.Record()) // verifies the game too
+	if err != nil {
 		return fmt.Errorf("game %d does not replay to its saved result: %w", *gameID, err)
 	}
+	r.Frames = frames
 	explained := 0
 	for _, d := range r.Decisions {
 		if d.Why != nil && len(d.Why.Attempts) > 0 {
@@ -122,13 +124,15 @@ func exportMatch(ctx context.Context, db *store.Store, tid int64, out string) er
 		return fmt.Errorf("tournament %d has no games", tid)
 	}
 	narrated := 0
-	for _, g := range m.Games {
+	for i, g := range m.Games {
 		if len(g.Decisions) == 0 {
 			return fmt.Errorf("game %d has no saved decisions: it was played before decisions were recorded", g.GameID)
 		}
-		if err := arena.Verify(g.Rules, g.Record()); err != nil {
+		frames, err := arena.Frames(g.Rules, g.Record()) // verifies the game too
+		if err != nil {
 			return fmt.Errorf("game %d does not replay to its saved result: %w", g.GameID, err)
 		}
+		m.Games[i].Frames = frames
 		if g.Commentary != nil {
 			narrated++
 		} else {
