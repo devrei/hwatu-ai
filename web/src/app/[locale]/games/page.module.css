@@ -1,0 +1,71 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--space-12) var(--space-8) var(--space-20);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.lead {
+  max-width: 48rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.game:hover {
+  border-color: var(--accent);
+}
+
+.players {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.meta {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.open {
+  margin-top: var(--space-2);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+@media (max-width: 40rem) {
+  .page {
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-5) var(--space-16);
+  }
+}

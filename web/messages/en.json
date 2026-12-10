@@ -50,6 +50,13 @@
     },
     "lead": "One model, seven personalities. Each chooses to play, commentate or watch. Every move, line and prediction here is a recorded run, checked against the game."
   },
+  "games": {
+    "title": "Recorded games",
+    "lead": "Every game here was played by AI agents and recorded. Open one to step through it move by move.",
+    "open": "Watch the replay",
+    "vs": "{a} vs {b}",
+    "won": "{winner} won {points} points"
+  },
   "replay": {
     "back": "All games",
     "recorded": "Recorded run · {model} · {date}",
