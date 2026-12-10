@@ -16,15 +16,15 @@ describe("SiteHeader", () => {
   test("offers the three themes, Spotlight Gold first", () => {
     renderIn(<SiteHeader />);
     const options = screen.getAllByRole("option").filter((o) => o.closest("select")?.value !== "en");
-    expect(options.map((o) => o.textContent)).toEqual(["Spotlight Gold", "Midnight Jade", "Hanji Paper"]);
+    expect(options.map((o) => o.textContent)).toEqual(["Spotlight Gold", "Midnight Jade", "Clean White"]);
   });
 
   test("choosing a theme changes the page and remembers it", () => {
     renderIn(<SiteHeader />);
-    fireEvent.change(screen.getByLabelText("Theme"), { target: { value: "paper" } });
-    expect(html.dataset.theme).toBe("paper");
-    expect(localStorage.getItem("hwatu.theme")).toBe("paper");
-    expect((screen.getByLabelText("Theme") as HTMLSelectElement).value).toBe("paper");
+    fireEvent.change(screen.getByLabelText("Theme"), { target: { value: "white" } });
+    expect(html.dataset.theme).toBe("white");
+    expect(localStorage.getItem("hwatu.theme")).toBe("white");
+    expect((screen.getByLabelText("Theme") as HTMLSelectElement).value).toBe("white");
   });
 
   // Switching language rebuilds <html> with the default theme; the header

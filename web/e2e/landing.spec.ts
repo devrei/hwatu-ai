@@ -42,12 +42,12 @@ test.describe("themes", () => {
 
   test("a chosen theme survives reloads and switching language", async ({ page }) => {
     await page.goto("/en/");
-    await page.getByLabel("Theme").selectOption("paper");
+    await page.getByLabel("Theme").selectOption("white");
     await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "paper");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "white");
     await page.getByLabel("Language").selectOption("ko");
     await expect(page).toHaveURL(/\/ko\/$/);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "paper");
-    await expect(page.getByLabel("테마")).toHaveValue("paper");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "white");
+    await expect(page.getByLabel("테마")).toHaveValue("white");
   });
 });

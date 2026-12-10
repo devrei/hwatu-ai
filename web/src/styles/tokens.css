@@ -1,6 +1,6 @@
 /*
  * Hwatu Arena design tokens. Two dark "stage" themes, so the colourful cards
- * are the brightest thing on screen, and one light paper theme. The page sets
+ * are the brightest thing on screen, and one clean light theme. The page sets
  * data-theme on <html>; Spotlight Gold is the default.
  *
  * Every text colour is at least 4.5:1 against bg, surface and table.
@@ -45,25 +45,26 @@
   --table-rule: rgb(255 255 255 / 0.06);
 }
 
-/* Hanji Paper: warm paper and ink. Accents are darker than on the stage
-   themes so that text in them stays readable on a light page. */
-[data-theme="paper"] {
+/* Clean White: near-white page, cool greys and a deep jade accent. Accents
+   are darker than on the stage themes so that text in them stays readable
+   on a light page. */
+[data-theme="white"] {
   color-scheme: light;
-  --bg: #f5efe3;
-  --surface: #fffcf5;
-  --table: #ece3d1;
-  --text: #1f1a14;
-  --muted: #5e5547;
-  --line: #d9ccb5;
-  --accent: #8a5a10;
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --table: #eeeeea;
+  --text: #16181a;
+  --muted: #5b6168;
+  --line: #d3d4cf;
+  --accent: #1f6b58;
   --on-accent: #ffffff;
-  --accent-2: #1f6b58;
+  --accent-2: #8a5a10;
   --on-accent-2: #ffffff;
-  --frame: #c8b48a;
+  --frame: #c4c8c3;
   --card-back: #7e1f24;
-  --card-shadow: 0 1px 4px rgb(60 40 10 / 0.3);
-  --table-shade: inset 0 0 60px rgb(120 90 40 / 0.12);
-  --table-rule: rgb(60 40 10 / 0.1);
+  --card-shadow: 0 1px 4px rgb(20 24 28 / 0.25);
+  --table-shade: inset 0 0 60px rgb(20 24 28 / 0.06);
+  --table-rule: rgb(20 24 28 / 0.1);
 }
 
 /* Type, spacing, shape: shared by both themes. */
