@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"hwatu-ai/arena"
+	"hwatu-ai/commentary"
 	"hwatu-ai/game"
 	"hwatu-ai/lobby"
 )
@@ -219,5 +220,42 @@ func TestReplayLoadsAndVerifies(t *testing.T) {
 	}
 	if _, err := s.LoadReplay(ctx, gid+100); err == nil {
 		t.Error("a missing game should be an error")
+	}
+}
+
+func TestCommentaryRoundTrip(t *testing.T) {
+	ctx := context.Background()
+	s, err := Open(filepath.Join(t.TempDir(), "arena.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	rec := arena.Match(2, game.DefaultRules(), [2]arena.Player{arena.Greedy{}, arena.NewRandom(1)})
+	ids := [2]int64{}
+	for i, name := range rec.Seats {
+		if ids[i], err = s.Player(ctx, name, "bot"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	tid, _ := s.StartTournament(ctx, game.DefaultRules(), "")
+	gid, err := s.SaveGame(ctx, tid, ids, rec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok, err := s.LatestCommentary(ctx, gid); ok || err != nil {
+		t.Fatalf("no commentary yet, got ok=%v err=%v", ok, err)
+	}
+	want := commentary.Commentary{Commentator: "neighbor", Model: "test",
+		Calls: []arena.Attempt{{Reply: `{"lines":[]}`, Ms: 900}},
+		Results: []commentary.Result{
+			{Line: commentary.Line{Beat: "b1", En: "Steady.", Ko: "차분하네요."}, EventSeq: 4, Facts: []string{"f"}, Status: commentary.OK},
+			{Line: commentary.Line{Beat: "b2"}, EventSeq: 9, Facts: []string{"g"}, Status: commentary.Dropped, Problems: []string{"no line was written"}},
+		}}
+	if _, err := s.SaveCommentary(ctx, gid, want); err != nil {
+		t.Fatal(err)
+	}
+	got, ok, err := s.LatestCommentary(ctx, gid)
+	if err != nil || !ok || !reflect.DeepEqual(got, want) {
+		t.Errorf("loaded %+v (ok %v, err %v), saved %+v", got, ok, err, want)
 	}
 }

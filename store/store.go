@@ -89,6 +89,28 @@ CREATE TABLE decisions (
 -- Every lobby answer in order, rejected ones included (JSON). NULL for
 -- lobbies saved before this column existed.
 ALTER TABLE lobby_choices ADD COLUMN tries TEXT;
+`, `
+-- One commentator's run over one game: the raw model replies are kept.
+CREATE TABLE commentary_runs (
+	id          INTEGER PRIMARY KEY,
+	game_id     INTEGER NOT NULL REFERENCES games(id),
+	commentator TEXT NOT NULL,
+	model       TEXT NOT NULL,
+	created     TEXT NOT NULL,
+	calls       TEXT NOT NULL -- JSON: every raw reply and its timing
+);
+CREATE TABLE commentary (
+	run_id    INTEGER NOT NULL REFERENCES commentary_runs(id),
+	seq       INTEGER NOT NULL,
+	beat      TEXT NOT NULL,
+	event_seq INTEGER NOT NULL, -- shown when the replay reaches this event
+	en        TEXT NOT NULL,
+	ko        TEXT NOT NULL,
+	status    TEXT NOT NULL CHECK (status IN ('ok', 'rewritten', 'dropped')),
+	facts     TEXT NOT NULL, -- JSON: what the line was checked against
+	problems  TEXT,          -- JSON: why it was rewritten or dropped
+	PRIMARY KEY (run_id, seq)
+);
 `}
 
 // Store wraps the database connection.
