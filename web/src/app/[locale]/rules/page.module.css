@@ -32,6 +32,12 @@
   gap: var(--space-5);
 }
 
+.more {
+  align-self: flex-start;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .stepTitle {
   display: flex;
   align-items: center;

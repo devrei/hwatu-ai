@@ -10,6 +10,7 @@
     "gold": "Spotlight Gold",
     "jade": "Midnight Jade",
     "rules": "How to play",
+    "cards": "Cards",
     "games": "Games",
     "how": "How it works",
     "white": "Clean White"
@@ -177,7 +178,8 @@
         "bird": "One of the three godori birds (고도리). Capture all three for 5 more points.",
         "swing": "This September animal can count as double junk instead, whichever scores more.",
         "set": "Part of the {set} ribbon set: capture all three for 3 more points."
-      }
+      },
+      "allMonths": "See all twelve months"
     },
     "matching": {
       "title": "Matching months",
@@ -296,7 +298,7 @@
     "licence": "Code and images are under the MIT licence."
   },
   "months": {
-    "back": "How to play",
+    "back": "All months",
     "indexTitle": "The twelve months",
     "indexLead": "Each month has its own flower and four cards. Open a month to see what each card counts for, and where its pictures come from.",
     "eyebrow": "Month {n}",

@@ -23,6 +23,25 @@ for (const locale of ["en", "ko"]) {
   }
 }
 
+test("the Cards tab lists all twelve months, each leading to its page and back", async ({ page }) => {
+  await page.goto("/en/");
+  await page.getByRole("navigation").getByRole("link", { name: "Cards" }).click();
+  await expect(page).toHaveURL(/\/en\/months\/$/);
+  const months = page.getByRole("main").getByRole("link");
+  await expect(months).toHaveCount(MONTH_PAGES.length);
+  await expect(page.getByRole("main").getByRole("img")).toHaveCount(MONTH_PAGES.length * 4);
+  await months.nth(2).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("March · Cherry blossom");
+  await page.getByRole("link", { name: /All months/ }).click();
+  await expect(page).toHaveURL(/\/en\/months\/$/);
+});
+
+test("the rules page links to all twelve months", async ({ page }) => {
+  await page.goto("/en/rules/");
+  await page.getByRole("link", { name: /See all twelve months/ }).click();
+  await expect(page).toHaveURL(/\/en\/months\/$/);
+});
+
 test("the month pages chain from first to last", async ({ page }) => {
   await page.goto(`/en/months/${MONTH_PAGES[0]}/`);
   for (const next of MONTH_PAGES.slice(1)) {

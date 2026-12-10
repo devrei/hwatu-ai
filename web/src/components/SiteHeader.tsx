@@ -78,6 +78,9 @@ export function SiteHeader() {
         <Link href={`/${locale}/rules/`} className={styles.navLink}>
           {t("rules")}
         </Link>
+        <Link href={`/${locale}/months/`} className={styles.navLink}>
+          {t("cards")}
+        </Link>
         <Link href={`/${locale}/how/`} className={styles.navLink}>
           {t("how")}
         </Link>

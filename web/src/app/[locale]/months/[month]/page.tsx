@@ -71,7 +71,7 @@ export default async function MonthPage({
 
   return (
     <main className={styles.page}>
-      <Link href={`/${locale}/rules/`} className={styles.back}>
+      <Link href={`/${locale}/months/`} className={styles.back}>
         ← {t("months.back")}
       </Link>
       <header className={styles.head}>
