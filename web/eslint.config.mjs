@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Go's WebAssembly loader, copied in by ../scripts/build-wasm.sh
+    "public/engine/**",
   ]),
 ]);
 

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Copied from ../assets by scripts/copy-assets.mjs before dev and build
 /public/cards/
+
+# The engine compiled to WebAssembly by ../scripts/build-wasm.sh before dev and build
+/public/engine/

@@ -1,0 +1,128 @@
+// The Go engine, compiled to WebAssembly (engine/cmd/wasm), running in the
+// browser. The rules page and the practice game use the very code the arena
+// tests, rather than a second copy of the rules written in TypeScript.
+//
+// Loading takes two files from public/engine/: wasm_exec.js, Go's small
+// loader, and hwatu.wasm. The engine then lives on globalThis.hwatu, whose
+// functions take and return JSON text; this file wraps them in typed calls.
+
+import type { GameEvent, Move, Result } from "./replay";
+
+export type DeckCard = {
+  id: string;
+  month: number;
+  monthName: string;
+  kind: "bright" | "animal" | "ribbon" | "junk" | "double-junk";
+  set?: "red poem" | "blue" | "grass";
+  bird?: boolean;
+  rain?: boolean;
+  swing?: boolean;
+};
+
+export type Points = {
+  brights: number;
+  animals: number;
+  ribbons: number;
+  junk: number;
+  godori: number;
+  redPoem: number;
+  blue: number;
+  grass: number;
+  swingAsJunk: boolean;
+  total: number;
+};
+
+export type LegalMove = { id: string; move: Move; text: string };
+
+export type Seen = {
+  hand: string[];
+  table: string[];
+  myPile: string[];
+  theirPile: string[];
+  theirHandCount: number;
+  drawCount: number;
+  myScore: number;
+  theirScore: number;
+  myGos: number;
+  theirGos: number;
+  flipped?: string;
+};
+
+export type GameState = {
+  seed: number;
+  seat: number;
+  view: Seen;
+  moves: LegalMove[];
+  events: GameEvent[];
+  over: boolean;
+  winner?: string;
+  result?: Result;
+};
+
+export type Engine = {
+  deck(): DeckCard[];
+  score(ids: string[]): Points;
+  newGame(seed: number, goFirst: boolean): GameState;
+  play(moveId: string): GameState;
+  tool(name: "unseen_cards" | "score_if" | "pile_breakdown", args: object): unknown;
+};
+
+type Raw = {
+  deck(): string;
+  score(ids: string): string;
+  newGame(seed: number, goFirst: boolean): string;
+  play(id: string): string;
+  tool(name: string, args: string): string;
+};
+
+declare global {
+  // Set by wasm_exec.js and by the engine itself.
+  var Go: new () => { importObject: WebAssembly.Imports; run(instance: WebAssembly.Instance): Promise<void> };
+  var hwatu: Raw | undefined;
+}
+
+/** Reads the engine's JSON reply, turning {"error": ...} into a thrown Error. */
+export function parse<T>(text: string): T {
+  const value = JSON.parse(text) as T | { error: string };
+  if (value && typeof value === "object" && "error" in value && Object.keys(value).length === 1) {
+    throw new Error(value.error);
+  }
+  return value as T;
+}
+
+function wrap(raw: Raw): Engine {
+  return {
+    deck: () => parse(raw.deck()),
+    score: (ids) => parse(raw.score(JSON.stringify(ids))),
+    newGame: (seed, goFirst) => parse(raw.newGame(seed, goFirst)),
+    play: (id) => parse(raw.play(id)),
+    tool: (name, args) => parse(raw.tool(name, JSON.stringify(args))),
+  };
+}
+
+function loadScript(src: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error(`could not load ${src}`));
+    document.head.appendChild(s);
+  });
+}
+
+let loading: Promise<Engine> | null = null;
+
+/** Loads the engine once per page; later calls share the same promise. */
+export function loadEngine(): Promise<Engine> {
+  loading ??= (async () => {
+    const base = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/engine`;
+    if (!globalThis.Go) await loadScript(`${base}/wasm_exec.js`);
+    const go = new globalThis.Go();
+    const { instance } = await WebAssembly.instantiateStreaming(fetch(`${base}/hwatu.wasm`), go.importObject);
+    void go.run(instance); // resolves only if the Go program exits, which it never does
+    if (!globalThis.hwatu) throw new Error("the engine did not start");
+    return wrap(globalThis.hwatu);
+  })();
+  loading.catch(() => (loading = null)); // a failed load can be tried again
+  return loading;
+}

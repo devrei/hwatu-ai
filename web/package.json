@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/copy-assets.mjs",
+    "predev": "node scripts/copy-assets.mjs && sh ../scripts/build-wasm.sh",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-assets.mjs",
+    "prebuild": "node scripts/copy-assets.mjs && sh ../scripts/build-wasm.sh",
     "build": "next build",
     "lint": "eslint",
     "test": "node --test --experimental-strip-types --no-warnings src/lib/*.test.ts"
