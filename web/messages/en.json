@@ -472,6 +472,22 @@
         "p1": "The animal card shows a deer; on Japanese cards it is a sika deer.",
         "p2": "Like January's pine, crane and sun, the deer is one of the 십장생 (sipjangsaeng), the ten symbols of long life in Korean art."
       }
+    },
+    "11": {
+      "name": "November",
+      "flower": "Paulownia",
+      "korean": "오동 (梧桐), “paulownia”",
+      "lead": "November is the paulownia month, 오동, often just called 똥 or 동. On Japanese hanafuda the same cards come last, in December.",
+      "storyTitle": "The phoenix and the swapped months",
+      "cards": {
+        "bright": "A phoenix stands among paulownia leaves and purple flowers. The 光 mark makes it a bright.",
+        "double-junk": "Paulownia leaves over a broad yellow band: the junk card of a different colour, which counts as double junk.",
+        "junk": "Paulownia leaves, and nothing else. November has two of these."
+      },
+      "story": {
+        "p1": "The bright shows a phoenix (봉황). Korean decks swap November and December compared with Japanese hanafuda, where the paulownia is the last month and the rain comes before it.",
+        "p2": "One explanation for the Japanese order is a pun: kiri, the paulownia (桐), sounds like kiri (切り), “the end”. The source marks this explanation as needing a citation."
+      }
     }
   }
 }

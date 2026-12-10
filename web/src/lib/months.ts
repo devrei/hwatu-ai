@@ -103,6 +103,10 @@ export const MONTH_STORY: Record<number, Paragraph[]> = {
     { key: "p1", sources: ["wikiHwatuKo", "wikiHanafuda"] },
     { key: "p2", sources: ["encySipjangsaeng"] },
   ],
+  11: [
+    { key: "p1", sources: ["wikiHwatuKo", "wikiHanafuda"] },
+    { key: "p2", sources: ["wikiHwatuKo"] },
+  ],
 };
 
 /** The history of the deck, shown on every month page. */
