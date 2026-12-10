@@ -1,6 +1,7 @@
 package arena
 
 import (
+	"encoding/json"
 	"slices"
 
 	"hwatu-ai/game"
@@ -50,9 +51,19 @@ type Explanation struct {
 
 // Attempt is one raw reply from the model.
 type Attempt struct {
-	Reply   string `json:"reply"`             // exactly what the model sent
-	Problem string `json:"problem,omitempty"` // why the referee rejected it, if it did
-	Ms      int64  `json:"ms"`                // how long the model took
+	Reply   string    `json:"reply"`             // exactly what the model sent
+	Problem string    `json:"problem,omitempty"` // why the referee rejected it, if it did
+	Ms      int64     `json:"ms"`                // how long the model took
+	Tools   []ToolUse `json:"tools,omitempty"`   // functions the model called in this reply
+}
+
+// ToolUse is one function call an agent made while deciding: what it asked
+// and what it was told. Saved so a replay shows how the decision was reached.
+type ToolUse struct {
+	Name   string          `json:"name"`
+	Args   json.RawMessage `json:"args"`
+	Result string          `json:"result,omitempty"` // the JSON the tool returned
+	Error  string          `json:"error,omitempty"`  // or why the call was refused
 }
 
 // Explainer is a Player that can describe its last decision. The arena asks
