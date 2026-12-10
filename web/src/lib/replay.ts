@@ -3,7 +3,11 @@
 
 export type Move = { action: string; card?: string; target?: string };
 
-export type Attempt = { reply: string; problem?: string; ms: number };
+// A function call the model made during one attempt; result is the engine's
+// answer as JSON text (play_move, the move itself, has none).
+export type ToolCall = { name: string; args: Record<string, unknown>; result?: string };
+
+export type Attempt = { reply: string; problem?: string; ms: number; tools?: ToolCall[] };
 
 export type Decision = {
   seat: number;
