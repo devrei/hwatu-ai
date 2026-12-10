@@ -38,7 +38,11 @@ Reply with JSON only, one verdict per line:
 // people describes everyone who may be mentioned, so the judge can catch
 // mix-ups such as the commentator's job given to a player.
 // A line without a verdict counts as not supported.
-func Judge(ctx context.Context, c Chatter, model, people string, beats map[string]Beat, lines []Line) (map[string]Verdict, arena.Attempt, error) {
+//
+// effort is the model's reasoning effort ("low", "medium", "high"). Tried on
+// gpt-oss:20b: low missed contradictions about the score; high caught them
+// but took about 30 times longer.
+func Judge(ctx context.Context, c Chatter, model, effort, people string, beats map[string]Beat, lines []Line) (map[string]Verdict, arena.Attempt, error) {
 	var b strings.Builder
 	for _, l := range lines {
 		bt := beats[l.Beat]
@@ -52,10 +56,10 @@ func Judge(ctx context.Context, c Chatter, model, people string, beats map[strin
 		{Role: "system", Content: fmt.Sprintf(judgeInstructions, people)},
 		{Role: "user", Content: "Lines to check:\n" + b.String()},
 	}
-	ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
+	ctx, cancel := context.WithTimeout(ctx, 15*time.Minute) // high effort can take minutes
 	defer cancel()
 	start := time.Now()
-	reply, err := c.Chat(ctx, model, msgs, "json", "low")
+	reply, err := c.Chat(ctx, model, msgs, "json", effort)
 	call := arena.Attempt{Reply: reply, Ms: time.Since(start).Milliseconds()}
 	if err != nil {
 		call.Problem = "no reply: " + err.Error()

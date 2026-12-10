@@ -16,7 +16,7 @@ func TestJudgeReadsVerdictsAndFillsGaps(t *testing.T) {
 		{Beat: "b2", En: "Another win for the seasoned carpenter.", Ko: "목수의 또 한 번의 승리."},
 	}
 	f := &fake{replies: []string{`{"verdicts":[{"beat":"b2","supported":false,"reason":"the carpenter is the commentator, not gogo"}]}`}}
-	v, call, err := Judge(context.Background(), f, "test", "gogo: restaurant owner | neighbor: retired carpenter", beats, lines)
+	v, call, err := Judge(context.Background(), f, "test", "low", "gogo: restaurant owner | neighbor: retired carpenter", beats, lines)
 	if err != nil {
 		t.Fatal(err)
 	}

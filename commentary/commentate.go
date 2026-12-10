@@ -47,9 +47,10 @@ type Commentary struct {
 
 // Config says which models write and judge the commentary.
 type Config struct {
-	Chat       Chatter
-	Model      string // writes the lines
-	JudgeModel string // checks each line's meaning against its facts; empty skips the judge
+	Chat        Chatter
+	Model       string // writes the lines
+	JudgeModel  string // checks each line's meaning against its facts; empty skips the judge
+	JudgeEffort string // the judge's reasoning effort; empty means "high"
 }
 
 const instructions = `You are the commentator for a Go-Stop (Matgo) game in the Hwatu Arena.
@@ -185,7 +186,11 @@ func judgeTwice(ctx context.Context, cfg Config, people string, beats map[string
 	for range 2 {
 		var v map[string]Verdict
 		var call arena.Attempt
-		v, call, err = Judge(ctx, cfg.Chat, cfg.JudgeModel, people, beats, lines)
+		effort := cfg.JudgeEffort
+		if effort == "" {
+			effort = "high"
+		}
+		v, call, err = Judge(ctx, cfg.Chat, cfg.JudgeModel, effort, people, beats, lines)
 		out.JudgeCalls = append(out.JudgeCalls, call)
 		if err == nil {
 			return v, nil
