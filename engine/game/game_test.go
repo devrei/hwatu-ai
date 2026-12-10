@@ -181,3 +181,34 @@ func TestStopAndMultipliers(t *testing.T) {
 		t.Errorf("result %+v", r)
 	}
 }
+
+// The winner's September animal is read whichever way pays more. Here both
+// readings make 7, but only reading it as double junk scores junk, which
+// brings 피박 against a loser with little junk: 7 doubles to 14.
+func TestSwingReadForTheBetterPayment(t *testing.T) {
+	g := setup(t, nil, nil, nil)
+	g.piles[0] = cards(t,
+		"01-bright", "03-bright", "08-bright", // 3 points
+		"01-ribbon", "02-ribbon", "03-ribbon", // red poem: 3 points
+		"05-animal", "06-animal", "07-animal", "10-animal", "09-animal", // 5 animals with the cup: 1 point
+		"01-junk-1", "01-junk-2", "02-junk-1", "02-junk-2", "03-junk-1", "03-junk-2", "04-junk-1", "04-junk-2") // 8 junk
+	g.piles[1] = cards(t, "11-bright", "05-junk-1", "05-junk-2", "06-junk-1", "06-junk-2", "07-junk-1")
+	g.end(0)
+	r := g.Result()
+	if r.Base != 7 || !r.PiBak || r.Points != 14 {
+		t.Errorf("result %+v, want base 7 with 피박 for 14", r)
+	}
+}
+
+// A losing player may count September's animal as double junk to escape 피박:
+// six junk and the cup make eight, above the limit of seven.
+func TestLoserCountsSwingAsJunk(t *testing.T) {
+	g := setup(t, nil, nil, nil)
+	g.piles[0] = cards(t, "01-bright", "03-bright", "08-bright",
+		"01-junk-1", "01-junk-2", "02-junk-1", "02-junk-2", "03-junk-1", "03-junk-2", "04-junk-1", "04-junk-2", "05-junk-1", "05-junk-2")
+	g.piles[1] = cards(t, "11-bright", "09-animal", "06-junk-1", "06-junk-2", "07-junk-1", "07-junk-2", "10-junk-1", "10-junk-2")
+	g.end(0)
+	if r := g.Result(); r.PiBak || r.Points != 4 {
+		t.Errorf("result %+v, want 4 points and no 피박", r)
+	}
+}

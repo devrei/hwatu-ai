@@ -383,18 +383,37 @@ func (g *Game) nextTurn() {
 	}
 }
 
+// junkValue counts a pile's junk for 피박. September's animal counts as double
+// junk here: its owner may read it either way, and reading it as junk can
+// only help a losing player escape the penalty.
 func junkValue(pile []hwatu.Card) int {
 	total := 0
 	for _, c := range pile {
+		if c.Swing {
+			total += 2
+			continue
+		}
 		total += c.Points()
 	}
 	return total
 }
 
 // end finishes the game after a stop and works out what the loser pays.
+// The winner's September animal is read whichever way pays more: counting it
+// as junk can lower the pile's points by one yet add 피박, which doubles them.
 func (g *Game) end(winner int) {
+	r := g.payment(winner, false)
+	if asJunk := g.payment(winner, true); asJunk.Points > r.Points {
+		r = asJunk
+	}
+	g.result = r
+	g.phase = Over
+}
+
+// payment is what the loser pays, with the winner's September animal read one way.
+func (g *Game) payment(winner int, swingAsJunk bool) Result {
 	loser := 1 - winner
-	s := hwatu.ScorePile(g.piles[winner])
+	s := hwatu.ScoreAs(g.piles[winner], swingAsJunk)
 	r := Result{Winner: winner, Base: s.Total(), Gos: g.gos[winner]}
 	points := r.Base
 	// Go bonus: +1 and +2 for the first two calls, then doubling.
@@ -420,8 +439,7 @@ func (g *Game) end(winner int) {
 		points *= 2
 	}
 	r.Points = points
-	g.result = r
-	g.phase = Over
+	return r
 }
 
 // log adds an entry to the event log that replays and commentary read.

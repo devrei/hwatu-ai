@@ -19,17 +19,20 @@ func (s Score) Total() int {
 // as an animal or as double junk, so both choices are tried and the better
 // one is returned.
 func ScorePile(cards []Card) Score {
-	asAnimal := scoreWith(cards, false)
-	asJunk := scoreWith(cards, true)
+	asAnimal := ScoreAs(cards, false)
+	asJunk := ScoreAs(cards, true)
 	if asJunk.Total() > asAnimal.Total() {
 		return asJunk
 	}
 	return asAnimal
 }
 
-// scoreWith does the counting. First it counts each type of card, then it
-// turns the counts into points using the table in docs/HOW-TO-PLAY.md.
-func scoreWith(cards []Card, swingAsJunk bool) Score {
+// ScoreAs scores the pile with September's animal read one way: as double
+// junk when swingAsJunk is true, otherwise as an animal. The payment at the
+// end of a game tries both, because a penalty can make the lower score pay more.
+// It counts each type of card, then turns the counts into points using the
+// table in docs/HOW-TO-PLAY.md.
+func ScoreAs(cards []Card, swingAsJunk bool) Score {
 	var brights, animals, ribbons, junk int // all start at 0 (Go's "zero value")
 	var rain bool                           // starts false
 	birds := 0
