@@ -456,6 +456,22 @@
         "p2": "In Go-Stop this card may be used as double junk instead of an animal. Korean decks treat three cards as 쌍피, double junk, worth two junk each: this cup, November's junk card of a different colour and December's lightning card. Under some rules they count as ordinary junk.",
         "p3": "The chrysanthemum is one of the 사군자 (sagunja), the “four gentlemen” of ink painting, admired for flowering late in autumn through the first cold."
       }
+    },
+    "10": {
+      "name": "October",
+      "flower": "Maple",
+      "korean": "단풍 (丹楓), “autumn maple”",
+      "lead": "October is the maple month, 단풍. It holds the last of the three blue ribbons.",
+      "storyTitle": "The deer under the maples",
+      "cards": {
+        "animal": "A deer stands among red maple leaves, looking back. It counts as an animal card.",
+        "ribbon": "A blue ribbon among the maple leaves. With June's and September's it completes 청단 (cheongdan), worth 3 more points.",
+        "junk": "Red maple leaves, and nothing else. October has two of these."
+      },
+      "story": {
+        "p1": "The animal card shows a deer; on Japanese cards it is a sika deer.",
+        "p2": "Like January's pine, crane and sun, the deer is one of the 십장생 (sipjangsaeng), the ten symbols of long life in Korean art."
+      }
     }
   }
 }
