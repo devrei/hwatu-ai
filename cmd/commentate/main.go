@@ -99,7 +99,7 @@ func commentate(ctx context.Context, db *store.Store, gameID int64, who, model s
 		return fmt.Errorf("game %d: %w", gameID, err)
 	}
 	fmt.Printf("\n=== game %d: %s commentates %s vs %s: %d moments...\n", gameID, commentator.Name, players[0].Name, players[1].Name, len(beats))
-	c, err := commentary.Commentate(ctx, agents.NewOllama(), model, commentator, players, beats)
+	c, err := commentary.Commentate(ctx, commentary.Config{Chat: agents.NewOllama(), Model: model}, commentator, players, beats)
 	if err != nil {
 		return err
 	}

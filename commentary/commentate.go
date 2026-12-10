@@ -40,6 +40,16 @@ type Commentary struct {
 	Model       string          `json:"model"`
 	Results     []Result        `json:"lines"`
 	Calls       []arena.Attempt `json:"calls"` // every raw reply, with timings
+
+	JudgeModel string          `json:"judgeModel,omitempty"` // empty when no judge was used
+	JudgeCalls []arena.Attempt `json:"judgeCalls,omitempty"`
+}
+
+// Config says which models write and judge the commentary.
+type Config struct {
+	Chat       Chatter
+	Model      string // writes the lines
+	JudgeModel string // checks each line's meaning against its facts; empty skips the judge
 }
 
 const instructions = `You are the commentator for a Go-Stop (Matgo) game in the Hwatu Arena.
@@ -68,60 +78,98 @@ Reply with JSON only:
 
 // Commentate writes and checks commentary for the beats of one game.
 // players gives each seat's persona so the commentator knows who is who.
-func Commentate(ctx context.Context, c Chatter, model string, commentator agents.Persona,
+//
+// Every line passes two checks: Check (numbers, game terms, languages) and,
+// if cfg.JudgeModel is set, a judge model reading it against its facts.
+// Lines that fail either are sent back once with the reasons; lines that
+// fail again are dropped and kept with their problems.
+func Commentate(ctx context.Context, cfg Config, commentator agents.Persona,
 	players [2]agents.Persona, beats []Beat) (Commentary, error) {
 
-	out := Commentary{Commentator: commentator.Name, Model: model}
+	out := Commentary{Commentator: commentator.Name, Model: cfg.Model, JudgeModel: cfg.JudgeModel}
+	people := People(commentator, players)
 	msgs := []agents.Message{
 		{Role: "system", Content: commentator.Prompt() + "\n\n" + instructions},
 		{Role: "user", Content: describe(players, beats)},
 	}
 	byID := map[string]Beat{}
+	results := map[string]*Result{}
 	for _, b := range beats {
 		byID[b.ID] = b
+		results[b.ID] = &Result{Line: Line{Beat: b.ID}, EventSeq: b.EventSeq, Facts: b.Facts,
+			Status: Dropped, Problems: []string{"no line was written"}}
 	}
 
-	lines, reply, err := ask(ctx, c, model, msgs, &out)
+	// review checks new lines; those that pass both checks get the given status.
+	review := func(lines map[string]Line, pass Status) error {
+		var candidates []Line
+		for _, b := range beats {
+			l, ok := lines[b.ID]
+			if !ok {
+				continue
+			}
+			l.Beat = b.ID
+			r := results[b.ID]
+			if p := Check(l, b); p != nil {
+				r.Problems = p
+				continue
+			}
+			candidates = append(candidates, l)
+		}
+		if len(candidates) == 0 {
+			return nil
+		}
+		verdicts := map[string]Verdict{}
+		if cfg.JudgeModel != "" {
+			v, err := judgeTwice(ctx, cfg, people, byID, candidates, &out)
+			if err != nil {
+				return err
+			}
+			verdicts = v
+		}
+		for _, l := range candidates {
+			r := results[l.Beat]
+			if v, judged := verdicts[l.Beat]; judged && !v.Supported {
+				r.Problems = []string{"judge: " + v.Reason}
+				continue
+			}
+			if pass == OK {
+				r.Problems = nil // a rewritten line keeps the reasons it was sent back
+			}
+			r.Line, r.Status = l, pass
+		}
+		return nil
+	}
+
+	lines, reply, err := ask(ctx, cfg.Chat, cfg.Model, msgs, &out)
 	if err != nil {
 		return out, err
 	}
-	results := map[string]*Result{}
-	var failed []string
-	for _, b := range beats {
-		r := &Result{Line: Line{Beat: b.ID}, EventSeq: b.EventSeq, Facts: b.Facts, Status: Dropped, Problems: []string{"no line was written"}}
-		if l, ok := lines[b.ID]; ok {
-			r.Line = l
-			if p := Check(l, b); p == nil {
-				r.Status, r.Problems = OK, nil
-			} else {
-				r.Problems = p
-			}
-		}
-		results[b.ID] = r
-		if r.Status != OK {
-			failed = append(failed, fmt.Sprintf("%s: %s", b.ID, strings.Join(r.Problems, "; ")))
-		}
+	if err := review(lines, OK); err != nil {
+		return out, err
 	}
 
 	// One rewrite for the lines that failed, told exactly why.
+	var failed []string
+	for _, b := range beats {
+		if r := results[b.ID]; r.Status != OK {
+			failed = append(failed, fmt.Sprintf("%s: %s", b.ID, strings.Join(r.Problems, "; ")))
+		}
+	}
 	if len(failed) > 0 {
 		msgs = append(msgs,
 			agents.Message{Role: "assistant", Content: reply},
 			agents.Message{Role: "user", Content: "These lines failed the fact check:\n" + strings.Join(failed, "\n") +
 				"\nRewrite only these moments, using only their facts. Same JSON shape."})
-		again, _, err := ask(ctx, c, model, msgs, &out)
+		again, _, err := ask(ctx, cfg.Chat, cfg.Model, msgs, &out)
 		if err == nil {
-			for id, l := range again {
-				r, ok := results[id]
-				if !ok || r.Status == OK {
-					continue
+			for id := range again {
+				if r, ok := results[id]; !ok || r.Status == OK {
+					delete(again, id) // only the failed moments may be replaced
 				}
-				l.Beat = id
-				if p := Check(l, byID[id]); p == nil {
-					r.Line, r.Status = l, Rewritten
-				} else {
-					r.Problems = p
-				}
+			}
+			if err := review(again, Rewritten); err != nil {
+				return out, err
 			}
 		}
 	}
@@ -129,6 +177,21 @@ func Commentate(ctx context.Context, c Chatter, model string, commentator agents
 		out.Results = append(out.Results, *results[b.ID])
 	}
 	return out, nil
+}
+
+// judgeTwice asks the judge, and asks once more if its reply cannot be read.
+func judgeTwice(ctx context.Context, cfg Config, people string, beats map[string]Beat, lines []Line, out *Commentary) (map[string]Verdict, error) {
+	var err error
+	for range 2 {
+		var v map[string]Verdict
+		var call arena.Attempt
+		v, call, err = Judge(ctx, cfg.Chat, cfg.JudgeModel, people, beats, lines)
+		out.JudgeCalls = append(out.JudgeCalls, call)
+		if err == nil {
+			return v, nil
+		}
+	}
+	return nil, err
 }
 
 // ask sends the conversation and reads {"lines": [...]} keyed by beat ID.
