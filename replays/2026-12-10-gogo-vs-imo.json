@@ -1541,5 +1541,89 @@
         ]
       }
     }
-  ]
+  ],
+  "commentary": {
+    "commentator": "neighbor",
+    "model": "gpt-oss:20b",
+    "lines": [
+      {
+        "beat": "b1",
+        "en": "imo’s quick capture of the December bright and ribbon puts her ahead, but gogo still leads with 1 point.",
+        "ko": "이모가 12월 광과 띠를 잡아 가볍게 점수를 올렸지만 삼촌은 1점으로 앞서 있습니다.",
+        "eventSeq": 23,
+        "facts": [
+          "imo captured the December bright (12월 광) and the December ribbon (12월 띠).",
+          "Score after this turn: gogo 1, imo 0. gogo is ahead."
+        ],
+        "status": "ok"
+      },
+      {
+        "beat": "b2",
+        "en": "gogo sweeps the board, takes a junk, and calls go—his confidence is high as he pushes for 7 points.",
+        "ko": "삼촌이 싹쓸이와 피를 뺏어 고를 외칩니다—그는 7점으로 승부를 끌어올립니다.",
+        "eventSeq": 27,
+        "facts": [
+          "gogo captured the March junk (3월 피) and the March bright (3월 광).",
+          "gogo swept the table clean (sseul, 싹쓸이).",
+          "gogo took a junk card from imo's pile as a bonus.",
+          "gogo called go (고) at 7 points: go number 1. Calling go raises the stakes, and the caller pays double if they then lose.",
+          "Score after this turn: gogo 7, imo 0. gogo is ahead."
+        ],
+        "status": "ok"
+      },
+      {
+        "beat": "b3",
+        "en": "imo narrows the gap with a November bright and a double junk, now at 2 points.",
+        "ko": "이모가 11월 광과 쌍피를 잡아 2점으로 차이를 좁힙니다.",
+        "eventSeq": 44,
+        "facts": [
+          "imo captured the November double junk (11월 쌍피) and the November bright (11월 광).",
+          "imo captured the August bright (8월 광) and the August animal (8월 열끗).",
+          "Score after this turn: gogo 7, imo 2. gogo is ahead."
+        ],
+        "status": "ok"
+      },
+      {
+        "beat": "b4",
+        "en": "gogo calls go again, hoping the table will tilt in his favor at 8 points.",
+        "ko": "삼촌이 다시 고를 외칩니다—8점으로 승부를 뒤집으려 합니다.",
+        "eventSeq": 54,
+        "facts": [
+          "gogo called go (고) at 8 points: go number 2. Calling go raises the stakes, and the caller pays double if they then lose.",
+          "Score after this turn: gogo 8, imo 3. gogo is ahead."
+        ],
+        "status": "ok"
+      },
+      {
+        "beat": "b5",
+        "en": "impressive sweep by imo ends the game; she finishes with 8 points and secures the win.",
+        "ko": "이모가 싹쓸이로 게임을 끝내며 8점을 기록하고 승리합니다.",
+        "eventSeq": 58,
+        "facts": [
+          "imo swept the table clean (sseul, 싹쓸이).",
+          "imo took a junk card from gogo's pile as a bonus.",
+          "imo called stop (스톱) at 8 points and ended the game.",
+          "Score after this turn: gogo 7, imo 8. imo is ahead."
+        ],
+        "status": "ok"
+      },
+      {
+        "beat": "b6",
+        "en": "With a double loss, gogo pays 16 points—a painful reminder of the stakes in a go‑stop game.",
+        "ko": "삼촌은 고박으로 16점을 내고, 고-스톱의 위험성을 다시 한 번 보여줍니다.",
+        "eventSeq": 65,
+        "facts": [
+          "imo won. gogo pays 16 points (8 points in the pile before bonuses and doubling).",
+          "Go-bak (고박): gogo had called go and then lost, so gogo pays double."
+        ],
+        "status": "ok"
+      }
+    ],
+    "calls": [
+      {
+        "reply": "{\"lines\":[{\"beat\":\"b1\",\"en\":\"imo’s quick capture of the December bright and ribbon puts her ahead, but gogo still leads with 1 point.\",\"ko\":\"이모가 12월 광과 띠를 잡아 가볍게 점수를 올렸지만 삼촌은 1점으로 앞서 있습니다.\"},{\"beat\":\"b2\",\"en\":\"gogo sweeps the board, takes a junk, and calls go—his confidence is high as he pushes for 7 points.\",\"ko\":\"삼촌이 싹쓸이와 피를 뺏어 고를 외칩니다—그는 7점으로 승부를 끌어올립니다.\"},{\"beat\":\"b3\",\"en\":\"imo narrows the gap with a November bright and a double junk, now at 2 points.\",\"ko\":\"이모가 11월 광과 쌍피를 잡아 2점으로 차이를 좁힙니다.\"},{\"beat\":\"b4\",\"en\":\"gogo calls go again, hoping the table will tilt in his favor at 8 points.\",\"ko\":\"삼촌이 다시 고를 외칩니다—8점으로 승부를 뒤집으려 합니다.\"},{\"beat\":\"b5\",\"en\":\"impressive sweep by imo ends the game; she finishes with 8 points and secures the win.\",\"ko\":\"이모가 싹쓸이로 게임을 끝내며 8점을 기록하고 승리합니다.\"},{\"beat\":\"b6\",\"en\":\"With a double loss, gogo pays 16 points—a painful reminder of the stakes in a go‑stop game.\",\"ko\":\"삼촌은 고박으로 16점을 내고, 고-스톱의 위험성을 다시 한 번 보여줍니다.\"}]}",
+        "ms": 5781
+      }
+    ]
+  }
 }
