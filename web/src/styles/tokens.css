@@ -1,10 +1,11 @@
 /*
  * Hwatu Arena design tokens. Two dark "stage" themes, so the colourful cards
  * are the brightest thing on screen. The page sets data-theme on <html>;
- * Midnight Jade is the default.
+ * Spotlight Gold is the default.
  */
 
-[data-theme="gold"] {
+[data-theme="gold"],
+:root {
   color-scheme: dark;
   --bg: #0b0b0c;
   --surface: #161618;
@@ -20,7 +21,6 @@
   --card-back: #7e1f24;
 }
 
-:root,
 [data-theme="jade"] {
   color-scheme: dark;
   --bg: #07110f;

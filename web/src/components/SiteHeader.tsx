@@ -9,7 +9,7 @@ import { LANGUAGES, routing } from "@/i18n/routing";
 
 import styles from "./SiteHeader.module.css";
 
-const THEMES = ["jade", "gold"] as const; // Midnight Jade is the default
+const THEMES = ["gold", "jade"] as const; // Spotlight Gold is the default
 type Theme = (typeof THEMES)[number];
 
 // The theme lives on <html data-theme>, set before paint by the layout's
@@ -19,14 +19,14 @@ function subscribe(onChange: () => void) {
   window.addEventListener(EVENT, onChange);
   return () => window.removeEventListener(EVENT, onChange);
 }
-const readTheme = (): Theme => (document.documentElement.dataset.theme === "gold" ? "gold" : "jade");
+const readTheme = (): Theme => (document.documentElement.dataset.theme === "jade" ? "jade" : "gold");
 
 /** Brand, language picker and theme picker. The theme is kept in this browser. */
 export function SiteHeader() {
   const t = useTranslations("header");
   const locale = useLocale();
   const router = useRouter();
-  const theme = useSyncExternalStore(subscribe, readTheme, () => "jade" as Theme);
+  const theme = useSyncExternalStore(subscribe, readTheme, () => "gold" as Theme);
 
   // Switching language swaps the whole <html>, and with it the default
   // theme; the layout's script only runs on a full page load. So apply the
