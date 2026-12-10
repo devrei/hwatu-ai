@@ -180,6 +180,25 @@ GitHub Actions runs the Go, web and browser tests on pushes and pull requests.
 
 ## How the code is organised
 
+```mermaid
+flowchart LR
+    Model["Ollama model"] <--> Agents["AI agents"]
+    Agents <--> Referee["Move referee"]
+    Referee <--> Engine["Go game engine"]
+    Referee --> Store["SQLite game records"]
+    Store --> Export["Replay verification and export"]
+    Engine --> Export
+    Export --> Replays["Replay JSON"]
+    Replays --> Viewer["Static web viewer"]
+    Engine --> WASM["WebAssembly build"]
+    WASM --> Viewer
+    Client["MCP client"] <--> MCP["MCP server"]
+    MCP <--> Engine
+```
+
+The viewer plays recorded games; its interactive rules page also runs the
+engine in the browser through WebAssembly.
+
 | Folder | What it does |
 |---|---|
 | `engine/` | The Go module: the game, the agents and every command-line tool |
