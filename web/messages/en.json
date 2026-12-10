@@ -406,6 +406,22 @@
         "p2": "In Korea the peony stood for wealth and honour (부귀영화), and was called the king of flowers (화중왕, 花中王). Families wanted a peony screen or album, and brightly coloured peony screens were often used at weddings.",
         "p3": "Three ribbons are blue and say 청단 on a Korean deck: June, September and October. Like the other two ribbon sets, all three together score 3 points."
       }
+    },
+    "7": {
+      "name": "July",
+      "flower": "Red bush clover",
+      "korean": "홍싸리 (紅싸리), “red bush clover”",
+      "lead": "July is the bush clover month. Korea calls it 홍싸리, “red bush clover”.",
+      "storyTitle": "The boar in the bush clover",
+      "cards": {
+        "animal": "A wild boar walks under branches of red bush clover. It counts as an animal card.",
+        "ribbon": "A plain red ribbon, with no writing, among the bush clover: the last of the three ribbons of 초단 (chodan).",
+        "junk": "Red bush clover and green leaves, and nothing else. July has two of these."
+      },
+      "story": {
+        "p1": "This is the bush clover the April card is named after. It is called 홍싸리, red bush clover, to tell it apart from April's 흑싸리, the black one. The animal card shows a wild boar.",
+        "p2": "In the mid-Edo period the flowers on these cards were quite pale; they were drawn darker later on."
+      }
     }
   }
 }
