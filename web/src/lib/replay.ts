@@ -65,10 +65,14 @@ export function shortName(seat: string): string {
   return i > 0 ? seat.slice(0, i) : seat;
 }
 
-/** "gogo (v2, gpt-oss:20b)" → "gpt-oss:20b". */
+/**
+ * The model in a player's name: "gogo (v2, gpt-oss:20b)" → "gpt-oss:20b",
+ * and "professor (v2, gpt-oss:20b, tools)" → "gpt-oss:20b" too. Bots have none.
+ */
 export function modelOf(seat: string): string {
-  const m = seat.match(/, ([^,)]+)\)$/);
-  return m ? m[1] : "";
+  const inside = seat.match(/\(([^)]*)\)$/)?.[1];
+  if (!inside) return "";
+  return inside.split(", ").find((part) => !/^v\d+$/.test(part) && part !== "tools") ?? "";
 }
 
 /** Commentary lines the viewer may show: dropped lines failed the fact check. */

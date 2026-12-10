@@ -19,6 +19,9 @@ test("piles are grouped by kind, double junk with junk", () => {
 test("seat names and models", () => {
   assert.equal(shortName("gogo (v2, gpt-oss:20b)"), "gogo");
   assert.equal(modelOf("gogo (v2, gpt-oss:20b)"), "gpt-oss:20b");
+  assert.equal(modelOf("professor (v2, gpt-oss:20b, tools)"), "gpt-oss:20b");
+  assert.equal(modelOf("halmeoni (gpt-oss:20b)"), "gpt-oss:20b");
+  assert.equal(modelOf("greedy"), "");
   assert.equal(shortName("greedy"), "greedy");
 });
 
