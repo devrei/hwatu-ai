@@ -123,57 +123,61 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
         )}
       </div>
 
+      <div className={styles.playback}>
+        {/* The controls sit above both columns: on screen without scrolling, and the board and the chat still start level. */}
+        <div className={styles.controls}>
+          <button type="button" className={styles.button} onClick={() => go(0)} disabled={step === 0} aria-label={t("start")}>
+            ⏮
+          </button>
+          <button type="button" className={styles.button} onClick={() => go(step - 1)} disabled={step === 0} aria-label={t("prev")}>
+            ◀
+          </button>
+          <button
+            type="button"
+            className={`${styles.button} ${styles.primary}`}
+            onClick={() => {
+              if (isLast) go(0); // play again from the deal
+              setPlaying(isLast || !isPlaying);
+            }}
+          >
+            {isPlaying ? t("pause") : t("play")}
+          </button>
+          <button type="button" className={styles.button} onClick={() => go(step + 1)} disabled={isLast} aria-label={t("next")}>
+            ▶
+          </button>
+          <button type="button" className={styles.button} onClick={() => go(last)} disabled={isLast} aria-label={t("end")}>
+            ⏭
+          </button>
+          <input
+            type="range"
+            className={styles.slider}
+            min={0}
+            max={last}
+            value={step}
+            onChange={(e) => go(Number(e.target.value))}
+            aria-label={t("step", { n: step, total: last })}
+          />
+          <span className={styles.step}>{t("step", { n: step, total: last })}</span>
+          <div className={styles.speeds} role="group" aria-label={t("speed")}>
+            {SPEEDS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                className={styles.speed}
+                aria-pressed={speed === s}
+                onClick={() => setSpeed(s)}
+              >
+                {s === 0.5 ? "½" : s}×
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className={styles.keys}>{embedded ? t("keysEmbedded") : t("keys")}</p>
+      </div>
+
       <div className={styles.layout}>
         <div className={styles.main}>
           <Board frame={frame} names={names} lit={lit} over={isLast} />
-          <div className={styles.controls}>
-            <button type="button" className={styles.button} onClick={() => go(0)} disabled={step === 0} aria-label={t("start")}>
-              ⏮
-            </button>
-            <button type="button" className={styles.button} onClick={() => go(step - 1)} disabled={step === 0} aria-label={t("prev")}>
-              ◀
-            </button>
-            <button
-              type="button"
-              className={`${styles.button} ${styles.primary}`}
-              onClick={() => {
-                if (isLast) go(0); // play again from the deal
-                setPlaying(isLast || !isPlaying);
-              }}
-            >
-              {isPlaying ? t("pause") : t("play")}
-            </button>
-            <button type="button" className={styles.button} onClick={() => go(step + 1)} disabled={isLast} aria-label={t("next")}>
-              ▶
-            </button>
-            <button type="button" className={styles.button} onClick={() => go(last)} disabled={isLast} aria-label={t("end")}>
-              ⏭
-            </button>
-            <input
-              type="range"
-              className={styles.slider}
-              min={0}
-              max={last}
-              value={step}
-              onChange={(e) => go(Number(e.target.value))}
-              aria-label={t("step", { n: step, total: last })}
-            />
-            <span className={styles.step}>{t("step", { n: step, total: last })}</span>
-            <div className={styles.speeds} role="group" aria-label={t("speed")}>
-              {SPEEDS.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  className={styles.speed}
-                  aria-pressed={speed === s}
-                  onClick={() => setSpeed(s)}
-                >
-                  {s === 0.5 ? "½" : s}×
-                </button>
-              ))}
-            </div>
-          </div>
-          <p className={styles.keys}>{embedded ? t("keysEmbedded") : t("keys")}</p>
           {isLast && <ResultBanner replay={replay} names={names} />}
         </div>
 

@@ -74,7 +74,14 @@
   gap: var(--space-5);
 }
 
-/* Playback controls under the table. */
+/* Playback: the controls and the key hint, above the board and the panels. */
+.playback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Playback controls. */
 .controls {
   display: flex;
   flex-wrap: wrap;
