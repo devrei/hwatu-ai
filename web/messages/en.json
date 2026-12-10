@@ -389,6 +389,23 @@
         "p2": "The bridge on the animal card is a 야쓰하시 (八橋): planks laid in a zigzag across a pond, as in Japanese gardens. Ours is a simpler plank bridge.",
         "p3": "The orchid is one of the 사군자 (sagunja), the “four gentlemen” of ink painting, prized for spreading a faint scent far from deep in the mountains. The sources do not say whether this is why the Korean deck took the name."
       }
+    },
+    "6": {
+      "name": "June",
+      "flower": "Peony",
+      "korean": "모란 (牡丹), “peony”",
+      "lead": "June is the peony month, 모란. It holds the first of the three blue ribbons.",
+      "storyTitle": "The king of flowers",
+      "cards": {
+        "animal": "Two butterflies over large red peonies. It counts as an animal card.",
+        "ribbon": "A blue ribbon winds through the peonies. With September's and October's it makes 청단 (cheongdan), worth 3 more points.",
+        "junk": "Red peonies and leaves, and nothing else. June has two of these."
+      },
+      "story": {
+        "p1": "The month is called 모란, from the same characters as the Japanese name, 牡丹 (botan). In Go-Stop it is also called 목단. The animal card shows two butterflies.",
+        "p2": "In Korea the peony stood for wealth and honour (부귀영화), and was called the king of flowers (화중왕, 花中王). Families wanted a peony screen or album, and brightly coloured peony screens were often used at weddings.",
+        "p3": "Three ribbons are blue and say 청단 on a Korean deck: June, September and October. Like the other two ribbon sets, all three together score 3 points."
+      }
     }
   }
 }
