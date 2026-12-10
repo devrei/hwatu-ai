@@ -27,7 +27,7 @@ export function Board({ frame, names, lit, over }: { frame: Frame; names: [strin
         {frame.gos[s] > 0 && <span className={`${styles.badge} ${styles.go}`}>{t("gos", { n: frame.gos[s] })}</span>}
         {!over && frame.turn === s && <span className={styles.toMove}>● {t("turn")}</span>}
       </div>
-      <div className={styles.row} aria-label={t("hand", { name: names[s] })}>
+      <div className={styles.row} role="group" aria-label={t("hand", { name: names[s] })}>
         {[...frame.hands[s]].sort().map((id) => (
           <Card key={id} id={id} locale={locale} lit={lit.has(id)} />
         ))}
@@ -66,7 +66,7 @@ function Pile({ ids, label, lit }: { ids: string[]; label: string; lit: Set<stri
   const locale = useLocale();
   const groups = groupPile(ids);
   return (
-    <div className={styles.pile} aria-label={label}>
+    <div className={styles.pile} role="group" aria-label={label}>
       {(["bright", "animal", "ribbon", "junk"] as const).map((k) => (
         <div key={k} className={styles.group}>
           <span className={styles.groupLabel}>
