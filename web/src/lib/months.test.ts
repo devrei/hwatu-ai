@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+
+import { HISTORY, MONTH_PAGES, MONTH_STORY, SOURCES, citedSources } from "./months.ts";
+
+const messages = (loc: string) => JSON.parse(readFileSync(new URL(`../../messages/${loc}.json`, import.meta.url), "utf8"));
+
+// The kinds of card a month has, from the art files ("02-junk-1" → "junk").
+const monthKinds = (n: number) => {
+  const dir = new URL("../../../assets/cards/small/", import.meta.url);
+  const prefix = `${String(n).padStart(2, "0")}-`;
+  const kinds = readdirSync(dir)
+    .filter((f) => f.startsWith(prefix))
+    .map((f) => f.slice(3, -5).replace(/-\d$/, "").replace("double-junk", "junk"));
+  return [...new Set(kinds)];
+};
+
+test("every month page has its text in both languages", () => {
+  for (const loc of ["en", "ko"]) {
+    const m = messages(loc).months;
+    for (const n of MONTH_PAGES) {
+      for (const p of MONTH_STORY[n]) assert.ok(m[n].story[p.key], `${loc} month ${n} ${p.key}`);
+      for (const k of ["name", "flower", "korean", "lead", "storyTitle"]) assert.ok(m[n][k], `${loc} month ${n} ${k}`);
+      // Every kind of card the month has needs its own line.
+      for (const kind of monthKinds(n)) assert.ok(m[n].cards[kind], `${loc} month ${n} cards.${kind}`);
+    }
+    for (const p of HISTORY) assert.ok(m.history[p.key], `${loc} history ${p.key}`);
+  }
+});
+
+test("every paragraph cites at least one known source", () => {
+  for (const p of [...Object.values(MONTH_STORY).flat(), ...HISTORY]) {
+    assert.ok(p.sources.length > 0, p.key);
+    for (const s of p.sources) assert.ok(SOURCES[s], s);
+  }
+});
+
+test("sources are numbered in the order they are first cited", () => {
+  assert.deepEqual(citedSources([{ key: "a", sources: ["wikiHanafuda"] }, { key: "b", sources: ["encyHwatu", "wikiHanafuda"] }]), [
+    "wikiHanafuda",
+    "encyHwatu",
+  ]);
+});

@@ -12,6 +12,12 @@
   border-radius: 3px;
 }
 
+/* On a month page, where each card is looked at closely. */
+.large {
+  width: 9rem;
+  border-radius: 10px;
+}
+
 /* A card that moved in the current step. */
 .lit {
   outline: 3px solid var(--accent);

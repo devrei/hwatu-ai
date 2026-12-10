@@ -287,5 +287,40 @@
     "recorded": "Every move, line and forecast on this site is a recorded run of a real model, labelled with the model and the date. Nothing is simulated.",
     "cards": "The card art was generated for this project.",
     "licence": "Code and images are under the MIT licence."
+  },
+  "months": {
+    "back": "How to play",
+    "eyebrow": "Month {n}",
+    "cardsTitle": "The four cards",
+    "historyTitle": "Where the deck comes from",
+    "sourcesTitle": "Sources",
+    "checked": "Each source was read on {date}. Our cards were drawn for this project; where they differ from a traditional deck, the text says so.",
+    "cite": "Source {n}",
+    "counts": "Counts as",
+    "link": "More about {month}: the cards and their story",
+    "1": {
+      "name": "January",
+      "flower": "Pine",
+      "korean": "송학 (松鶴), “pine and crane”",
+      "lead": "January is the pine month. In Korean it is called 송학 (松鶴), “pine and crane”, after its bright card.",
+      "cards": {
+        "bright": "A red-crowned crane stands among pine branches under a large red sun. The 光 mark in the corner makes it a bright.",
+        "ribbon": "A red ribbon hangs from a pine branch. With the red ribbons of February and March it completes 홍단 (hongdan), worth 3 more points.",
+        "junk": "Pine branches over a hill on a red sky, and nothing else. January has two of these."
+      },
+      "story": {
+        "p1": "The pine, the crane and the sun are three of the 십장생 (sipjangsaeng), the ten symbols of long life in Korean art. In the Joseon period they were painted on clothing, furniture, ceramics and folk paintings, and the pine and the crane were held to stand for long life itself. The deck came from Japan, so this is a Korean way of reading the card, not a record of why it was drawn this way.",
+        "p2": "On Japanese hanafuda, the January ribbon carries the words あかよろし (akayoroshi). Korean decks replaced the writing on the ribbons with Korean text naming the set, so the Korean January ribbon reads 홍단. Our ribbon has brush strokes with no words."
+      },
+      "storyTitle": "The pine, the crane and the sun"
+    },
+    "history": {
+      "p1": "Portuguese traders brought playing cards to Japan in the 16th century. Japanese players made their own deck from them: hanafuda (花札), “flower cards”, with twelve suits, one for each month.",
+      "p2": "Hanafuda reached Korea at the end of the Joseon dynasty or after Japanese rule began; the most widely held account is that Japanese merchants spread it through the ports in the late 19th century. In Korea it is called 화투 (花鬪), “flower battle”.",
+      "p3": "Because it felt Japanese, few people played it at the end of the colonial period and for some years after liberation. It came back slowly and is now one of the most widely played games in Korea. The cards took their present Korean design in the 1950s."
+    },
+    "nav": "Other months",
+    "prev": "Previous month",
+    "next": "Next month"
   }
 }

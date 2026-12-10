@@ -1,0 +1,58 @@
+// The month pages: which exist so far, and where each claim on them comes
+// from. Text lives in messages/*.json under "months"; this file only says
+// which paragraphs there are and which sources back each one.
+
+export type SourceKey = "encyHwatu" | "encySipjangsaeng" | "wikiHanafuda" | "wikiHwatuKo";
+
+export type Source = { title: string; work: string; url: string };
+
+/** Every source was read on the date below; the page shows it. */
+export const CHECKED = "2026-12-10";
+
+export const SOURCES: Record<SourceKey, Source> = {
+  encyHwatu: {
+    title: "화투(花鬪)",
+    work: "Encyclopedia of Korean Culture (한국민족문화대백과사전)",
+    url: "https://encykorea.aks.ac.kr/Article/E0064919",
+  },
+  encySipjangsaeng: {
+    title: "십장생문(十長生文)",
+    work: "Encyclopedia of Korean Culture (한국민족문화대백과사전)",
+    url: "https://encykorea.aks.ac.kr/Article/E0034033",
+  },
+  wikiHanafuda: {
+    title: "Hanafuda",
+    work: "Wikipedia (English)",
+    url: "https://en.wikipedia.org/wiki/Hanafuda",
+  },
+  wikiHwatuKo: {
+    title: "화투",
+    work: "Wikipedia (Korean, 위키백과)",
+    url: "https://ko.wikipedia.org/wiki/%ED%99%94%ED%88%AC",
+  },
+};
+
+/** A paragraph's message key and the sources it rests on. */
+export type Paragraph = { key: string; sources: SourceKey[] };
+
+/** The story of each month that has a page. Add a month here to publish it. */
+export const MONTH_STORY: Record<number, Paragraph[]> = {
+  1: [
+    { key: "p1", sources: ["encySipjangsaeng"] },
+    { key: "p2", sources: ["wikiHanafuda", "wikiHwatuKo"] },
+  ],
+};
+
+/** The history of the deck, shown on every month page. */
+export const HISTORY: Paragraph[] = [
+  { key: "p1", sources: ["wikiHanafuda", "encyHwatu"] },
+  { key: "p2", sources: ["encyHwatu", "wikiHwatuKo"] },
+  { key: "p3", sources: ["encyHwatu", "wikiHwatuKo"] },
+];
+
+export const MONTH_PAGES = Object.keys(MONTH_STORY).map(Number);
+
+/** Sources in the order the page first cites them, so they number 1, 2, 3… */
+export function citedSources(paragraphs: Paragraph[]): SourceKey[] {
+  return [...new Set(paragraphs.flatMap((p) => p.sources))];
+}

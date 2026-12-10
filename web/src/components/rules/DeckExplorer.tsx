@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Card } from "@/components/Card";
 import { cardName } from "@/lib/cards";
 import { type DeckCard, loadEngine } from "@/lib/engine";
+import { MONTH_PAGES } from "@/lib/months";
 
 import styles from "./DeckExplorer.module.css";
 
@@ -20,6 +22,7 @@ const matches = (c: DeckCard, f: Filter) => f === "all" || c.kind === f || (f ==
  */
 export function DeckExplorer() {
   const t = useTranslations("rules.deck");
+  const tm = useTranslations("months");
   const locale = useLocale();
   const [deck, setDeck] = useState<DeckCard[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -84,6 +87,11 @@ export function DeckExplorer() {
               {chosen.bird && <p>{t("about.bird")}</p>}
               {chosen.swing && <p>{t("about.swing")}</p>}
               {chosen.set && <p>{t(`about.set`, { set: t(`sets.${chosen.set.replace(" ", "")}`) })}</p>}
+              {MONTH_PAGES.includes(chosen.month) && (
+                <Link href={`/${locale}/months/${chosen.month}/`} className={styles.monthLink}>
+                  {tm("link", { month: tm(`${chosen.month}.name`) })} →
+                </Link>
+              )}
             </div>
           </>
         ) : (

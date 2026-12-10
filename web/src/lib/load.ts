@@ -21,3 +21,15 @@ export function replayIds(): string[] {
 export function loadReplay(id: string): Replay {
   return JSON.parse(readFileSync(path.join(DIR, `${id}.json`), "utf8")) as Replay;
 }
+
+// The card art, read from the repo's assets when the site is built.
+const CARDS = path.join(process.cwd(), "..", "assets", "cards", "small");
+
+/** A month's card ids, as the art files name them: "01-bright", "01-junk-1"… */
+export function monthCards(month: number): string[] {
+  const prefix = `${String(month).padStart(2, "0")}-`;
+  return readdirSync(CARDS)
+    .filter((f) => f.startsWith(prefix) && f.endsWith(".webp"))
+    .map((f) => f.slice(0, -5))
+    .sort();
+}
