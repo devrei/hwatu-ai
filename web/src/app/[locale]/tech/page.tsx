@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { messageMetadata } from "@/lib/meta";
 
 import styles from "./page.module.css";
 
@@ -8,6 +9,10 @@ const STACK = ["engine", "storage", "models", "mcp", "site", "languages", "styli
 const DECISIONS = ["referee", "tools", "replays", "engine", "facts", "server"] as const;
 const TESTS = ["engine", "components", "browser", "ci"] as const;
 const LIMITS = ["oneModel", "small", "reasons", "korean", "spanish"] as const;
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/tech">) {
+  return messageMetadata((await params).locale, "tech/", "tech.title", "tech.lead");
+}
 
 /** How the project is built: what runs where, the decisions behind it, and how it is tested. */
 export default async function Tech({ params }: PageProps<"/[locale]/tech">) {

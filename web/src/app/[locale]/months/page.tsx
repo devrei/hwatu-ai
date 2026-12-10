@@ -5,8 +5,13 @@ import { Card } from "@/components/Card";
 import { KIND_ORDER, parseCard } from "@/lib/cards";
 import { monthCards } from "@/lib/load";
 import { MONTH_PAGES } from "@/lib/months";
+import { messageMetadata } from "@/lib/meta";
 
 import styles from "./page.module.css";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/months">) {
+  return messageMetadata((await params).locale, "months/", "months.indexTitle", "months.indexLead");
+}
 
 /** The twelve months, each with its four cards, leading to the month's own page. */
 export default async function Months({ params }: PageProps<"/[locale]/months">) {

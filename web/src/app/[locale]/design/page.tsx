@@ -11,6 +11,7 @@ import header from "@/components/SiteHeader.module.css";
 import { loadReplay, loadTokens } from "@/lib/load";
 import { shortName } from "@/lib/replay";
 import { contrast, PAIRS, THEMES } from "@/lib/tokens";
+import { messageMetadata } from "@/lib/meta";
 
 import landing from "../page.module.css";
 import month from "../months/[month]/page.module.css";
@@ -32,6 +33,10 @@ const BREAKPOINTS = ["phone", "rules", "design", "replay"] as const;
 
 // The chat example: professor's first move in a real recorded game, where it used a tool.
 const CHAT_GAME = "2026-12-10-professor-tools-vs-greedy";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/design">) {
+  return messageMetadata((await params).locale, "design/", "design.title", "design.lead");
+}
 
 /**
  * The design system, read top-down: principles, components, foundations.

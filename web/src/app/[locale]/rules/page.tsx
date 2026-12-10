@@ -4,8 +4,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DeckExplorer } from "@/components/rules/DeckExplorer";
 import { MatchingDemo } from "@/components/rules/MatchingDemo";
 import { PointsCalculator } from "@/components/rules/PointsCalculator";
+import { messageMetadata } from "@/lib/meta";
 
 import styles from "./page.module.css";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/rules">) {
+  return messageMetadata((await params).locale, "rules/", "rules.title", "rules.intro");
+}
 
 /** How to play, step by step, run by the real engine in the browser. */
 export default async function Rules({ params }: PageProps<"/[locale]/rules">) {

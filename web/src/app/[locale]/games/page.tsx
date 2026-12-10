@@ -3,8 +3,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { loadReplay, replayIds } from "@/lib/load";
 import { modelOf, shortName } from "@/lib/replay";
+import { messageMetadata } from "@/lib/meta";
 
 import styles from "./page.module.css";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/games">) {
+  return messageMetadata((await params).locale, "games/", "games.title", "games.lead");
+}
 
 /** Every recorded game, each leading to its replay. */
 export default async function Games({ params }: PageProps<"/[locale]/games">) {

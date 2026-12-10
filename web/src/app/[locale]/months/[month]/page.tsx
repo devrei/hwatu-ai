@@ -6,6 +6,7 @@ import { Card } from "@/components/Card";
 import { routing } from "@/i18n/routing";
 import { KIND_ORDER, parseCard, RAIN_BRIGHT, SWING_ANIMAL } from "@/lib/cards";
 import { monthCards } from "@/lib/load";
+import { pageMetadata } from "@/lib/meta";
 import {
   CHECKED,
   citedSources,
@@ -32,9 +33,14 @@ export async function generateMetadata({
   const { locale, month } = await params;
   const t = await getTranslations({ locale });
   if (!MONTH_STORY[Number(month)]) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `months/${month}/`,
     title: `${t(`months.${month}.name`)} · ${t(`months.${month}.flower`)} — ${t("meta.title")}`,
-  };
+    description: t(`months.${month}.lead`),
+    siteName: t("meta.title"),
+    image: `/${locale}/months/${month}/og.png`,
+  });
 }
 
 /** A month's four cards, what each counts for, its story and the deck's history, with sources. */

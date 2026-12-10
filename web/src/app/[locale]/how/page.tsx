@@ -1,9 +1,14 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { messageMetadata } from "@/lib/meta";
 
 import styles from "./page.module.css";
 
 // The parts of the project, in the order a visitor meets them.
 const PARTS = ["tools", "mcp", "commentary", "forecasts", "engine"] as const;
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/how">) {
+  return messageMetadata((await params).locale, "how/", "how.title", "how.lead");
+}
 
 /** How it works: what runs behind each recorded game. */
 export default async function How({ params }: PageProps<"/[locale]/how">) {
