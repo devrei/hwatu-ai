@@ -1548,19 +1548,22 @@
     "lines": [
       {
         "beat": "b1",
-        "en": "imo’s quick capture of the December bright and ribbon puts her ahead, but gogo still leads with 1 point.",
-        "ko": "이모가 12월 광과 띠를 잡아 가볍게 점수를 올렸지만 삼촌은 1점으로 앞서 있습니다.",
+        "en": "Imo captures the December bright and ribbon, but Gogo still leads 1 to 0 after the turn.",
+        "ko": "이모가 12월 광과 띠를 잡았지만 삼촌은 1대0으로 앞서 있습니다.",
         "eventSeq": 23,
         "facts": [
           "imo captured the December bright (12월 광) and the December ribbon (12월 띠).",
           "Score after this turn: gogo 1, imo 0. gogo is ahead."
         ],
-        "status": "ok"
+        "status": "rewritten",
+        "problems": [
+          "judge: claims Imo pulled ahead but score shows gogo ahead"
+        ]
       },
       {
         "beat": "b2",
-        "en": "gogo sweeps the board, takes a junk, and calls go—his confidence is high as he pushes for 7 points.",
-        "ko": "삼촌이 싹쓸이와 피를 뺏어 고를 외칩니다—그는 7점으로 승부를 끌어올립니다.",
+        "en": "Gogo sweeps the table with March junk and bright, takes a junk from Imo, calls go at seven, now leading 7 to 0.",
+        "ko": "삼촌이 3월 피와 광으로 싹쓸이하고 이모의 피를 뺏으며, 고를 7점에 부르어 7대0으로 앞서고 있습니다.",
         "eventSeq": 27,
         "facts": [
           "gogo captured the March junk (3월 피) and the March bright (3월 광).",
@@ -1569,12 +1572,15 @@
           "gogo called go (고) at 7 points: go number 1. Calling go raises the stakes, and the caller pays double if they then lose.",
           "Score after this turn: gogo 7, imo 0. gogo is ahead."
         ],
-        "status": "ok"
+        "status": "rewritten",
+        "problems": [
+          "no line was written"
+        ]
       },
       {
         "beat": "b3",
-        "en": "imo narrows the gap with a November bright and a double junk, now at 2 points.",
-        "ko": "이모가 11월 광과 쌍피를 잡아 2점으로 차이를 좁힙니다.",
+        "en": "Imo grabs November double junk and bright, adding August points, narrowing the gap to 7–2, a steady comeback.",
+        "ko": "이모가 11월 쌍피와 광, 8월 광과 열끗을 잡아 7대2로 거리를 좁히고 있습니다.",
         "eventSeq": 44,
         "facts": [
           "imo captured the November double junk (11월 쌍피) and the November bright (11월 광).",
@@ -1585,8 +1591,8 @@
       },
       {
         "beat": "b4",
-        "en": "gogo calls go again, hoping the table will tilt in his favor at 8 points.",
-        "ko": "삼촌이 다시 고를 외칩니다—8점으로 승부를 뒤집으려 합니다.",
+        "en": "Gogo calls go again at eight, eyes the table, hoping luck favors him – he’s up 8–3, but the next card could flip it all.",
+        "ko": "삼촌이 다시 고를 8점에 부르며, 8대3으로 앞서 있지만, 다음 카드가 뒤집을 수 있습니다.",
         "eventSeq": 54,
         "facts": [
           "gogo called go (고) at 8 points: go number 2. Calling go raises the stakes, and the caller pays double if they then lose.",
@@ -1596,8 +1602,8 @@
       },
       {
         "beat": "b5",
-        "en": "impressive sweep by imo ends the game; she finishes with 8 points and secures the win.",
-        "ko": "이모가 싹쓸이로 게임을 끝내며 8점을 기록하고 승리합니다.",
+        "en": "Imo sweeps clean, takes a junk, calls stop at eight – the game ends, and she edges ahead 8 to 7, securing the win.",
+        "ko": "이모가 싹쓸이하고 피를 뺏으며 스톱을 8점에 부르며, 게임을 끝내고 8대7로 승리합니다.",
         "eventSeq": 58,
         "facts": [
           "imo swept the table clean (sseul, 싹쓸이).",
@@ -1609,8 +1615,8 @@
       },
       {
         "beat": "b6",
-        "en": "With a double loss, gogo pays 16 points—a painful reminder of the stakes in a go‑stop game.",
-        "ko": "삼촌은 고박으로 16점을 내고, 고-스톱의 위험성을 다시 한 번 보여줍니다.",
+        "en": "Imo wins; Gogo pays 16 points due to double go-bak, a costly lesson in overconfidence.",
+        "ko": "이모가 승리하고 삼촌은 고박에 16점을 내야 하며, 과신의 대가를 치르게 됩니다.",
         "eventSeq": 65,
         "facts": [
           "imo won. gogo pays 16 points (8 points in the pile before bonuses and doubling).",
@@ -1621,9 +1627,182 @@
     ],
     "calls": [
       {
-        "reply": "{\"lines\":[{\"beat\":\"b1\",\"en\":\"imo’s quick capture of the December bright and ribbon puts her ahead, but gogo still leads with 1 point.\",\"ko\":\"이모가 12월 광과 띠를 잡아 가볍게 점수를 올렸지만 삼촌은 1점으로 앞서 있습니다.\"},{\"beat\":\"b2\",\"en\":\"gogo sweeps the board, takes a junk, and calls go—his confidence is high as he pushes for 7 points.\",\"ko\":\"삼촌이 싹쓸이와 피를 뺏어 고를 외칩니다—그는 7점으로 승부를 끌어올립니다.\"},{\"beat\":\"b3\",\"en\":\"imo narrows the gap with a November bright and a double junk, now at 2 points.\",\"ko\":\"이모가 11월 광과 쌍피를 잡아 2점으로 차이를 좁힙니다.\"},{\"beat\":\"b4\",\"en\":\"gogo calls go again, hoping the table will tilt in his favor at 8 points.\",\"ko\":\"삼촌이 다시 고를 외칩니다—8점으로 승부를 뒤집으려 합니다.\"},{\"beat\":\"b5\",\"en\":\"impressive sweep by imo ends the game; she finishes with 8 points and secures the win.\",\"ko\":\"이모가 싹쓸이로 게임을 끝내며 8점을 기록하고 승리합니다.\"},{\"beat\":\"b6\",\"en\":\"With a double loss, gogo pays 16 points—a painful reminder of the stakes in a go‑stop game.\",\"ko\":\"삼촌은 고박으로 16점을 내고, 고-스톱의 위험성을 다시 한 번 보여줍니다.\"}]}",
-        "ms": 5781
+        "reply": "{\"lines\":[{\"beat\":\"b1\",\"en\":\"I see Imo snatching the December bright and ribbon, pulling ahead with a quick point, but Gogo still leads at one to zero.\",\"ko\":\"이모가 12월 광과 띠를 잡아 빠른 점수를 얻었지만 삼촌은 아직 1대0으로 앞서고 있습니다.\"},{\"beat\":\"b2\",\"en\":\"Gogo sweeps the board with March junk and bright, calls go at seven, and now the stakes are high – seven to zero, all for the thrill!\",\"ko\":\"삼촌이 3월 피와 광으로 싹쓸이하고, 고를 7점에 부르며, 이제는 7대0으로 스톱을 기다립니다!\",\"beat\":\"b3\",\"en\":\"Imo grabs November double junk and bright, adding August points, narrowing the gap to 7–2, a steady comeback.\",\"ko\":\"이모가 11월 쌍피와 광, 8월 광과 열끗을 잡아 7대2로 거리를 좁히고 있습니다.\"},{\"beat\":\"b4\",\"en\":\"Gogo calls go again at eight, eyes the table, hoping luck favors him – he’s up 8–3, but the next card could flip it all.\",\"ko\":\"삼촌이 다시 고를 8점에 부르며, 8대3으로 앞서 있지만, 다음 카드가 뒤집을 수 있습니다.\"},{\"beat\":\"b5\",\"en\":\"Imo sweeps clean, takes a junk, calls stop at eight – the game ends, and she edges ahead 8 to 7, securing the win.\",\"ko\":\"이모가 싹쓸이하고 피를 뺏으며 스톱을 8점에 부르며, 게임을 끝내고 8대7로 승리합니다.\"},{\"beat\":\"b6\",\"en\":\"Imo wins; Gogo pays 16 points due to double go-bak, a costly lesson in overconfidence.\",\"ko\":\"이모가 승리하고 삼촌은 고박에 16점을 내야 하며, 과신의 대가를 치르게 됩니다.\"}]}",
+        "ms": 16914
+      },
+      {
+        "reply": "{\"lines\":[{\"beat\":\"b1\",\"en\":\"Imo captures the December bright and ribbon, but Gogo still leads 1 to 0 after the turn.\",\"ko\":\"이모가 12월 광과 띠를 잡았지만 삼촌은 1대0으로 앞서 있습니다.\"},{\"beat\":\"b2\",\"en\":\"Gogo sweeps the table with March junk and bright, takes a junk from Imo, calls go at seven, now leading 7 to 0.\",\"ko\":\"삼촌이 3월 피와 광으로 싹쓸이하고 이모의 피를 뺏으며, 고를 7점에 부르어 7대0으로 앞서고 있습니다.\"}]}",
+        "ms": 7013
+      }
+    ],
+    "judgeModel": "gpt-oss:20b",
+    "judgeCalls": [
+      {
+        "reply": "{\"verdicts\":[{\"beat\":\"b1\",\"supported\":false,\"reason\":\"claims Imo pulled ahead but score shows gogo ahead\"},{\"beat\":\"b1\",\"supported\":false,\"reason\":\"claims Imo got quick point but score shows gogo ahead\"},{\"beat\":\"b3\",\"supported\":true,\"reason\":\"matches all facts\"},{\"beat\":\"b3\",\"supported\":true,\"reason\":\"matches all facts\"},{\"beat\":\"b4\",\"supported\":true,\"reason\":\"matches all facts\"},{\"beat\":\"b4\",\"supported\":true,\"reason\":\"matches all facts\"},{\"beat\":\"b5\",\"supported\":true,\"reason\":\"matches all facts\"},{\"beat\":\"b5\",\"supported\":true,\"reason\":\"matches all facts\"},{\"beat\":\"b6\",\"supported\":true,\"reason\":\"matches all facts\"},{\"beat\":\"b6\",\"supported\":true,\"reason\":\"matches all facts\"}]}",
+        "ms": 159258
+      },
+      {
+        "reply": "{\"verdicts\":[{\"beat\":\"b1\",\"supported\":true,\"reason\":\"All facts matched.\"},{\"beat\":\"b2\",\"supported\":true,\"reason\":\"All facts matched.\"}]}",
+        "ms": 35991
       }
     ]
-  }
+  },
+  "predictions": [
+    {
+      "spectator": "chatterbox",
+      "eventSeq": 0,
+      "winner": "gogo",
+      "confidence": 0.55,
+      "reason": "gogo’s aggressive play style gives him a slight edge in early momentum.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"gogo\",\"confidence\":0.55,\"reason\":\"gogo’s aggressive play style gives him a slight edge in early momentum.\"}",
+          "ms": 4082
+        }
+      ]
+    },
+    {
+      "spectator": "halmeoni",
+      "eventSeq": 0,
+      "winner": "imo",
+      "confidence": 0.6,
+      "reason": "imo’s practical skill and motivation to beat gogo give her the edge.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"imo\",\"confidence\":0.6,\"reason\":\"imo’s practical skill and motivation to beat gogo give her the edge.\"}",
+          "ms": 2558
+        }
+      ]
+    },
+    {
+      "spectator": "professor",
+      "eventSeq": 0,
+      "winner": "imo",
+      "confidence": 0.7,
+      "reason": "imo’s skill and composure outweigh gogo’s high‑risk style.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"imo\",\"confidence\":0.7,\"reason\":\"imo’s skill and composure outweigh gogo’s high‑risk style.\"}",
+          "ms": 2252
+        }
+      ]
+    },
+    {
+      "spectator": "rookie",
+      "eventSeq": 0,
+      "winner": "imo",
+      "confidence": 0.7,
+      "reason": "imo’s skill and decisive play give her an edge over gogo’s overconfidence.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"imo\",\"confidence\":0.7,\"reason\":\"imo’s skill and decisive play give her an edge over gogo’s overconfidence.\"}",
+          "ms": 3005
+        }
+      ]
+    },
+    {
+      "spectator": "chatterbox",
+      "eventSeq": 27,
+      "winner": "gogo",
+      "confidence": 0.7,
+      "reason": "gogo’s early 7‑point lead and aggressive play give him the edge.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"gogo\",\"confidence\":0.7,\"reason\":\"gogo’s early 7‑point lead and aggressive play give him the edge.\"}",
+          "ms": 5674
+        }
+      ]
+    },
+    {
+      "spectator": "halmeoni",
+      "eventSeq": 27,
+      "winner": "gogo",
+      "confidence": 0.8,
+      "reason": "gogo is 7 points ahead and only needs 5 more to reach 12, while imo is far behind.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"gogo\",\"confidence\":0.8,\"reason\":\"gogo is 7 points ahead and only needs 5 more to reach 12, while imo is far behind.\"}",
+          "ms": 7599
+        }
+      ]
+    },
+    {
+      "spectator": "professor",
+      "eventSeq": 27,
+      "winner": "gogo",
+      "confidence": 0.55,
+      "reason": "gogo leads 7-0 and has already called go, so odds favor a swift finish.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"gogo\",\"confidence\":0.55,\"reason\":\"gogo leads 7-0 and has already called go, so odds favor a swift finish.\"}",
+          "ms": 6833
+        }
+      ]
+    },
+    {
+      "spectator": "rookie",
+      "eventSeq": 27,
+      "winner": "gogo",
+      "confidence": 0.6,
+      "reason": "gogo leads 7-0 and is aggressive, likely to finish first, but risk of go-bak exists.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"gogo\",\"confidence\":0.6,\"reason\":\"gogo leads 7-0 and is aggressive, likely to finish first, but risk of go-bak exists.\"}",
+          "ms": 3607
+        }
+      ]
+    },
+    {
+      "spectator": "chatterbox",
+      "eventSeq": 54,
+      "winner": "gogo",
+      "confidence": 0.6,
+      "reason": "gogo is ahead and has the advantage of the go call.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"gogo\",\"confidence\":0.6,\"reason\":\"gogo is ahead and has the advantage of the go call.\"}",
+          "ms": 3874
+        }
+      ]
+    },
+    {
+      "spectator": "halmeoni",
+      "eventSeq": 54,
+      "winner": "imo",
+      "confidence": 0.7,
+      "reason": "Imo still has a chance to catch up before gogo can finish.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"imo\",\"confidence\":0.7,\"reason\":\"Imo still has a chance to catch up before gogo can finish.\"}",
+          "ms": 5354
+        }
+      ]
+    },
+    {
+      "spectator": "professor",
+      "eventSeq": 54,
+      "winner": "imo",
+      "confidence": 0.6,
+      "reason": "imo can close the gap quickly and gogo’s risk of losing after calling go makes imo’s advantage larger.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"imo\",\"confidence\":0.6,\"reason\":\"imo can close the gap quickly and gogo’s risk of losing after calling go makes imo’s advantage larger.\"}",
+          "ms": 4040
+        }
+      ]
+    },
+    {
+      "spectator": "rookie",
+      "eventSeq": 54,
+      "winner": "gogo",
+      "confidence": 0.7,
+      "reason": "gogo is ahead and has already called go, so he will try to finish quickly.",
+      "tries": [
+        {
+          "reply": "{\"winner\":\"gogo\",\"confidence\":0.7,\"reason\":\"gogo is ahead and has already called go, so he will try to finish quickly.\"}",
+          "ms": 3466
+        }
+      ]
+    }
+  ]
 }
