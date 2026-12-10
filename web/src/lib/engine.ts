@@ -7,13 +7,14 @@
 // functions take and return JSON text; this file wraps them in typed calls.
 
 import { withBase } from "./base";
+import type { CardKind } from "./cards";
 import type { GameEvent, Move, Result } from "./replay";
 
 export type DeckCard = {
   id: string;
   month: number;
   monthName: string;
-  kind: "bright" | "animal" | "ribbon" | "junk" | "double-junk";
+  kind: CardKind;
   set?: "red poem" | "blue" | "grass";
   bird?: boolean;
   rain?: boolean;

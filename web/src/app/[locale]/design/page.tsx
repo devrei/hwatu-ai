@@ -8,10 +8,11 @@ import panel from "@/components/Panel.module.css";
 import viewer from "@/components/ReplayViewer.module.css";
 import deck from "@/components/rules/DeckExplorer.module.css";
 import header from "@/components/SiteHeader.module.css";
+import { LANGUAGES, routing } from "@/i18n/routing";
 import { loadReplay, loadTokens } from "@/lib/load";
+import { messageMetadata } from "@/lib/meta";
 import { replayFacts } from "@/lib/replay";
 import { contrast, PAIRS, THEMES } from "@/lib/tokens";
-import { messageMetadata } from "@/lib/meta";
 
 import landing from "../page.module.css";
 import month from "../months/[month]/page.module.css";
@@ -130,9 +131,11 @@ export default async function Design({ params }: PageProps<"/[locale]/design">) 
                 <label className={header.field}>
                   {th("language")}
                   <select className={header.select} defaultValue={locale}>
-                    <option value="en">English</option>
-                    <option value="ko">한국어</option>
-                    <option value="es-MX">Español (México)</option>
+                    {routing.locales.map((l) => (
+                      <option key={l} value={l}>
+                        {LANGUAGES[l]}
+                      </option>
+                    ))}
                   </select>
                 </label>
                 <label className={header.field}>

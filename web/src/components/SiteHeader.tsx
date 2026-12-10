@@ -7,11 +7,10 @@ import { useEffect, useSyncExternalStore } from "react";
 
 import { LANGUAGES, routing } from "@/i18n/routing";
 import { BASE_PATH } from "@/lib/base";
+import { type Theme, THEMES } from "@/lib/tokens"; // Spotlight Gold, the first, is the default
 
 import styles from "./SiteHeader.module.css";
 
-const THEMES = ["gold", "jade", "white"] as const; // Spotlight Gold is the default
-type Theme = (typeof THEMES)[number];
 
 // The theme lives on <html data-theme>, set before paint by the layout's
 // inline script; components read it from there and hear about changes.
