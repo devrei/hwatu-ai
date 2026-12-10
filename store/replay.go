@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"hwatu-ai/arena"
+	"hwatu-ai/commentary"
 	"hwatu-ai/game"
 	"hwatu-ai/lobby"
 )
@@ -27,6 +28,8 @@ type Replay struct {
 	Lobby      []lobby.Choice   `json:"lobby,omitempty"`
 	Events     []game.Event     `json:"events"`
 	Decisions  []arena.Decision `json:"decisions"`
+
+	Commentary *commentary.Commentary `json:"commentary,omitempty"` // the newest run, if any
 }
 
 // Record turns a replay back into the arena's form, for arena.Verify.
@@ -101,7 +104,13 @@ func (s *Store) LoadReplay(ctx context.Context, gameID int64) (Replay, error) {
 	if r.Events, err = s.events(ctx, gameID); err != nil {
 		return r, err
 	}
-	r.Decisions, err = s.Decisions(ctx, gameID)
+	if r.Decisions, err = s.Decisions(ctx, gameID); err != nil {
+		return r, err
+	}
+	c, ok, err := s.LatestCommentary(ctx, gameID)
+	if ok {
+		r.Commentary = &c
+	}
 	return r, err
 }
 
