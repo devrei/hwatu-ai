@@ -160,7 +160,7 @@ export function MatchingDemo() {
         {steps.length === 0 ? (
           <p className={styles.status}>{t("start")}</p>
         ) : (
-          <ol className={styles.steps}>
+          <ol className={styles.steps} aria-live="polite">
             {steps.map((s, i) => (
               <li key={i} className={styles.step} data-who={s.who}>
                 <span className={styles.cards}>

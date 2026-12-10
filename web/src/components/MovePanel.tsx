@@ -19,8 +19,14 @@ type View = "chat" | "move";
 export function MovePanel({ replay, step, names }: { replay: Replay; step: number; names: [string, string] }) {
   const t = useTranslations("move");
   const [view, setView] = useState<View>("chat");
+  const text = useMoveText(names);
+  // Screen readers hear only the newest move, from one place, whichever view is shown.
+  const latest = step === 0 ? t("opening", { first: names[0] }) : text(replay.decisions[step - 1]);
   return (
     <section className={panel.panel}>
+      <p className="visually-hidden" aria-live="polite">
+        {latest}
+      </p>
       <div className={panel.titleRow}>
         <h2 className={panel.title}>{t("title")}</h2>
         <div className={styles.views} role="group" aria-label={t("view.label")}>
@@ -85,7 +91,7 @@ function ChatView({ replay, step, names }: { replay: Replay; step: number; names
   }, [step]);
 
   return (
-    <ol ref={log} className={styles.chat} aria-live="polite">
+    <ol ref={log} className={styles.chat}>
       <li className={styles.system}>{t("opening", { first: names[0] })}</li>
       {turns.map((d, i) => {
         const asked = askedBefore(d);
@@ -124,7 +130,7 @@ function MoveView({ replay, step, names }: { replay: Replay; step: number; names
   const refused = tries.filter((a) => a.problem).length;
   const ms = tries.reduce((s, a) => s + a.ms, 0);
   return (
-    <div className={panel.list} aria-live="polite">
+    <div className={panel.list}>
       <p className={panel.text}>{text(d)}</p>
       {d.options.length === 1 ? (
         <p className={panel.note}>{t("forced")}</p>

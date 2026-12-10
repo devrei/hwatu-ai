@@ -55,4 +55,13 @@ describe("MovePanel", () => {
     expect(screen.getByText("professor said:")).toBeTruthy();
     expect(screen.queryByText("Used 1 tool")).toBeNull();
   });
+
+  test("screen readers hear the newest move from one live region, in either view", () => {
+    renderIn(<MovePanel replay={withTools} step={3} names={names} />);
+    const live = document.querySelectorAll("[aria-live]");
+    expect(live).toHaveLength(1);
+    expect(live[0].textContent).toBe("professor plays the July ribbon.");
+    fireEvent.click(screen.getByRole("button", { name: "This move" }));
+    expect(document.querySelectorAll("[aria-live]")).toHaveLength(1);
+  });
 });
