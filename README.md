@@ -176,7 +176,7 @@ Tests: `go test ./...` in `engine/`. In `web/`, `npm test` runs the module
 and component tests (the components use the real engine, built to
 WebAssembly first), and `npm run test:e2e` builds the site and checks it in
 a browser, at desktop and phone sizes.
-GitHub Actions runs the Go and web tests on pushes and pull requests.
+GitHub Actions runs the Go, web and browser tests on pushes and pull requests.
 
 ## How the code is organised
 
