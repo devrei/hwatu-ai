@@ -4,6 +4,7 @@
 //
 //	go run ./cmd/commentate -game 658
 //	go run ./cmd/commentate -game 658 -commentator chatterbox
+//	go run ./cmd/commentate -match 7     # every game of the match that has none yet
 package main
 
 import (
@@ -30,10 +31,8 @@ func run() error {
 	gameID := flag.Int64("game", 0, "game to commentate")
 	who := flag.String("commentator", "", "persona to commentate; empty means the lobby's choice")
 	model := flag.String("model", "gpt-oss:20b", "Ollama model")
+	match := flag.Int64("match", -1, "tournament whose games without commentary get some; 0 means the latest")
 	flag.Parse()
-	if *gameID == 0 {
-		return fmt.Errorf("choose a game with -game (list them with go run ./cmd/replay)")
-	}
 
 	ctx := context.Background()
 	db, err := store.Open(*dbPath)
@@ -41,21 +40,54 @@ func run() error {
 		return err
 	}
 	defer db.Close()
-	r, err := db.LoadReplay(ctx, *gameID)
+
+	if *match < 0 {
+		if *gameID == 0 {
+			return fmt.Errorf("choose -game or -match (list games with go run ./cmd/replay)")
+		}
+		return commentate(ctx, db, *gameID, *who, *model)
+	}
+	tid := *match
+	if tid == 0 {
+		if tid, err = db.LatestTournament(ctx); err != nil {
+			return err
+		}
+	}
+	games, err := db.Games(ctx, tid)
 	if err != nil {
 		return err
 	}
-	if *who == "" {
-		*who = "chatterbox"
+	for _, g := range games {
+		if _, done, err := db.LatestCommentary(ctx, g.ID); err != nil {
+			return err
+		} else if done {
+			fmt.Printf("game %d already has commentary\n", g.ID)
+			continue
+		}
+		if err := commentate(ctx, db, g.ID, *who, *model); err != nil {
+			return fmt.Errorf("game %d: %w", g.ID, err)
+		}
+	}
+	return nil
+}
+
+// commentate narrates one game, prints the lines and saves the run.
+func commentate(ctx context.Context, db *store.Store, gameID int64, who, model string) error {
+	r, err := db.LoadReplay(ctx, gameID)
+	if err != nil {
+		return err
+	}
+	if who == "" {
+		who = "chatterbox"
 		for _, c := range r.Lobby {
 			if c.Given == lobby.Commentator {
-				*who = commentary.ShortName(c.Name)
+				who = commentary.ShortName(c.Name)
 			}
 		}
 	}
-	commentator, ok := agents.Personas[*who]
+	commentator, ok := agents.Personas[who]
 	if !ok {
-		return fmt.Errorf("no persona %q", *who)
+		return fmt.Errorf("no persona %q", who)
 	}
 	var players [2]agents.Persona
 	for i, seat := range r.Seats {
@@ -64,14 +96,14 @@ func run() error {
 
 	beats, err := commentary.Beats(r.Rules, r.Record())
 	if err != nil {
-		return fmt.Errorf("game %d: %w", *gameID, err)
+		return fmt.Errorf("game %d: %w", gameID, err)
 	}
-	fmt.Printf("%s commentates %s vs %s: %d moments...\n", commentator.Name, players[0].Name, players[1].Name, len(beats))
-	c, err := commentary.Commentate(ctx, agents.NewOllama(), *model, commentator, players, beats)
+	fmt.Printf("\n=== game %d: %s commentates %s vs %s: %d moments...\n", gameID, commentator.Name, players[0].Name, players[1].Name, len(beats))
+	c, err := commentary.Commentate(ctx, agents.NewOllama(), model, commentator, players, beats)
 	if err != nil {
 		return err
 	}
-	if _, err := db.SaveCommentary(ctx, *gameID, c); err != nil {
+	if _, err := db.SaveCommentary(ctx, gameID, c); err != nil {
 		return err
 	}
 	counts := map[commentary.Status]int{}
