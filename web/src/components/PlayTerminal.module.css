@@ -1,0 +1,212 @@
+/* The play button in the corner, and the full-screen terminal it opens. */
+.fab {
+  position: fixed;
+  right: max(var(--space-6), env(safe-area-inset-right));
+  bottom: max(var(--space-6), env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3.25rem;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+
+.fab:hover {
+  filter: brightness(1.08);
+}
+
+.fab:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.prompt {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 700;
+}
+
+/* Full screen: the dialog fills the viewport, whatever the browser's defaults. */
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.dialog::backdrop {
+  background: var(--bg);
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6) max(var(--space-4), env(safe-area-inset-bottom));
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 400;
+}
+
+.note {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.close,
+.run {
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.run {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.run:disabled {
+  opacity: 0.4;
+}
+
+.log {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4) 0;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.entry + .entry {
+  margin-top: var(--space-4);
+}
+
+.echo {
+  margin: 0;
+  color: var(--accent);
+}
+
+.out,
+.error {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* No error colour in the tokens: a bar marks a command that failed. */
+.error {
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--accent);
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* The legal moves as buttons, so a phone can play without typing. */
+.moves {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+}
+
+.move {
+  flex: none;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.move:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.line .prompt {
+  color: var(--accent);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: max(16px, var(--text-sm)); /* under 16px, iPhones zoom the page on focus */
+}
+
+@media (max-width: 40rem) {
+  .fab {
+    right: max(var(--space-4), env(safe-area-inset-right));
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+
+  .frame {
+    padding-inline: var(--space-4);
+  }
+
+  .log {
+    font-size: var(--text-xs);
+  }
+}

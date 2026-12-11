@@ -7,6 +7,7 @@ import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { PlayTerminal } from "@/components/PlayTerminal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { routing } from "@/i18n/routing";
@@ -52,6 +53,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <span id="content" tabIndex={-1} />
           {children}
           <SiteFooter />
+          <PlayTerminal />
         </NextIntlClientProvider>
       </body>
       <Script id="hwatu-theme" strategy="beforeInteractive">

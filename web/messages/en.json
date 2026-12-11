@@ -827,5 +827,16 @@
   },
   "og": {
     "foot": "Every move and line is a recorded run of a real model, labelled with the model and the date."
+  },
+  "terminal": {
+    "open": "Play a game",
+    "title": "Terminal",
+    "note": "A game against the greedy bot, with the same commands as the hwatu program for the command line. Type help for the list.",
+    "close": "Close",
+    "moves": "Your moves",
+    "input": "Command",
+    "run": "Run",
+    "loading": "Starting the engine…",
+    "failed": "The engine could not start. Close this and try again."
   }
 }

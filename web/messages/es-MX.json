@@ -827,5 +827,16 @@
   },
   "og": {
     "foot": "Cada jugada y cada línea es una ejecución grabada de un modelo real, con el modelo y la fecha."
+  },
+  "terminal": {
+    "open": "Jugar una partida",
+    "title": "Terminal",
+    "note": "Una partida contra el bot greedy, con los mismos comandos que el programa hwatu de la línea de comandos. Escribe help para ver la lista.",
+    "close": "Cerrar",
+    "moves": "Tus jugadas",
+    "input": "Comando",
+    "run": "Ejecutar",
+    "loading": "Iniciando el motor…",
+    "failed": "No se pudo iniciar el motor. Cierra esto e inténtalo de nuevo."
   }
 }
