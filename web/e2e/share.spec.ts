@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { BASE, expect, test } from "./fixtures";
 
 const REPLAY = "2026-12-10-gogo-vs-imo";
 
@@ -46,7 +46,7 @@ test.describe("sharing a move", () => {
     await page.getByRole("button", { name: "Share move 2" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Link copied" })).toBeVisible();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
-    expect(new URL(copied).pathname + new URL(copied).search).toBe(`/en/replays/${REPLAY}/?move=2`);
+    expect(new URL(copied).pathname + new URL(copied).search).toBe(`${BASE}/en/replays/${REPLAY}/?move=2`);
   });
 
   test("on a phone the button opens the share sheet with the move's link", async ({ page, isMobile }) => {
@@ -62,7 +62,8 @@ test.describe("sharing a move", () => {
     const shared = await page.evaluate(() => (window as unknown as { shared: { title: string; url: string }[] }).shared);
     expect(shared).toHaveLength(1);
     expect(shared[0].title).toBe("gogo vs imo");
-    expect(shared[0].url).toMatch(`/en/replays/${REPLAY}/?move=3`);
+    const url = new URL(shared[0].url);
+    expect(url.pathname + url.search).toBe(`${BASE}/en/replays/${REPLAY}/?move=3`);
   });
 });
 

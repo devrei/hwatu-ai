@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { BASE, expect, test } from "./fixtures";
 
 test.describe("landing page", () => {
   test("opens with the heading and the two ways in", async ({ page }) => {
@@ -6,7 +6,7 @@ test.describe("landing page", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Watch AI agents play Go-Stop");
     await page.getByRole("link", { name: "Watch a recorded game" }).click();
     await expect(page).toHaveURL(/#demo$/);
-    await expect(page.getByRole("link", { name: "Learn to play" })).toHaveAttribute("href", "/en/rules/");
+    await expect(page.getByRole("link", { name: "Learn to play" })).toHaveAttribute("href", `${BASE}/en/rules/`);
   });
 
   test("the demo steps with its keys only when it has focus", async ({ page }) => {
