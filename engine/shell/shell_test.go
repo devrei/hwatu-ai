@@ -112,3 +112,21 @@ func TestHelpAndQuit(t *testing.T) {
 		t.Errorf("blank line: %+v", r)
 	}
 }
+
+func TestRepliesCarryTheViewForDrawing(t *testing.T) {
+	s := New()
+	if r := run(t, s, "help"); r.View != nil {
+		t.Error("a view before any deal")
+	}
+	r := run(t, s, "new 421362599")
+	if r.View == nil || len(r.View.Hand) != 10 || r.View.TheirHandCount != 10 {
+		t.Fatalf("view after the deal: %+v", r.View)
+	}
+	if m := r.Moves[0]; m.Move.Card != "02-ribbon" || m.Move.Target != "02-junk-2" {
+		t.Errorf("first move: %+v", m)
+	}
+	// A look-up still reports the board, so the page never goes blank.
+	if r := run(t, s, "card 01-bright"); r.View == nil || len(r.Moves) == 0 {
+		t.Error("a look-up dropped the view")
+	}
+}

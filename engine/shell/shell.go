@@ -28,18 +28,24 @@ type Shell struct {
 // New starts a session with no game dealt yet.
 func New() *Shell { return &Shell{bot: arena.Greedy{}} }
 
-// Move is a legal move as a button would show it: its id and a short label.
+// Move is a legal move as a button would show it: its id, a short label,
+// and the move itself, so a page can tell which card each one plays.
 type Move struct {
-	ID    string `json:"id"`
-	Label string `json:"label"`
+	ID    string    `json:"id"`
+	Label string    `json:"label"`
+	Move  game.Move `json:"move"`
 }
 
 // Reply is what one command printed, and what the player may do next.
 type Reply struct {
 	Text  string `json:"text"`
 	Moves []Move `json:"moves"` // empty when no game is waiting on a move
-	Error bool   `json:"error,omitempty"`
-	Quit  bool   `json:"quit,omitempty"` // the player asked to leave
+	// View is what the player sees in the current game, for drawing the
+	// cards; nil before the first deal.
+	View  *bridge.Seen `json:"view,omitempty"`
+	Over  bool         `json:"over,omitempty"`
+	Error bool         `json:"error,omitempty"`
+	Quit  bool         `json:"quit,omitempty"` // the player asked to leave
 }
 
 type command struct {
@@ -123,8 +129,11 @@ func (s *Shell) reply(text string, err error) Reply {
 	if s.t != nil {
 		v, legal := s.t.Turn()
 		for i, m := range legal {
-			r.Moves = append(r.Moves, Move{ID: view.MoveID(i), Label: label(v, m)})
+			r.Moves = append(r.Moves, Move{ID: view.MoveID(i), Label: label(v, m), Move: m})
 		}
+		seen := bridge.SeenOf(v)
+		r.View = &seen
+		r.Over, _, _ = s.t.Result()
 	}
 	return r
 }

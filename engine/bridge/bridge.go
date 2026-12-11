@@ -110,7 +110,8 @@ func ids(cards []hwatu.Card) []string {
 	return out
 }
 
-func seen(v game.View) Seen {
+// SeenOf is a player's view with cards as ids.
+func SeenOf(v game.View) Seen {
 	s := Seen{Hand: ids(v.Hand), Table: ids(v.Table), MyPile: ids(v.MyPile), TheirPile: ids(v.TheirPile),
 		TheirHandCount: v.TheirHandCount, DrawCount: v.DrawCount, MyScore: v.MyScore, TheirScore: v.TheirScore,
 		MyGos: v.MyGos, TheirGos: v.TheirGos}
@@ -174,7 +175,7 @@ func (g *Game) Tool(name string, args json.RawMessage) (json.RawMessage, error) 
 func (g *Game) state() State {
 	v, legal := g.t.Turn()
 	all := g.t.Events()
-	st := State{Seed: g.t.Seed, Seat: g.t.Seat(), View: seen(v), Moves: []Move{}, Events: all[g.seen:]}
+	st := State{Seed: g.t.Seed, Seat: g.t.Seat(), View: SeenOf(v), Moves: []Move{}, Events: all[g.seen:]}
 	g.seen = len(all)
 	for i, m := range legal {
 		st.Moves = append(st.Moves, Move{ID: view.MoveID(i), Move: m, Text: view.MoveText(v, m)})
