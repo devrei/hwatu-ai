@@ -26,3 +26,9 @@ jobs:
         working-directory: web
       - run: npm run test:e2e
         working-directory: web
+      # Again as GitHub Pages serves it, under /<repo-name>/: a link or file
+      # that forgets the prefix gets a 404 here.
+      - run: npm run test:e2e
+        working-directory: web
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
