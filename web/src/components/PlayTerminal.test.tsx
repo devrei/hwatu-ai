@@ -59,6 +59,10 @@ describe("PlayTerminal", () => {
     expect(hand.getAllByRole("img", { hidden: true })).toHaveLength(10);
     const tableZone = within(screen.getByRole("region", { name: "Table", hidden: true }));
 
+    // Each choice shows its cards with their names under them, to learn by.
+    const choices = screen.getByRole("group", { name: "Your moves", hidden: true });
+    expect(choices.textContent).toContain(`m1${name("02-ribbon")}→${name("02-junk-2")}`);
+
     // The plum ribbon matches two table cards: pick it, then the card to take.
     fireEvent.click(hand.getByRole("button", { name: name("02-ribbon"), hidden: true }));
     expect(screen.getByText(/Two table cards match/)).toBeTruthy();

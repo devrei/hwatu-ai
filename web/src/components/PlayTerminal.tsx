@@ -1,9 +1,12 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 
-import { loadEngine, type Shell, type ShellReply } from "@/lib/engine";
+import { cardName, parseCard } from "@/lib/cards";
+import { loadEngine, type Seen, type Shell, type ShellReply } from "@/lib/engine";
+
+import { Card } from "./Card";
 
 import styles from "./PlayTerminal.module.css";
 import { TerminalTable } from "./TerminalTable";
@@ -153,7 +156,8 @@ export function PlayTerminal() {
             <div className={styles.moves} role="group" aria-label={t("moves")}>
               {moves.map((m) => (
                 <button key={m.id} type="button" className={styles.move} onClick={() => run(m.id)}>
-                  <b>{m.id}</b> {m.label}
+                  <b className={styles.moveId}>{m.id}</b>
+                  <MoveCards move={m} view={last?.view} />
                 </button>
               ))}
             </div>
@@ -184,5 +188,47 @@ export function PlayTerminal() {
         </div>
       </dialog>
     </>
+  );
+}
+
+/**
+ * A move as cards: the card played (or flipped) and what it takes, each
+ * named underneath in the page's language, so playing teaches the names.
+ * Go and stop have no cards and keep their words.
+ */
+function MoveCards({ move, view }: { move: ShellReply["moves"][number]; view?: Seen }) {
+  const locale = useLocale();
+  const { action, card, target } = move.move;
+  let played: string | undefined;
+  let taken: string[] = [];
+  if (action === "play" && card) {
+    played = card;
+    const month = parseCard(card).month;
+    taken = target ? [target] : (view?.table.filter((id) => parseCard(id).month === month) ?? []);
+  } else if (action === "take" && target) {
+    played = view?.flipped;
+    taken = [target];
+  }
+  if (!played) return <span className={styles.moveWord}>{move.label}</span>;
+
+  const named = (id: string) => (
+    <span key={id} className={styles.moveCard}>
+      <Card id={id} locale={locale} small />
+      {/* The picture already carries the name for screen readers. */}
+      <span aria-hidden="true">{cardName(id, locale)}</span>
+    </span>
+  );
+  return (
+    <span className={styles.moveCards}>
+      {named(played)}
+      {taken.length > 0 && (
+        <>
+          <span className={styles.arrow} aria-hidden="true">
+            →
+          </span>
+          {taken.map(named)}
+        </>
+      )}
+    </span>
   );
 }
