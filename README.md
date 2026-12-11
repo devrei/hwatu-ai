@@ -131,6 +131,32 @@ A static site, built from the replay files and the engine itself:
 Each page has its own share image, and the replay's Share button gives a
 link that opens the game at that exact move.
 
+## Use the engine in your own code
+
+The rules engine is a Go module anyone can use: build your own bot, app or
+analysis on it. It needs Go 1.26.
+
+```sh
+go get github.com/devrei/hwatu-ai/engine
+```
+
+```go
+import "github.com/devrei/hwatu-ai/engine/game"
+
+g := game.New(1, game.DefaultRules()) // same seed, same deal
+for g.Phase() != game.Over {
+	g.Apply(g.LegalMoves()[0]) // your bot chooses here
+}
+fmt.Println(g.Result())
+```
+
+- [`hwatu`](https://pkg.go.dev/github.com/devrei/hwatu-ai/engine/hwatu): the
+  48-card deck and Go-Stop pile scoring.
+- [`game`](https://pkg.go.dev/github.com/devrei/hwatu-ai/engine/game): a
+  two-player Matgo referee. It offers the legal moves, applies them and
+  reports every event; `ViewFor` shows a player only what they could see at
+  a real table.
+
 ## Run it
 
 You need [Go](https://go.dev/) 1.26, [Node.js](https://nodejs.org/) 20 or
