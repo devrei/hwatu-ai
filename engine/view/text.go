@@ -113,3 +113,30 @@ func Situation(v game.View, legal []game.Move) string {
 	}
 	return b.String()
 }
+
+// EventLine is one game event as a line, told from seat's side: the player
+// in seat is "you" and the other is called other.
+func EventLine(e game.Event, seat int, other string) string {
+	who := other
+	if e.Player == seat {
+		who = "you"
+	}
+	line := who + ": " + string(e.Kind)
+	if len(e.Cards) > 0 {
+		line += " " + strings.Join(e.Cards, ", ")
+	}
+	if e.Score > 0 {
+		line += fmt.Sprintf(" (score %d)", e.Score)
+	}
+	return line
+}
+
+// ResultText says how a finished game ended. winner is "you", the other
+// player's name, or "" for nagari.
+func ResultText(winner string, r game.Result) string {
+	if winner == "" {
+		return "Game over: nagari, nobody won."
+	}
+	return fmt.Sprintf("Game over: %s won %d points (base %d, gos %d, pi-bak %t, gwang-bak %t, go-bak %t).",
+		winner, r.Points, r.Base, r.Gos, r.PiBak, r.GwangBak, r.GoBak)
+}

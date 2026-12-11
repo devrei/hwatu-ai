@@ -251,11 +251,7 @@ func playerName(said string, ss *mcp.ServerSession) string {
 // turnText is the current turn as the agents see it, or the result.
 func (s *Server) turnText(t *table.Table) string {
 	if over, winner, r := t.Result(); over {
-		if winner == "" {
-			return "Game over: nagari, nobody won."
-		}
-		return fmt.Sprintf("Game over: %s won %d points (base %d, gos %d, pi-bak %t, gwang-bak %t, go-bak %t). Call new_game to play again.",
-			winner, r.Points, r.Base, r.Gos, r.PiBak, r.GwangBak, r.GoBak)
+		return view.ResultText(winner, r) + " Call new_game to play again."
 	}
 	v, legal := t.Turn()
 	return view.Situation(v, legal)
@@ -263,16 +259,5 @@ func (s *Server) turnText(t *table.Table) string {
 
 // describe turns one game event into a line, from the outside player's side.
 func (s *Server) describe(t *table.Table, e game.Event) string {
-	who := s.bot.Name()
-	if e.Player == t.Seat() {
-		who = "you"
-	}
-	line := who + ": " + string(e.Kind)
-	if len(e.Cards) > 0 {
-		line += " " + strings.Join(e.Cards, ", ")
-	}
-	if e.Score > 0 {
-		line += fmt.Sprintf(" (score %d)", e.Score)
-	}
-	return line
+	return view.EventLine(e, t.Seat(), s.bot.Name())
 }
