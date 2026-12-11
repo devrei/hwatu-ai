@@ -24,14 +24,17 @@ Special groups that score extra:
   belongs to no set.
 - **Rain bright (비광):** December's bright is weaker; see scoring.
 - **September's animal** (the sake cup) may count either as an animal or as
-  double junk, whichever scores more.
+  double junk. The winner's pile is scored both ways and the higher payment
+  is kept. When the loser's junk is counted for 피박 (below), it
+  counts as double junk.
 
 The full list is in `hwatu/deck.go`.
 
 ## Setup
 
 Each player gets **10 cards**, **8 cards** go face up on the table, and the
-other **20** form a face-down draw pile.
+other **20** form a face-down draw pile. If all four cards of one month land
+face up on the table, the cards are dealt again.
 
 ## A turn
 
@@ -58,7 +61,7 @@ capture the January bright and junk.
 | `ppeok` | 뻑 | Your card matched one table card, then you flip the **same month** again | All three stay on the table, stuck together |
 | `ppeok_taken` | 뻑 먹기 | Someone later captures that stuck pile with the fourth card | Capture all 4, steal 1 junk |
 | `ttadak` | 따닥 | Two same-month cards on the table; you play and flip the other two | Capture all 4, steal 1 junk |
-| `sseul` | 쓸 | Your turn leaves the table empty | Steal 1 junk |
+| `sseul` | 쓸 | Your turn leaves the table empty (not on the last turn, when the draw pile is used up) | Steal 1 junk |
 
 "Steal 1 junk" means taking one junk card from the opponent's captured pile
 (a single junk if they have one, otherwise a double).
@@ -83,8 +86,9 @@ When your pile reaches **7 points**, you choose:
 - **Go (고):** keep playing to win more. You can call again only after your
   score rises. But if you call go and the opponent wins, you pay double (고박).
 
-Go bonus for the winner: 1 go = +1 point, 2 go = +2, 3 go and more doubles the
-total each time.
+Go bonus for the winner: 1 go = +1 point, 2 go = +2. From the third go, 2 is
+added and the total doubles once for each go after the second:
+3 go = (score + 2) × 2, 4 go = (score + 2) × 4.
 
 ## Doubling penalties for the loser
 
@@ -101,5 +105,6 @@ If all cards are played and nobody stopped, the game is void: **나가리
 
 ## Not included yet
 
-Shaking (흔들기), bombs (폭탄), four of a month in hand (총통), bonus cards and
-the many regional variations.
+Shaking (흔들기), bombs (폭탄), four of a month in hand (총통), bonus cards,
+멍박 (mung-bak, the animal penalty), extra rules for your own 뻑, doubling the
+next game after a 나가리, and the many regional variations.
