@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 
+import { at } from "./at.ts";
 import { narrate } from "./narrate.ts";
+import type { EventKind, GameEvent, Seat } from "./replay.ts";
 
-const ev = (turn: number, player: number, kind: string, cards?: string[]) => ({ turn, player, kind, cards });
+const ev = (turn: number, player: Seat, kind: EventKind, cards?: string[]): GameEvent =>
+  cards ? { turn, player, kind, cards } : { turn, player, kind };
 
 test("a matched play captures; an unmatched flip stays", () => {
   const steps = narrate(
@@ -14,7 +17,7 @@ test("a matched play captures; an unmatched flip stays", () => {
     steps.map((s) => s.key),
     ["play", "flipStays", "capture"],
   );
-  assert.equal(steps[0].who, "you");
+  assert.equal(at(steps, 0).who, "you");
 });
 
 test("the opponent's moves are theirs, and a missed play stays", () => {
@@ -32,5 +35,5 @@ test("ppeok: nothing stays alone, and a waiting flip is a choice", () => {
     ["play", "flip", "ppeok"],
   );
   const waiting = narrate([ev(4, 0, "play", ["06-junk-1"]), ev(4, 0, "flip", ["02-junk-1"])], 0, "02-junk-1");
-  assert.equal(waiting[1].key, "flipChoice");
+  assert.equal(at(waiting, 1).key, "flipChoice");
 });

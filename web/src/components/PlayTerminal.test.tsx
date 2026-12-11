@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeAll, describe, expect, test } from "vitest";
 
+import { at } from "@/lib/at";
 import { cardName } from "@/lib/cards";
 import { startEngine } from "@/test/engine";
 import { renderIn } from "@/test/render";
@@ -36,7 +37,7 @@ describe("PlayTerminal", () => {
     await waitFor(() => expect(log.textContent).toMatch(/New game, seed \d+, against greedy/));
 
     const moves = within(screen.getByRole("group", { name: "Your moves", hidden: true }));
-    fireEvent.click(moves.getAllByRole("button", { hidden: true })[0]);
+    fireEvent.click(at(moves.getAllByRole("button", { hidden: true }), 0));
     expect(log.textContent).toContain("hwatu> m1");
     expect(log.textContent).toContain("What happened:");
 
@@ -67,13 +68,13 @@ describe("PlayTerminal", () => {
     fireEvent.click(hand.getByRole("button", { name: name("02-ribbon"), hidden: true }));
     expect(screen.getByText(/Two table cards match/)).toBeTruthy();
     // The two plum junk cards share a name (they are the same card); 02-junk-1 lies second.
-    fireEvent.click(tableZone.getAllByRole("button", { name: name("02-junk-1"), hidden: true })[1]);
+    fireEvent.click(at(tableZone.getAllByRole("button", { name: name("02-junk-1"), hidden: true }), 1));
     expect(log.textContent).toContain("hwatu> m2");
     expect(log.textContent).toContain("you: capture 02-ribbon, 02-junk-1");
 
     // The flip, the cherry bright, matches both cherry junk: tap one to take.
     expect(screen.getByText(/The flipped card matches two/)).toBeTruthy();
-    fireEvent.click(tableZone.getAllByRole("button", { name: name("03-junk-1"), hidden: true })[0]);
+    fireEvent.click(at(tableZone.getAllByRole("button", { name: name("03-junk-1"), hidden: true }), 0));
     expect(log.textContent).toContain("you: capture 03-bright, 03-junk-1");
 
     // Only the player's own cards and the open ones are drawn; the bot's hand is backs.

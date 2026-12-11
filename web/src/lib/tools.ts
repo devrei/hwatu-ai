@@ -9,7 +9,8 @@ export type Asked =
   | { tool: "unseen_cards"; month: number; unseen: string[] }
   | { tool: "other"; name: string };
 
-const cardId = (s: string) => s.split(" ")[0];
+/** "08-bright (month 8 pampas, bright)" → "08-bright". */
+const cardId = (s: string) => s.split(" ", 1)[0] ?? s;
 
 /** Moves are offered to the model as m1, m2…, in the order of the decision's options. */
 function optionFor(d: Decision, ref: unknown): Move | null {

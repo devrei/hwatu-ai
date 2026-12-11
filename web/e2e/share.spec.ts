@@ -76,8 +76,9 @@ test.describe("sharing a move", () => {
     await page.getByRole("button", { name: "Share move 3" }).click();
     const shared = await page.evaluate(() => (window as unknown as { shared: { title: string; url: string }[] }).shared);
     expect(shared).toHaveLength(1);
-    expect(shared[0].title).toBe("gogo vs imo");
-    const url = new URL(shared[0].url);
+    const [sheet] = shared;
+    expect(sheet?.title).toBe("gogo vs imo");
+    const url = new URL(sheet?.url ?? "");
     expect(url.pathname + url.search).toBe(`${BASE}/en/replays/${REPLAY}/?move=3`);
   });
 });

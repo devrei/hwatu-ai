@@ -2,6 +2,7 @@ import { beforeAll, expect, test } from "vitest";
 
 import { startEngine } from "@/test/engine";
 
+import { at } from "./at";
 import { loadEngine } from "./engine";
 
 beforeAll(startEngine);
@@ -14,7 +15,7 @@ test("a shell session deals, plays and looks things up", async () => {
   expect(dealt.moves[0]).toMatchObject({ id: "m1", label: "02-ribbon → 02-junk-2", move: { card: "02-ribbon" } });
   expect(dealt.view?.hand).toHaveLength(10);
 
-  const played = shell.run(dealt.moves[0].id);
+  const played = shell.run(at(dealt.moves, 0).id);
   expect(played.text).toMatch(/^What happened:\n {2}you: play 02-ribbon/);
 
   expect(shell.run("card 8-bright").text).toContain("this game:  your hand");

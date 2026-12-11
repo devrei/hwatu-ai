@@ -48,8 +48,9 @@ export function TerminalTable({ view, moves, over, onMove }: Props) {
 
   function chooseHand(card: string) {
     const ms = playsOf(card);
-    if (ms.length === 1) move(ms[0].id);
-    else if (ms.length > 1) setPending(pending === card ? null : card);
+    const [only, ...more] = ms;
+    if (only && more.length === 0) move(only.id);
+    else if (only) setPending(pending === card ? null : card);
   }
 
   return (

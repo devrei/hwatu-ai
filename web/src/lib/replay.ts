@@ -1,7 +1,18 @@
 // The shape of a replay file written by `go run ./cmd/replay` (format hwatu-replay/1).
 // Field names follow the Go structs' JSON tags.
 
-export type Move = { action: string; card?: string; target?: string };
+import { at } from "./at";
+
+/** A player: 0 moved first. */
+export type Seat = 0 | 1;
+
+/** The other player. */
+export const other = (seat: Seat): Seat => (seat === 0 ? 1 : 0);
+
+/** game.Action in the engine. */
+export type Action = "play" | "take" | "go" | "stop";
+
+export type Move = { action: Action; card?: string; target?: string };
 
 // A function call the model made during one attempt; result is the engine's
 // answer as JSON text (play_move, the move itself, has none).
@@ -10,7 +21,7 @@ export type ToolCall = { name: string; args: Record<string, unknown>; result?: s
 export type Attempt = { reply: string; problem?: string; ms: number; tools?: ToolCall[] };
 
 export type Decision = {
-  seat: number;
+  seat: Seat;
   eventSeq: number;
   options: Move[];
   chosen: Move;
@@ -18,7 +29,22 @@ export type Decision = {
   why?: { model: string; reason: string; attempts: Attempt[] };
 };
 
-export type GameEvent = { turn: number; player: number; kind: string; cards?: string[]; score?: number };
+/** game.EventKind in the engine. */
+export type EventKind =
+  | "play"
+  | "flip"
+  | "capture"
+  | "jjok"
+  | "ppeok"
+  | "ttadak"
+  | "ppeok_taken"
+  | "sseul"
+  | "steal"
+  | "go"
+  | "stop"
+  | "nagari";
+
+export type GameEvent = { turn: number; player: Seat; kind: EventKind; cards?: string[]; score?: number };
 
 export type Frame = {
   eventSeq: number;
@@ -46,7 +72,8 @@ export type CommentaryLine = {
 
 export type Prediction = { spectator: string; eventSeq: number; winner: string; confidence: number; reason: string };
 
-export type Result = { winner: number; points: number; base: number; gos: number; piBak: boolean; gwangBak: boolean; goBak: boolean };
+/** winner is -1 after a nagari, when nobody won. */
+export type Result = { winner: Seat | -1; points: number; base: number; gos: number; piBak: boolean; gwangBak: boolean; goBak: boolean };
 
 export type Replay = {
   format: string;
@@ -88,7 +115,7 @@ export function replayFacts(r: Replay) {
   const names: [string, string] = [shortName(r.seats[0]), shortName(r.seats[1])];
   return {
     names,
-    winner: r.result.winner >= 0 ? names[r.result.winner] : null,
+    winner: r.result.winner === -1 ? null : names[r.result.winner],
     points: r.result.points,
     model: r.seats.map(modelOf).find(Boolean) ?? "",
     date: r.recorded.slice(0, 10),
@@ -111,8 +138,8 @@ export function reached(eventSeq: number, frame: Frame, isLast: boolean): boolea
 
 /** The cards that moved in a step: everything its events name. Step 0, the deal, moved none. */
 export function movedAt(r: Replay, step: number): Set<string> {
-  const from = step === 0 ? 0 : r.frames[step - 1].eventSeq;
-  return new Set(r.events.slice(from, r.frames[step].eventSeq).flatMap((e) => e.cards ?? []));
+  const from = step === 0 ? 0 : at(r.frames, step - 1).eventSeq;
+  return new Set(r.events.slice(from, at(r.frames, step).eventSeq).flatMap((e) => e.cards ?? []));
 }
 
 /**
@@ -121,7 +148,7 @@ export function movedAt(r: Replay, step: number): Set<string> {
  * the replay has reached, and the turn of that moment (null before the game).
  */
 export function forecastsAt(r: Replay, step: number): { predictions: Prediction[]; turn: number | null } {
-  const frame = r.frames[step];
+  const frame = at(r.frames, step);
   const isLast = step === r.frames.length - 1;
   const all = r.predictions ?? [];
   const moments = [...new Set(all.map((p) => p.eventSeq))].filter((s) => reached(s, frame, isLast));

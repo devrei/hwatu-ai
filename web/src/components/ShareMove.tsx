@@ -15,7 +15,7 @@ type Note = { copied: true } | { link: string } | null;
  * elsewhere the link is copied, and shown if copying is not allowed.
  * buttonClass: the look of the controls it sits among.
  */
-export function ShareMove({ id, step, title, buttonClass }: { id: string; step: number; title: string; buttonClass: string }) {
+export function ShareMove({ id, step, title, buttonClass }: { id: string; step: number; title: string; buttonClass?: string }) {
   const t = useTranslations("replay.share");
   const locale = useLocale();
   const [note, setNote] = useState<Note>(null);

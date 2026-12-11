@@ -67,9 +67,11 @@ export async function ColourSection() {
                 <th scope="row">
                   <code>{t("pairName", { fg: `--${fg}`, bg: `--${bg}` })}</code>
                 </th>
-                {THEMES.map((theme) => (
-                  <td key={theme}>{contrast(tokens.themes[theme][fg], tokens.themes[theme][bg]).toFixed(1)}:1</td>
-                ))}
+                {THEMES.map((theme) => {
+                  // tokens.test.ts checks every theme has these; a gap shows as a dash, not a crash.
+                  const [a, b] = [tokens.themes[theme][fg], tokens.themes[theme][bg]];
+                  return <td key={theme}>{a && b ? `${contrast(a, b).toFixed(1)}:1` : "—"}</td>;
+                })}
               </tr>
             ))}
           </tbody>

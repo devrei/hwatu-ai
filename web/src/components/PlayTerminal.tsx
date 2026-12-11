@@ -96,7 +96,7 @@ export function PlayTerminal() {
     e.preventDefault();
     const h = history.current;
     back.current = Math.max(0, Math.min(h.length, back.current + (e.key === "ArrowUp" ? 1 : -1)));
-    setLine(back.current ? h[h.length - back.current] : "");
+    setLine(h[h.length - back.current] ?? ""); // back 0 is past the end: an empty line
   }
 
   return (

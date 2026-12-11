@@ -23,8 +23,9 @@ test("reads every theme's colours and the shared scale", () => {
 test("every theme keeps its readable pairs at 4.5:1 or more", () => {
   for (const theme of THEMES) {
     for (const [fg, bg] of PAIRS) {
-      const ratio = contrast(tokens.themes[theme][fg], tokens.themes[theme][bg]);
-      expect(ratio, `${theme}: ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+      const [a, b] = [tokens.themes[theme][fg], tokens.themes[theme][bg]];
+      if (!a || !b) throw new Error(`${theme} has no --${a ? bg : fg}`);
+      expect(contrast(a, b), `${theme}: ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
     }
   }
 });
