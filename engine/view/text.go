@@ -16,8 +16,8 @@ import (
 var monthNames = [13]string{"", "pine", "plum", "cherry", "black clover", "orchid", "peony",
 	"red clover", "pampas", "chrysanthemum", "maple", "paulownia", "rain"}
 
-// describe turns a card into words a model can reason about.
-func describe(c hwatu.Card) string {
+// Describe turns a card into words a model, or a person, can reason about.
+func Describe(c hwatu.Card) string {
 	extra := ""
 	switch {
 	case c.Bird:
@@ -42,7 +42,7 @@ func list(cards []hwatu.Card) string {
 	}
 	var b strings.Builder
 	for _, c := range cards {
-		b.WriteString("  - " + describe(c) + "\n")
+		b.WriteString("  - " + Describe(c) + "\n")
 	}
 	return b.String()
 }
@@ -75,7 +75,7 @@ func explain(v game.View, m game.Move) string {
 		return fmt.Sprintf("STOP: end the game now and win with %d points", v.MyScore)
 	case game.Take:
 		t, _ := hwatu.CardByID(m.Target)
-		return "take " + describe(t) + " with the flipped card"
+		return "take " + Describe(t) + " with the flipped card"
 	}
 	c, _ := hwatu.CardByID(m.Card)
 	var matches []string
@@ -85,9 +85,9 @@ func explain(v game.View, m game.Move) string {
 		}
 	}
 	if len(matches) == 0 {
-		return "play " + describe(c) + "; no match, it stays on the table"
+		return "play " + Describe(c) + "; no match, it stays on the table"
 	}
-	return "play " + describe(c) + "; captures " + strings.Join(matches, ", ")
+	return "play " + Describe(c) + "; captures " + strings.Join(matches, ", ")
 }
 
 // Situation describes what a player can see and lists the legal moves.
@@ -105,7 +105,7 @@ func Situation(v game.View, legal []game.Move) string {
 	b.WriteString("Your captured cards:\n" + list(v.MyPile))
 	b.WriteString("Opponent's captured cards:\n" + list(v.TheirPile))
 	if v.Flipped != nil {
-		b.WriteString("\nThe flipped card " + describe(*v.Flipped) + " matches two table cards. Choose one.\n")
+		b.WriteString("\nThe flipped card " + Describe(*v.Flipped) + " matches two table cards. Choose one.\n")
 	}
 	b.WriteString("\nLegal moves:\n")
 	for i, m := range legal {

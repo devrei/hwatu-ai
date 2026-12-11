@@ -81,7 +81,7 @@ func RunTool(name string, args json.RawMessage, v game.View, legal []game.Move) 
 		if err := json.Unmarshal(args, &a); err != nil || a.Month < 1 || a.Month > 12 {
 			return "", fmt.Errorf("month must be a number from 1 to 12")
 		}
-		out = unseenCards(v, a.Month)
+		out = UnseenCards(v, a.Month)
 	case "score_if":
 		var a struct{ Move string }
 		if err := json.Unmarshal(args, &a); err != nil {
@@ -91,7 +91,7 @@ func RunTool(name string, args json.RawMessage, v game.View, legal []game.Move) 
 		if i < 0 {
 			return "", fmt.Errorf("%q is not one of the offered moves", a.Move)
 		}
-		out = scoreIf(v, legal[i])
+		out = ScoreIf(v, legal[i])
 	case "pile_breakdown":
 		var a struct{ Player string }
 		if err := json.Unmarshal(args, &a); err != nil || (a.Player != "me" && a.Player != "opponent") {
@@ -101,7 +101,7 @@ func RunTool(name string, args json.RawMessage, v game.View, legal []game.Move) 
 		if a.Player == "opponent" {
 			pile = v.TheirPile
 		}
-		out = breakdown(pile, v.StopAt)
+		out = Breakdown(pile, v.StopAt)
 	default:
 		return "", fmt.Errorf("there is no tool %q", name)
 	}
@@ -119,14 +119,16 @@ func MoveIndex(id string, n int) int {
 	return -1
 }
 
-type unseen struct {
+// Unseen is where the cards of one month are, as far as a player knows.
+type Unseen struct {
 	Month  int      `json:"month"`
 	Name   string   `json:"name"`
 	Seen   []string `json:"seen"`   // where each seen card is
 	Unseen []string `json:"unseen"` // in the opponent's hand or the draw pile
 }
 
-func unseenCards(v game.View, month int) unseen {
+// UnseenCards answers the unseen_cards tool.
+func UnseenCards(v game.View, month int) Unseen {
 	where := map[string]string{}
 	mark := func(cards []hwatu.Card, place string) {
 		for _, c := range cards {
@@ -140,7 +142,7 @@ func unseenCards(v game.View, month int) unseen {
 	if v.Flipped != nil {
 		mark([]hwatu.Card{*v.Flipped}, "just flipped")
 	}
-	u := unseen{Month: month, Name: monthNames[month], Seen: []string{}, Unseen: []string{}}
+	u := Unseen{Month: month, Name: monthNames[month], Seen: []string{}, Unseen: []string{}}
 	for _, c := range hwatu.Deck() {
 		if c.Month != month {
 			continue
@@ -148,23 +150,24 @@ func unseenCards(v game.View, month int) unseen {
 		if place, ok := where[c.ID]; ok {
 			u.Seen = append(u.Seen, c.ID+" ("+place+")")
 		} else {
-			u.Unseen = append(u.Unseen, describe(c))
+			u.Unseen = append(u.Unseen, Describe(c))
 		}
 	}
 	return u
 }
 
-type preview struct {
+// Preview is what a move captures before the flip, and the score after.
+type Preview struct {
 	Captures   []string `json:"captures"`
 	ScoreNow   int      `json:"score_now"`
 	ScoreAfter int      `json:"score_after"`
 	Note       string   `json:"note"`
 }
 
-// scoreIf previews a move's own capture, by the same rules as game.settle,
+// ScoreIf previews a move's own capture, by the same rules as game.settle,
 // leaving out the flip that follows. Steals and bonuses are left out too.
-func scoreIf(v game.View, m game.Move) preview {
-	p := preview{Captures: []string{}, ScoreNow: v.MyScore, ScoreAfter: v.MyScore}
+func ScoreIf(v game.View, m game.Move) Preview {
+	p := Preview{Captures: []string{}, ScoreNow: v.MyScore, ScoreAfter: v.MyScore}
 	var taken []hwatu.Card
 	switch m.Action {
 	case game.Go:
@@ -199,13 +202,14 @@ func scoreIf(v game.View, m game.Move) preview {
 		}
 	}
 	for _, c := range taken {
-		p.Captures = append(p.Captures, describe(c))
+		p.Captures = append(p.Captures, Describe(c))
 	}
 	p.ScoreAfter = hwatu.ScorePile(append(slices.Clone(v.MyPile), taken...)).Total()
 	return p
 }
 
-type pileScore struct {
+// PileScore is a pile's points by category.
+type PileScore struct {
 	Cards        int            `json:"cards"`
 	Counts       map[string]int `json:"counts"` // cards of each kind
 	Points       map[string]int `json:"points"` // only categories that score
@@ -214,11 +218,11 @@ type pileScore struct {
 	SwingCounted string         `json:"september_animal,omitempty"`
 }
 
-// breakdown scores a pile by category, and how far it is from stopAt, the
+// Breakdown scores a pile by category, and how far it is from stopAt, the
 // score that lets a player stop.
-func breakdown(pile []hwatu.Card, stopAt int) pileScore {
+func Breakdown(pile []hwatu.Card, stopAt int) PileScore {
 	s := hwatu.ScorePile(pile)
-	b := pileScore{Cards: len(pile), Counts: map[string]int{}, Points: map[string]int{}, Total: s.Total(),
+	b := PileScore{Cards: len(pile), Counts: map[string]int{}, Points: map[string]int{}, Total: s.Total(),
 		NeededToStop: max(0, stopAt-s.Total())}
 	for _, c := range pile {
 		b.Counts[c.Kind.String()]++

@@ -46,7 +46,7 @@ func TestToolsAgreeWithTheEngine(t *testing.T) {
 			hidden := g.ViewFor(1 - me).Hand // the opponent's hand: never shown to me
 
 			for month := 1; month <= 12; month++ {
-				u := unseenCards(v, month)
+				u := UnseenCards(v, month)
 				if len(u.Seen)+len(u.Unseen) != 4 {
 					t.Fatalf("month %d: %d seen + %d unseen", month, len(u.Seen), len(u.Unseen))
 				}
@@ -64,7 +64,7 @@ func TestToolsAgreeWithTheEngine(t *testing.T) {
 			}
 
 			for _, m := range legal {
-				p := scoreIf(v, m)
+				p := ScoreIf(v, m)
 				if len(p.Captures) == 0 {
 					continue
 				}
@@ -93,7 +93,7 @@ func TestToolsAgreeWithTheEngine(t *testing.T) {
 				}
 			}
 
-			b := breakdown(v.MyPile, v.StopAt)
+			b := Breakdown(v.MyPile, v.StopAt)
 			if b.Total != v.MyScore {
 				t.Fatalf("breakdown total %d, score %d", b.Total, v.MyScore)
 			}
