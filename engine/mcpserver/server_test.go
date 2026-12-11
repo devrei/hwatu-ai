@@ -7,8 +7,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
 )
 
 // connect starts the server and a client joined by an in-memory pipe: the

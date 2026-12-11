@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"hwatu-ai/game"
+	"github.com/devrei/hwatu-ai/engine/game"
 )
 
 // Every published replay must still replay to the same events and result

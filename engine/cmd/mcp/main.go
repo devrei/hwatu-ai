@@ -20,10 +20,10 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
-	"hwatu-ai/mcpserver"
-	"hwatu-ai/store"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/mcpserver"
+	"github.com/devrei/hwatu-ai/engine/store"
 )
 
 func main() {

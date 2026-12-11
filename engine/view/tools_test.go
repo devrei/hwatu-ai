@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"hwatu-ai/game"
-	"hwatu-ai/hwatu"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
 )
 
 // replayTo rebuilds a game from its seed and the moves played so far. The

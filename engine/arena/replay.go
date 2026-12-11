@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"hwatu-ai/game"
-	"hwatu-ai/hwatu"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
 )
 
 // tape plays back recorded answers in order, one per decision, ignoring the

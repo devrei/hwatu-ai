@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"hwatu-ai/agents"
+	"github.com/devrei/hwatu-ai/engine/agents"
 )
 
 // fake replies with the given texts in order, and records what it was sent.

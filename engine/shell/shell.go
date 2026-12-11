@@ -11,12 +11,12 @@ import (
 	"strconv"
 	"strings"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/bridge"
-	"hwatu-ai/game"
-	"hwatu-ai/hwatu"
-	"hwatu-ai/table"
-	"hwatu-ai/view"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/bridge"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
+	"github.com/devrei/hwatu-ai/engine/table"
+	"github.com/devrei/hwatu-ai/engine/view"
 )
 
 // Shell is one session: at most one game at a time, and the look-ups.

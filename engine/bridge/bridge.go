@@ -9,11 +9,11 @@ import (
 	"fmt"
 	"strings"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
-	"hwatu-ai/hwatu"
-	"hwatu-ai/table"
-	"hwatu-ai/view"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
+	"github.com/devrei/hwatu-ai/engine/table"
+	"github.com/devrei/hwatu-ai/engine/view"
 )
 
 // Card is one card with everything the rules page shows about it.

@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"hwatu-ai/view"
+	"github.com/devrei/hwatu-ai/engine/view"
 )
 
 func TestChatToolsSendsToolsAndReturnsCalls(t *testing.T) {

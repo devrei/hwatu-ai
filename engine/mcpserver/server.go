@@ -19,10 +19,10 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
-	"hwatu-ai/table"
-	"hwatu-ai/view"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/table"
+	"github.com/devrei/hwatu-ai/engine/view"
 )
 
 // Instructions are sent to the client when it connects.

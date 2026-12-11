@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"hwatu-ai/game"
+	"github.com/devrei/hwatu-ai/engine/game"
 )
 
 func TestPromptShowsOnlyVisibleCards(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 
-	"hwatu-ai/spectate"
+	"github.com/devrei/hwatu-ai/engine/spectate"
 )
 
 // SavePredictions replaces a game's predictions with a new set.

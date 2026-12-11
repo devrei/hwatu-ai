@@ -5,7 +5,7 @@ import (
 	"math/rand/v2"
 	"slices"
 
-	"hwatu-ai/hwatu"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
 )
 
 // Phase says what kind of decision the game is waiting for.

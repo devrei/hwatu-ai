@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"strings"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
-	"hwatu-ai/hwatu"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
 )
 
 // Beat is one moment worth a line of commentary.

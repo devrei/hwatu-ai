@@ -19,7 +19,7 @@ The Go code lives in `engine/`; run these from there (`cd engine`).
 
 Every folder is a **package** (`hwatu/`, `game/`, `arena/`…). Files in the same
 folder share everything. Other packages import it by path:
-`import "hwatu-ai/game"`, then use `game.New(...)`.
+`import "github.com/devrei/hwatu-ai/engine/game"`, then use `game.New(...)`.
 
 **Capital letter = exported (public).** `game.New` can be used from other
 packages; `game.fourOfAMonth` cannot. There are no `export` or `private` keywords.

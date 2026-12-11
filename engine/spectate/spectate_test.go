@@ -5,8 +5,8 @@ import (
 	"math"
 	"testing"
 
-	"hwatu-ai/agents"
-	"hwatu-ai/commentary"
+	"github.com/devrei/hwatu-ai/engine/agents"
+	"github.com/devrei/hwatu-ai/engine/commentary"
 )
 
 type fake struct{ replies []string }

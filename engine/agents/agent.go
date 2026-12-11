@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
-	"hwatu-ai/view"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/view"
 )
 
 // Stats counts how an agent behaved, for the evaluators.

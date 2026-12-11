@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"hwatu-ai/agents"
-	"hwatu-ai/arena"
+	"github.com/devrei/hwatu-ai/engine/agents"
+	"github.com/devrei/hwatu-ai/engine/arena"
 )
 
 // Verdict is the judge's ruling on one line.

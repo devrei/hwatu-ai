@@ -4,8 +4,8 @@ package arena
 import (
 	"math/rand/v2"
 
-	"hwatu-ai/game"
-	"hwatu-ai/hwatu"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
 )
 
 // Player is anything that can choose a move: a simple bot or an AI agent.

@@ -6,11 +6,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/commentary"
-	"hwatu-ai/game"
-	"hwatu-ai/lobby"
-	"hwatu-ai/spectate"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/commentary"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/lobby"
+	"github.com/devrei/hwatu-ai/engine/spectate"
 )
 
 // Replay is one saved game with everything needed to show it and to check it:

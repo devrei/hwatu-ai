@@ -16,10 +16,10 @@ import (
 	"slices"
 	"strings"
 
-	"hwatu-ai/agents"
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
-	"hwatu-ai/store"
+	"github.com/devrei/hwatu-ai/engine/agents"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/store"
 )
 
 // agentConfig is shared by every AI player in one run.

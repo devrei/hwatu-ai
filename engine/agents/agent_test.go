@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
-	"hwatu-ai/lobby"
-	"hwatu-ai/view"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/lobby"
+	"github.com/devrei/hwatu-ai/engine/view"
 )
 
 // fakeOllama answers with the given replies in order, one per request.

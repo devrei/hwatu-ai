@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"hwatu-ai/lobby"
+	"github.com/devrei/hwatu-ai/engine/lobby"
 )
 
 const lobbyIntro = `A Go-Stop (Matgo) match is about to start in the Hwatu Arena.

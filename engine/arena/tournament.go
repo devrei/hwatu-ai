@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"slices"
 
-	"hwatu-ai/game"
+	"github.com/devrei/hwatu-ai/engine/game"
 )
 
 // Stats is one player's tournament record.

@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 
-	"hwatu-ai/commentary"
+	"github.com/devrei/hwatu-ai/engine/commentary"
 )
 
 // SaveCommentary stores one commentator's run over a game, every line

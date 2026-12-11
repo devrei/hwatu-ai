@@ -1,4 +1,4 @@
-module hwatu-ai
+module github.com/devrei/hwatu-ai/engine
 
 go 1.26.0
 

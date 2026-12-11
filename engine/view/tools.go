@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"slices"
 
-	"hwatu-ai/game"
-	"hwatu-ai/hwatu"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
 )
 
 // Tool describes one function a model may call. Parameters is a JSON

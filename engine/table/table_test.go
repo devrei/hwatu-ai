@@ -4,8 +4,8 @@ import (
 	"math/rand/v2"
 	"testing"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
 )
 
 // TestGamesRunToTheEnd plays whole games from both seats with random moves,

@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"strings"
 
-	"hwatu-ai/game"
-	"hwatu-ai/hwatu"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
 )
 
 var monthNames = [13]string{"", "pine", "plum", "cherry", "black clover", "orchid", "peony",

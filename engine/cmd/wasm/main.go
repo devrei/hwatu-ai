@@ -26,8 +26,8 @@ import (
 	"errors"
 	"syscall/js"
 
-	"hwatu-ai/bridge"
-	"hwatu-ai/shell"
+	"github.com/devrei/hwatu-ai/engine/bridge"
+	"github.com/devrei/hwatu-ai/engine/shell"
 )
 
 var (

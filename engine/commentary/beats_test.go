@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
 )
 
 // recorded loads the first real replay in the repo, so the test uses a game

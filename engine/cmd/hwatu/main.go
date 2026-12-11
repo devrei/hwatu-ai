@@ -13,7 +13,7 @@ import (
 	"os"
 	"strings"
 
-	"hwatu-ai/shell"
+	"github.com/devrei/hwatu-ai/engine/shell"
 )
 
 func main() {
