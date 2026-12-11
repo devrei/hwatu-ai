@@ -70,10 +70,27 @@ export type Game = {
   end(): void;
 };
 
+/** What one typed command printed, and the moves the player may make next. */
+export type ShellReply = {
+  text: string;
+  moves: { id: string; label: string }[];
+  error?: boolean;
+  /** The player typed quit. */
+  quit?: boolean;
+};
+
+/** A terminal session: the same commands as `go run ./cmd/hwatu`. */
+export type Shell = {
+  run(line: string): ShellReply;
+  /** Lets the engine forget the session. */
+  end(): void;
+};
+
 export type Engine = {
   deck(): DeckCard[];
   score(ids: string[]): Points;
   newGame(seed: number, goFirst: boolean): Game;
+  newShell(): Shell;
 };
 
 type Raw = {
@@ -82,6 +99,9 @@ type Raw = {
   newGame(seed: number, goFirst: boolean): string;
   play(game: number, id: string): string;
   endGame(game: number): string;
+  newShell(): string;
+  shell(shell: number, line: string): string;
+  endShell(shell: number): string;
 };
 
 declare global {
@@ -109,6 +129,13 @@ function wrap(raw: Raw): Engine {
         start: state,
         play: (id) => parse(raw.play(game, id)),
         end: () => void raw.endGame(game),
+      };
+    },
+    newShell: () => {
+      const { shell } = parse<{ shell: number }>(raw.newShell());
+      return {
+        run: (line) => parse(raw.shell(shell, line)),
+        end: () => void raw.endShell(shell),
       };
     },
   };

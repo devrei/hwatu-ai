@@ -10,6 +10,9 @@
 //	hwatu.play(n, "m2")           make a move in game n; the bot answers
 //	hwatu.tool(n, name, argsJSON) unseen_cards, score_if or pile_breakdown
 //	hwatu.endGame(n)              forget game n
+//	hwatu.newShell()              start a terminal session: {"shell": n}
+//	hwatu.shell(n, line)          run one typed command: {"text", "moves", ...}
+//	hwatu.endShell(n)             forget session n
 //
 // A page may run several games at once (a demo and a practice game), so
 // each has a number.
@@ -24,11 +27,13 @@ import (
 	"syscall/js"
 
 	"hwatu-ai/bridge"
+	"hwatu-ai/shell"
 )
 
 var (
-	games = map[int]*bridge.Game{}
-	next  = 1
+	games  = map[int]*bridge.Game{}
+	shells = map[int]*shell.Shell{}
+	next   = 1 // shared by games and shells; a number names one of them only
 )
 
 func game(v js.Value) (*bridge.Game, error) {
@@ -52,7 +57,10 @@ func reply(v any, err error) any {
 	return string(b)
 }
 
-var errNoGame = errors.New("no such game: call newGame first")
+var (
+	errNoGame  = errors.New("no such game: call newGame first")
+	errNoShell = errors.New("no such session: call newShell first")
+)
 
 func main() {
 	api := map[string]any{
@@ -87,6 +95,23 @@ func main() {
 		}),
 		"endGame": js.FuncOf(func(_ js.Value, args []js.Value) any {
 			delete(games, args[0].Int())
+			return reply(true, nil)
+		}),
+		"newShell": js.FuncOf(func(js.Value, []js.Value) any {
+			id := next
+			next++
+			shells[id] = shell.New()
+			return reply(map[string]int{"shell": id}, nil)
+		}),
+		"shell": js.FuncOf(func(_ js.Value, args []js.Value) any {
+			s, ok := shells[args[0].Int()]
+			if !ok {
+				return reply(nil, errNoShell)
+			}
+			return reply(s.Run(args[1].String()), nil)
+		}),
+		"endShell": js.FuncOf(func(_ js.Value, args []js.Value) any {
+			delete(shells, args[0].Int())
 			return reply(true, nil)
 		}),
 	}
