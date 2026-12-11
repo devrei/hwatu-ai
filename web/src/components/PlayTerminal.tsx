@@ -58,7 +58,7 @@ export function PlayTerminal() {
       close();
       return;
     }
-    setEntries((es) => [...es, { command: echo ? command : undefined, reply }]);
+    setEntries((es) => [...es, echo ? { command, reply } : { reply }]);
     if (reply.view) setLast(reply);
   }
 
@@ -196,7 +196,7 @@ export function PlayTerminal() {
  * named underneath in the page's language, so playing teaches the names.
  * Go and stop have no cards and keep their words.
  */
-function MoveCards({ move, view }: { move: ShellReply["moves"][number]; view?: Seen }) {
+function MoveCards({ move, view }: { move: ShellReply["moves"][number]; view: Seen | undefined }) {
   const locale = useLocale();
   const { action, card, target } = move.move;
   let played: string | undefined;

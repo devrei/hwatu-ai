@@ -13,7 +13,7 @@ import panel from "./Panel.module.css";
  * and Korean: a Korean page shows Korean first, every other page English,
  * and the other language can be shown under it.
  */
-export function CommentaryPanel(props: { lines: CommentaryLine[]; commentator: string; judge?: string }) {
+export function CommentaryPanel(props: { lines: CommentaryLine[]; commentator: string; judge?: string | undefined }) {
   const { lines, commentator, judge } = props;
   const t = useTranslations("commentary");
   const locale = useLocale();
