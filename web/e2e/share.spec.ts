@@ -36,17 +36,32 @@ test.describe("sharing a move", () => {
     await expect(page.getByRole("button", { name: "Share move 5" })).toBeVisible();
   });
 
+  // Each test waits for what the reader would see, never for time: a button's
+  // name ("Share move 2") exists only once the page is live and at that move.
   test("on a desktop the button copies a link to this move", async ({ page, context, isMobile }) => {
     test.skip(isMobile, "phones open their own share sheet");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.goto(`/en/replays/${REPLAY}/`);
-    await expect(page.getByRole("button", { name: "Share this game" })).toBeVisible();
-    await page.keyboard.press("ArrowRight");
-    await page.keyboard.press("ArrowRight");
+    await page.goto(`/en/replays/${REPLAY}/?move=2`);
     await page.getByRole("button", { name: "Share move 2" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Link copied" })).toBeVisible();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(new URL(copied).pathname + new URL(copied).search).toBe(`${BASE}/en/replays/${REPLAY}/?move=2`);
+  });
+
+  test("on a desktop the arrow keys step the replay, one move a press", async ({ page, isMobile }) => {
+    test.skip(isMobile, "phones have no arrow keys");
+    await page.goto(`/en/replays/${REPLAY}/`);
+    // The keys work once the page is interactive, which can take a moment on a
+    // slow machine: press until the first one moves the replay, never past it.
+    const position = page.getByText(/^Move \d+ of \d+$/);
+    await expect(async () => {
+      if (/^Move 0 /.test((await position.textContent()) ?? "")) await page.keyboard.press("ArrowRight");
+      await expect(position).toHaveText(/^Move 1 of/, { timeout: 1000 });
+    }).toPass();
+    await page.keyboard.press("ArrowRight");
+    await expect(position).toHaveText(/^Move 2 of/);
+    await page.keyboard.press("ArrowLeft");
+    await expect(position).toHaveText(/^Move 1 of/);
   });
 
   test("on a phone the button opens the share sheet with the move's link", async ({ page, isMobile }) => {
