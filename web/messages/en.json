@@ -837,6 +837,22 @@
     "input": "Command",
     "run": "Run",
     "loading": "Starting the engine…",
-    "failed": "The engine could not start. Close this and try again."
+    "failed": "The engine could not start. Close this and try again.",
+    "show": "Show",
+    "cards": "Cards",
+    "text": "Text",
+    "bot": "The bot",
+    "botHand": "{n} cards in hand",
+    "botPile": "The bot's pile",
+    "points": "{n} points",
+    "gos": "Go ×{n}",
+    "table": "Table",
+    "drawLeft": "{n} left to draw",
+    "flipped": "Flipped",
+    "chooseTarget": "Two table cards match: tap the one to take.",
+    "chooseFlip": "The flipped card matches two: tap the one to take.",
+    "you": "You",
+    "hand": "Your hand",
+    "yourPile": "Your pile"
   }
 }

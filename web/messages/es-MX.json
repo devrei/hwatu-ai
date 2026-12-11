@@ -837,6 +837,22 @@
     "input": "Comando",
     "run": "Ejecutar",
     "loading": "Iniciando el motor…",
-    "failed": "No se pudo iniciar el motor. Cierra esto e inténtalo de nuevo."
+    "failed": "No se pudo iniciar el motor. Cierra esto e inténtalo de nuevo.",
+    "show": "Mostrar",
+    "cards": "Cartas",
+    "text": "Texto",
+    "bot": "El bot",
+    "botHand": "{n} cartas en la mano",
+    "botPile": "Las cartas del bot",
+    "points": "{n} puntos",
+    "gos": "Go ×{n}",
+    "table": "Mesa",
+    "drawLeft": "quedan {n} por robar",
+    "flipped": "Volteada",
+    "chooseTarget": "Dos cartas de la mesa coinciden: toca la que te llevas.",
+    "chooseFlip": "La carta volteada coincide con dos: toca la que te llevas.",
+    "you": "Tú",
+    "hand": "Tu mano",
+    "yourPile": "Tus cartas"
   }
 }

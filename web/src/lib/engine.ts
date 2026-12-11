@@ -73,7 +73,10 @@ export type Game = {
 /** What one typed command printed, and the moves the player may make next. */
 export type ShellReply = {
   text: string;
-  moves: { id: string; label: string }[];
+  moves: { id: string; label: string; move: Move }[];
+  /** What the player sees, for drawing the cards; missing before the first deal. */
+  view?: Seen;
+  over?: boolean;
   error?: boolean;
   /** The player typed quit. */
   quit?: boolean;
