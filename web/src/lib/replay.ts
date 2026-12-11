@@ -1,94 +1,30 @@
-// The shape of a replay file written by `go run ./cmd/replay` (format hwatu-replay/1).
-// Field names follow the Go structs' JSON tags.
+// A replay file written by `go run ./cmd/replay` (format hwatu-replay/1), and
+// what the pages work out from one. The types themselves are generated from
+// the Go structs (engine.gen.ts), so they cannot drift from what Go writes.
 
 import { at } from "./at";
+import type { CommentaryLine, Frame, Prediction, Replay, Seat } from "./engine.gen";
 
-/** A player: 0 moved first. */
-export type Seat = 0 | 1;
+export type {
+  Action,
+  Attempt,
+  Commentary,
+  CommentaryLine,
+  Decision,
+  EventKind,
+  Frame,
+  GameEvent,
+  LobbyChoice,
+  Move,
+  Prediction,
+  Replay,
+  Result,
+  Seat,
+  ToolCall,
+} from "./engine.gen";
 
 /** The other player. */
 export const other = (seat: Seat): Seat => (seat === 0 ? 1 : 0);
-
-/** game.Action in the engine. */
-export type Action = "play" | "take" | "go" | "stop";
-
-export type Move = { action: Action; card?: string; target?: string };
-
-// A function call the model made during one attempt; result is the engine's
-// answer as JSON text (play_move, the move itself, has none).
-export type ToolCall = { name: string; args: Record<string, unknown>; result?: string };
-
-export type Attempt = { reply: string; problem?: string; ms: number; tools?: ToolCall[] };
-
-export type Decision = {
-  seat: Seat;
-  eventSeq: number;
-  options: Move[];
-  chosen: Move;
-  legal: boolean;
-  why?: { model: string; reason: string; attempts: Attempt[] };
-};
-
-/** game.EventKind in the engine. */
-export type EventKind =
-  | "play"
-  | "flip"
-  | "capture"
-  | "jjok"
-  | "ppeok"
-  | "ttadak"
-  | "ppeok_taken"
-  | "sseul"
-  | "steal"
-  | "go"
-  | "stop"
-  | "nagari";
-
-export type GameEvent = { turn: number; player: Seat; kind: EventKind; cards?: string[]; score?: number };
-
-export type Frame = {
-  eventSeq: number;
-  turn: number;
-  hands: [string[], string[]];
-  table: string[];
-  piles: [string[], string[]];
-  drawCount: number;
-  scores: [number, number];
-  gos: [number, number];
-  flipped?: string;
-};
-
-export type LobbyChoice = { name: string; asked: string; given: string; reason: string; attempts: number; drafted: boolean };
-
-export type CommentaryLine = {
-  beat: string;
-  en: string;
-  ko: string;
-  eventSeq: number;
-  facts: string[];
-  status: "ok" | "rewritten" | "dropped";
-  problems?: string[];
-};
-
-export type Prediction = { spectator: string; eventSeq: number; winner: string; confidence: number; reason: string };
-
-/** winner is -1 after a nagari, when nobody won. */
-export type Result = { winner: Seat | -1; points: number; base: number; gos: number; piBak: boolean; gwangBak: boolean; goBak: boolean };
-
-export type Replay = {
-  format: string;
-  gameId: number;
-  recorded: string;
-  seats: [string, string];
-  result: Result;
-  illegal: [number, number];
-  lobby?: LobbyChoice[];
-  events: GameEvent[];
-  decisions: Decision[];
-  frames: Frame[];
-  commentary?: { commentator: string; model: string; judgeModel?: string; lines: CommentaryLine[] };
-  predictions?: Prediction[];
-};
 
 /** "gogo (v2, gpt-oss:20b)" → "gogo". */
 export function shortName(seat: string): string {

@@ -7,59 +7,9 @@
 // functions take and return JSON text; this file wraps them in typed calls.
 
 import { withBase } from "./base";
-import type { CardKind } from "./cards";
-import type { GameEvent, Move, Result } from "./replay";
+import type { DeckCard, GameState, Points, ShellReply } from "./engine.gen";
 
-export type DeckCard = {
-  id: string;
-  month: number;
-  monthName: string;
-  kind: CardKind;
-  set?: "red poem" | "blue" | "grass";
-  bird?: boolean;
-  rain?: boolean;
-  swing?: boolean;
-};
-
-export type Points = {
-  brights: number;
-  animals: number;
-  ribbons: number;
-  junk: number;
-  godori: number;
-  redPoem: number;
-  blue: number;
-  grass: number;
-  swingAsJunk: boolean;
-  total: number;
-};
-
-export type LegalMove = { id: string; move: Move; text: string };
-
-export type Seen = {
-  hand: string[];
-  table: string[];
-  myPile: string[];
-  theirPile: string[];
-  theirHandCount: number;
-  drawCount: number;
-  myScore: number;
-  theirScore: number;
-  myGos: number;
-  theirGos: number;
-  flipped?: string;
-};
-
-export type GameState = {
-  seed: number;
-  seat: number;
-  view: Seen;
-  moves: LegalMove[];
-  events: GameEvent[];
-  over: boolean;
-  winner?: string;
-  result?: Result;
-};
+export type { DeckCard, GameState, LegalMove, Points, Seen, ShellMove, ShellReply } from "./engine.gen";
 
 /** One game against the greedy bot. A page may hold several at once. */
 export type Game = {
@@ -68,18 +18,6 @@ export type Game = {
   play(moveId: string): GameState;
   /** Lets the engine forget the game. */
   end(): void;
-};
-
-/** What one typed command printed, and the moves the player may make next. */
-export type ShellReply = {
-  text: string;
-  moves: { id: string; label: string; move: Move }[];
-  /** What the player sees, for drawing the cards; missing before the first deal. */
-  view?: Seen;
-  over?: boolean;
-  error?: boolean;
-  /** The player typed quit. */
-  quit?: boolean;
 };
 
 /** A terminal session: the same commands as `go run ./cmd/hwatu`. */
