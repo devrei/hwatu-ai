@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeAll, describe, expect, test } from "vitest";
 
+import { cardName } from "@/lib/cards";
 import { startEngine } from "@/test/engine";
 import { renderIn } from "@/test/render";
 
@@ -44,6 +45,39 @@ describe("PlayTerminal", () => {
 
     type("quit");
     expect(dialog.open).toBe(false);
+  });
+
+  test("draws the game as cards that play when tapped, never showing the bot's hand", async () => {
+    renderIn(<PlayTerminal />);
+    fireEvent.click(screen.getByRole("button", { name: "Play a game" }));
+    const log = screen.getByRole("log", { hidden: true });
+    await waitFor(() => expect(log.textContent).toMatch(/New game/));
+    type("new 421362599"); // the hand holds both plums the table lacks; two plum junk lie on the table
+
+    const name = (id: string) => cardName(id, "en");
+    const hand = within(screen.getByRole("group", { name: "Your hand", hidden: true }));
+    expect(hand.getAllByRole("img", { hidden: true })).toHaveLength(10);
+    const tableZone = within(screen.getByRole("region", { name: "Table", hidden: true }));
+
+    // The plum ribbon matches two table cards: pick it, then the card to take.
+    fireEvent.click(hand.getByRole("button", { name: name("02-ribbon"), hidden: true }));
+    expect(screen.getByText(/Two table cards match/)).toBeTruthy();
+    // The two plum junk cards share a name (they are the same card); 02-junk-1 lies second.
+    fireEvent.click(tableZone.getAllByRole("button", { name: name("02-junk-1"), hidden: true })[1]);
+    expect(log.textContent).toContain("hwatu> m2");
+    expect(log.textContent).toContain("you: capture 02-ribbon, 02-junk-1");
+
+    // The flip, the cherry bright, matches both cherry junk: tap one to take.
+    expect(screen.getByText(/The flipped card matches two/)).toBeTruthy();
+    fireEvent.click(tableZone.getAllByRole("button", { name: name("03-junk-1"), hidden: true })[0]);
+    expect(log.textContent).toContain("you: capture 03-bright, 03-junk-1");
+
+    // Only the player's own cards and the open ones are drawn; the bot's hand is backs.
+    const bot = within(screen.getByRole("region", { name: "The bot", hidden: true }));
+    expect(bot.getByText("9 cards in hand")).toBeTruthy();
+    const drawn = screen.getAllByRole("img", { hidden: true }).map((img) => img.getAttribute("alt"));
+    const open = [...log.textContent!.matchAll(/\b\d\d-[a-z-]+\d?\b/g)].map((m) => name(m[0]));
+    for (const alt of drawn) expect(open).toContain(alt);
   });
 
   test("speaks Korean around the engine's English", () => {

@@ -54,7 +54,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  max-width: 64rem;
+  max-width: 96rem;
   margin: 0 auto;
   padding: var(--space-4) var(--space-6) max(var(--space-4), env(safe-area-inset-bottom));
 }
@@ -106,8 +106,21 @@
   opacity: 0.4;
 }
 
-.log {
+/* Cards and text side by side; each scrolls on its own. */
+.body {
   flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.cards {
+  overflow-y: auto;
+  padding: var(--space-4) 0;
+}
+
+.log {
   overflow-y: auto;
   padding: var(--space-4) 0;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -196,7 +209,56 @@
   font-size: max(16px, var(--text-sm)); /* under 16px, iPhones zoom the page on focus */
 }
 
+/* Only a narrow screen needs to choose between cards and text. */
+.switch {
+  display: none;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  align-self: flex-start;
+}
+
+.switch button {
+  min-height: 2.25rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 60rem) {
+  .switch {
+    display: flex;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .body[data-pane="cards"] .log,
+  .body[data-pane="text"] .cards {
+    display: none;
+  }
+}
+
 @media (max-width: 40rem) {
+  .note {
+    display: none;
+  }
+
   .fab {
     right: max(var(--space-4), env(safe-area-inset-right));
     bottom: max(var(--space-4), env(safe-area-inset-bottom));

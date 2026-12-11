@@ -6,12 +6,15 @@ import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 
 import { loadEngine, type Shell, type ShellReply } from "@/lib/engine";
 
 import styles from "./PlayTerminal.module.css";
+import { TerminalTable } from "./TerminalTable";
 
 type Entry = { command?: string; reply: ShellReply };
 
 /**
  * A button in the corner that opens a full-screen terminal: a game against
- * the greedy bot, run by the same Go commands as `go run ./cmd/hwatu`.
+ * the greedy bot, run by the same Go commands as `go run ./cmd/hwatu`, with
+ * the cards drawn beside the text. Wide screens show both; a phone switches
+ * between them.
  * The engine prints English, as the command-line program does; the frame
  * around it follows the page's language. The game carries on while the
  * terminal is closed.
@@ -25,7 +28,9 @@ export function PlayTerminal() {
   const history = useRef<string[]>([]);
   const back = useRef(0); // how far back in history the arrow keys are
   const [entries, setEntries] = useState<Entry[]>([]);
-  const [moves, setMoves] = useState<ShellReply["moves"]>([]);
+  const [last, setLast] = useState<ShellReply | null>(null); // the latest reply that knew the game
+  const [pane, setPane] = useState<"cards" | "text">("cards");
+  const moves = last?.moves ?? [];
   const [line, setLine] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "failed">("idle");
 
@@ -51,7 +56,7 @@ export function PlayTerminal() {
       return;
     }
     setEntries((es) => [...es, { command: echo ? command : undefined, reply }]);
-    setMoves(reply.moves);
+    if (reply.view) setLast(reply);
   }
 
   function open() {
@@ -113,20 +118,35 @@ export function PlayTerminal() {
             </button>
           </header>
 
-          <div ref={log} className={styles.log} role="log">
-            {status === "loading" && <p className={styles.status}>{t("loading")}</p>}
-            {status === "failed" && <p className={styles.status}>{t("failed")}</p>}
-            {entries.map((e, i) => (
-              <div key={i} className={styles.entry}>
-                {e.command && (
-                  <p className={styles.echo}>
-                    <span aria-hidden="true">hwatu&gt; </span>
-                    {e.command}
-                  </p>
-                )}
-                <pre className={e.reply.error ? styles.error : styles.out}>{e.reply.text}</pre>
-              </div>
+          <div className={styles.switch} role="group" aria-label={t("show")}>
+            {(["cards", "text"] as const).map((p) => (
+              <button key={p} type="button" aria-pressed={pane === p} onClick={() => setPane(p)}>
+                {t(p)}
+              </button>
             ))}
+          </div>
+
+          <div className={styles.body} data-pane={pane}>
+            <div className={styles.cards}>
+              {last?.view && (
+                <TerminalTable view={last.view} moves={moves} over={!!last.over} onMove={(id) => run(id)} />
+              )}
+            </div>
+            <div ref={log} className={styles.log} role="log">
+              {status === "loading" && <p className={styles.status}>{t("loading")}</p>}
+              {status === "failed" && <p className={styles.status}>{t("failed")}</p>}
+              {entries.map((e, i) => (
+                <div key={i} className={styles.entry}>
+                  {e.command && (
+                    <p className={styles.echo}>
+                      <span aria-hidden="true">hwatu&gt; </span>
+                      {e.command}
+                    </p>
+                  )}
+                  <pre className={e.reply.error ? styles.error : styles.out}>{e.reply.text}</pre>
+                </div>
+              ))}
+            </div>
           </div>
 
           {moves.length > 0 && (
