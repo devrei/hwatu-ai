@@ -10,8 +10,15 @@ const BASE = process.env.BASE_PATH ?? "";
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
-  reporter: "list",
-  use: { baseURL: `http://localhost:${PORT}` },
+  // In CI an HTML report too, with a trace and a screenshot of each failure,
+  // which the Tests workflow keeps for 30 days (anyone can see it: the repo
+  // is public, so tests must never use secrets).
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
+  },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "phone", use: { ...devices["Pixel 7"] } },

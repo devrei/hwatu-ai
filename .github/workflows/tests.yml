@@ -32,3 +32,11 @@ jobs:
         working-directory: web
         env:
           BASE_PATH: /${{ github.event.repository.name }}
+      # A failed browser test leaves a report: open its index.html to step
+      # through the trace. Public, like everything in this repo.
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: web/playwright-report/
+          retention-days: 30
