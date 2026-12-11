@@ -175,7 +175,8 @@ func (g *Game) Tool(name string, args json.RawMessage) (json.RawMessage, error) 
 func (g *Game) state() State {
 	v, legal := g.t.Turn()
 	all := g.t.Events()
-	st := State{Seed: g.t.Seed, Seat: g.t.Seat(), View: SeenOf(v), Moves: []Move{}, Events: all[g.seen:]}
+	st := State{Seed: g.t.Seed, Seat: g.t.Seat(), View: SeenOf(v), Moves: []Move{},
+		Events: append([]game.Event{}, all[g.seen:]...)} // [] rather than null when nothing happened
 	g.seen = len(all)
 	for i, m := range legal {
 		st.Moves = append(st.Moves, Move{ID: view.MoveID(i), Move: m, Text: view.MoveText(v, m)})
