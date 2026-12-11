@@ -62,7 +62,7 @@ const (
 // Event is one entry in the game log.
 type Event struct {
 	Turn   int       `json:"turn"`
-	Player int       `json:"player"`
+	Player int       `json:"player" ts:"Seat"`
 	Kind   EventKind `json:"kind"`
 	Cards  []string  `json:"cards,omitempty"`
 	Score  int       `json:"score,omitempty"`
@@ -70,9 +70,9 @@ type Event struct {
 
 // Result describes how the game ended.
 type Result struct {
-	Winner   int  `json:"winner"` // -1 for nagari
-	Points   int  `json:"points"` // what the loser pays
-	Base     int  `json:"base"`   // pile score before go bonuses and multipliers
+	Winner   int  `json:"winner" ts:"Seat | -1"` // -1 for nagari
+	Points   int  `json:"points"`                // what the loser pays
+	Base     int  `json:"base"`                  // pile score before go bonuses and multipliers
 	Gos      int  `json:"gos"`
 	PiBak    bool `json:"piBak"`
 	GwangBak bool `json:"gwangBak"`

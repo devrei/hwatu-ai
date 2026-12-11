@@ -57,8 +57,8 @@ func sameJSON(a, b any) bool {
 // Frame is the whole board at one moment of a replay, for viewers. It shows
 // both hands: a replay is watched after the game, so nothing is hidden.
 type Frame struct {
-	EventSeq  int         `json:"eventSeq"` // events that have happened so far
-	Turn      int         `json:"turn"`     // whose decision is next (0 or 1)
+	EventSeq  int         `json:"eventSeq"`       // events that have happened so far
+	Turn      int         `json:"turn" ts:"Seat"` // whose decision is next (0 or 1)
 	Hands     [2][]string `json:"hands"`
 	Table     []string    `json:"table"`
 	Piles     [2][]string `json:"piles"`

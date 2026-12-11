@@ -29,7 +29,7 @@ type Replay struct {
 	Lobby      []lobby.Choice   `json:"lobby,omitempty"`
 	Events     []game.Event     `json:"events"`
 	Decisions  []arena.Decision `json:"decisions"`
-	Frames     []arena.Frame    `json:"frames,omitempty"` // the board before the first move and after each one
+	Frames     []arena.Frame    `json:"frames"` // the board before the first move and after each one; cmd/replay adds them
 
 	Commentary  *commentary.Commentary `json:"commentary,omitempty"` // the newest run, if any
 	Predictions []spectate.Prediction  `json:"predictions,omitempty"`

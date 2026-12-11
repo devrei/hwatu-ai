@@ -21,8 +21,8 @@ type Card struct {
 	ID        string `json:"id"`
 	Month     int    `json:"month"`
 	MonthName string `json:"monthName"`
-	Kind      string `json:"kind"`
-	Set       string `json:"set,omitempty"` // red poem, blue or grass, for ribbons
+	Kind      string `json:"kind" ts:"CardKind"`
+	Set       string `json:"set,omitempty" ts:"RibbonSet"` // red poem, blue or grass, for ribbons
 	Bird      bool   `json:"bird,omitempty"`
 	Rain      bool   `json:"rain,omitempty"`
 	Swing     bool   `json:"swing,omitempty"`
@@ -125,7 +125,7 @@ func SeenOf(v game.View) Seen {
 // may do, and everything that happened since their last move.
 type State struct {
 	Seed   uint64       `json:"seed"`
-	Seat   int          `json:"seat"`
+	Seat   int          `json:"seat" ts:"Seat"`
 	View   Seen         `json:"view"`
 	Moves  []Move       `json:"moves"`
 	Events []game.Event `json:"events"` // since the last call, the bot's moves included

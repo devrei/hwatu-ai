@@ -34,7 +34,7 @@ type Record struct {
 
 // Decision is one move a player chose, as the arena saw it.
 type Decision struct {
-	Seat     int          `json:"seat"`
+	Seat     int          `json:"seat" ts:"Seat"`
 	EventSeq int          `json:"eventSeq"` // index of the first event this move caused
 	Options  []game.Move  `json:"options"`  // the legal moves offered
 	Chosen   game.Move    `json:"chosen"`   // what the player answered, legal or not
@@ -61,9 +61,9 @@ type Attempt struct {
 // and what it was told. Saved so a replay shows how the decision was reached.
 type ToolUse struct {
 	Name   string          `json:"name"`
-	Args   json.RawMessage `json:"args"`
-	Result string          `json:"result,omitempty"` // the JSON the tool returned
-	Error  string          `json:"error,omitempty"`  // or why the call was refused
+	Args   json.RawMessage `json:"args" ts:"Record<string, unknown>"` // always an object of arguments
+	Result string          `json:"result,omitempty"`                  // the JSON the tool returned
+	Error  string          `json:"error,omitempty"`                   // or why the call was refused
 }
 
 // Explainer is a Player that can describe its last decision. The arena asks
