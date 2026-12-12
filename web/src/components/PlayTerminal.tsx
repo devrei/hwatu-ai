@@ -12,6 +12,7 @@ import styles from "./PlayTerminal.module.css";
 import { TerminalTable } from "./TerminalTable";
 
 type Entry = { command?: string; reply: ShellReply };
+const MAX_COMMAND_LENGTH = 256;
 
 /**
  * A button in the corner that opens a full-screen terminal: a game against
@@ -83,6 +84,7 @@ export function PlayTerminal() {
   function submit(e: FormEvent) {
     e.preventDefault();
     const command = line.trim();
+    if (command.length > MAX_COMMAND_LENGTH) return;
     setLine("");
     back.current = 0;
     if (!command) return;
@@ -172,7 +174,8 @@ export function PlayTerminal() {
               id="terminal-input"
               className={styles.input}
               value={line}
-              onChange={(e) => setLine(e.target.value)}
+              maxLength={MAX_COMMAND_LENGTH}
+              onChange={(e) => setLine(e.target.value.slice(0, MAX_COMMAND_LENGTH))}
               onKeyDown={recall}
               disabled={status !== "ready"}
               aria-label={t("input")}

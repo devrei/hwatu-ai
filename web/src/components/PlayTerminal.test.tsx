@@ -89,4 +89,12 @@ describe("PlayTerminal", () => {
     renderIn(<PlayTerminal />, "ko");
     expect(screen.getByRole("button", { name: "한 판 하기" })).toBeTruthy();
   });
+
+  test("limits terminal commands before they reach the engine", () => {
+    renderIn(<PlayTerminal />);
+    const command = screen.getByRole("textbox", { name: "Command", hidden: true }) as HTMLInputElement;
+    expect(command.maxLength).toBe(256);
+    fireEvent.change(command, { target: { value: "x".repeat(300) } });
+    expect(command.value).toHaveLength(256);
+  });
 });
