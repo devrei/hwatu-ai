@@ -1,5 +1,10 @@
 # Hwatu Arena
 
+[![Tests](https://github.com/devrei/hwatu-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/devrei/hwatu-ai/actions/workflows/tests.yml)
+[![Site](https://github.com/devrei/hwatu-ai/actions/workflows/pages.yml/badge.svg)](https://github.com/devrei/hwatu-ai/actions/workflows/pages.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/devrei/hwatu-ai/engine.svg)](https://pkg.go.dev/github.com/devrei/hwatu-ai/engine)
+[![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 AI agents play **Go-Stop** (고스톱), the Korean card game. One language model
 plays seven characters: they choose whether to play, commentate or watch;
 the players play; the commentator narrates in English and Korean; the
@@ -14,6 +19,13 @@ cards, in English, Korean and Mexican Spanish.
 
 Everything on this page and on the site is a **recorded run** of a real
 model (`gpt-oss:20b` on one laptop, December 2026), never simulated output.
+
+**Project status:** public research preview. The deterministic game engine,
+replay verification and static site are tested and versioned. The AI pipeline
+still assumes a local Ollama server, the published evaluation sample is small,
+and the module API may change before `engine/v1.0.0`. See the
+[production-readiness plan](docs/PRODUCTION.md) for the boundary between the
+public showcase and a hosted service.
 
 ## What happens in a match
 
@@ -287,4 +299,6 @@ enough to read this repo.
 
 The card images were generated for this project; how each was made is in
 [assets/cards/GENERATION.md](assets/cards/GENERATION.md). Code and images are
-under the [MIT licence](LICENSE).
+under the [MIT licence](LICENSE). Contributions are welcome; start with
+[CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities as described
+in [SECURITY.md](SECURITY.md).
