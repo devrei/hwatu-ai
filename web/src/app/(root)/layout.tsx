@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
+import { routing } from "@/i18n/routing";
 import { withBase } from "@/lib/base";
-import { ICONS, SITE_URL } from "@/lib/meta";
+import { ICONS, pageMetadata, SITE_URL } from "@/lib/meta";
 
-export const metadata: Metadata = { metadataBase: new URL(SITE_URL), icons: ICONS };
+/** The English home page's tags, so a link to the bare address still shares with a title and image. */
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = routing.defaultLocale;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return {
+    metadataBase: new URL(SITE_URL),
+    icons: ICONS,
+    ...pageMetadata({ locale, path: "", title: t("title"), description: t("description"), siteName: t("title") }),
+  };
+}
 
 // The site's front door ("/") only sends visitors on to the English pages.
 // Each language has its own root layout under [locale].
