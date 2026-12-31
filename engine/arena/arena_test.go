@@ -3,7 +3,7 @@ package arena
 import (
 	"testing"
 
-	"hwatu-ai/game"
+	"github.com/devrei/hwatu-ai/engine/game"
 )
 
 // cheater always tries a move that was never offered, like a confused AI agent.

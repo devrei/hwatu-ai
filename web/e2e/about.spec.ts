@@ -5,7 +5,7 @@ test.describe("technical details and design system", () => {
     for (const [locale, tech, design, designHeading] of [
       ["en", "Technical details", "Design system", "How the pages are built"],
       ["ko", "기술 정보", "디자인 시스템", "페이지를 만드는 방법"],
-    ]) {
+    ] as const) {
       await page.goto(`/${locale}/`);
       await page.getByRole("contentinfo").getByRole("link", { name: tech }).click();
       await expect(page).toHaveURL(new RegExp(`/${locale}/tech/$`));
@@ -23,7 +23,7 @@ test.describe("technical details and design system", () => {
       ["gold", "rgb(11, 11, 12)"],
       ["jade", "rgb(7, 17, 15)"],
       ["white", "rgb(247, 247, 245)"],
-    ]) {
+    ] as const) {
       await expect(bg.locator(`i[data-theme="${theme}"]`)).toHaveCSS("background-color", colour);
     }
   });

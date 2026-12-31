@@ -14,10 +14,10 @@ import (
 	"fmt"
 	"os"
 
-	"hwatu-ai/agents"
-	"hwatu-ai/commentary"
-	"hwatu-ai/lobby"
-	"hwatu-ai/store"
+	"github.com/devrei/hwatu-ai/engine/agents"
+	"github.com/devrei/hwatu-ai/engine/commentary"
+	"github.com/devrei/hwatu-ai/engine/lobby"
+	"github.com/devrei/hwatu-ai/engine/store"
 )
 
 func main() {

@@ -13,11 +13,11 @@ import (
 	"os"
 	"slices"
 
-	"hwatu-ai/agents"
-	"hwatu-ai/commentary"
-	"hwatu-ai/lobby"
-	"hwatu-ai/spectate"
-	"hwatu-ai/store"
+	"github.com/devrei/hwatu-ai/engine/agents"
+	"github.com/devrei/hwatu-ai/engine/commentary"
+	"github.com/devrei/hwatu-ai/engine/lobby"
+	"github.com/devrei/hwatu-ai/engine/spectate"
+	"github.com/devrei/hwatu-ai/engine/store"
 )
 
 func main() {

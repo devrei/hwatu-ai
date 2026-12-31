@@ -61,7 +61,8 @@ export function Board({ frame, names, lit, over }: { frame: Frame; names: [strin
   );
 }
 
-function Pile({ ids, label, lit }: { ids: string[]; label: string; lit: Set<string> }) {
+/** A captured pile, grouped by kind. The practice terminal shows piles this way too. */
+export function Pile({ ids, label, lit }: { ids: string[]; label: string; lit: Set<string> }) {
   const t = useTranslations("replay");
   const locale = useLocale();
   const groups = groupPile(ids);

@@ -3,7 +3,7 @@ package arena
 import (
 	"testing"
 
-	"hwatu-ai/game"
+	"github.com/devrei/hwatu-ai/engine/game"
 )
 
 func TestVerifyAcceptsTheRealGame(t *testing.T) {

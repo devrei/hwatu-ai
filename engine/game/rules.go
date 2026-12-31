@@ -1,7 +1,9 @@
-// Package game runs a two-player Go-Stop (맞고, Matgo) game; the rules in
-// plain words are in docs/HOW-TO-PLAY.md. It is the referee:
-// players only choose among the moves it offers, and it reports every notable
-// moment as an Event so bots, AI agents and commentators can follow along.
+// Package game runs a two-player Go-Stop (맞고, Matgo) game. The rules in plain words:
+// https://github.com/devrei/hwatu-ai/blob/main/docs/HOW-TO-PLAY.md
+//
+// It is the referee: players only choose among the moves it offers, and it
+// reports every notable moment as an Event so bots, AI agents and
+// commentators can follow along.
 package game
 
 // Rules holds the numbers that vary between house rules. Go-Stop has no

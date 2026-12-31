@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-import type { Replay } from "@/lib/replay";
+import { other, type Replay } from "@/lib/replay";
 
 import styles from "./ResultBanner.module.css";
 
@@ -10,7 +10,7 @@ import styles from "./ResultBanner.module.css";
 export function ResultBanner({ replay, names }: { replay: Replay; names: [string, string] }) {
   const t = useTranslations("result");
   const r = replay.result;
-  if (r.winner < 0) {
+  if (r.winner === -1) {
     return (
       <div className={styles.result} role="status">
         <span className={styles.resultMain}>{t("nagari")}</span>
@@ -18,7 +18,7 @@ export function ResultBanner({ replay, names }: { replay: Replay; names: [string
     );
   }
   const winner = names[r.winner];
-  const loser = names[1 - r.winner];
+  const loser = names[other(r.winner)];
   return (
     <div className={styles.result} role="status">
       <span className={styles.resultMain}>{t("won", { winner, loser, points: r.points })}</span>

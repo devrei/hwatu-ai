@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"hwatu-ai/hwatu"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
 )
 
 func cards(t *testing.T, ids ...string) []hwatu.Card {

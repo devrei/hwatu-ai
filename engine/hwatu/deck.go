@@ -2,7 +2,8 @@
 // a set of recognised cards could really come from one deck, and scores a
 // captured pile with Go-Stop (고스톱) rules.
 //
-// New to the game? Read docs/HOW-TO-PLAY.md. New to Go? Read docs/GO-PRIMER.md.
+// New to the game? Read https://github.com/devrei/hwatu-ai/blob/main/docs/HOW-TO-PLAY.md
+// New to Go? Read https://github.com/devrei/hwatu-ai/blob/main/docs/GO-PRIMER.md
 // Every folder in Go is a "package"; this file belongs to package hwatu.
 package hwatu
 

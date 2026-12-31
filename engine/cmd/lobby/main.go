@@ -12,11 +12,11 @@ import (
 	"os"
 	"path/filepath"
 
-	"hwatu-ai/agents"
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
-	"hwatu-ai/lobby"
-	"hwatu-ai/store"
+	"github.com/devrei/hwatu-ai/engine/agents"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/lobby"
+	"github.com/devrei/hwatu-ai/engine/store"
 )
 
 func main() {

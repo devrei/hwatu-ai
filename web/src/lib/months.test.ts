@@ -22,7 +22,9 @@ test("every month page has its text in both languages", () => {
   for (const loc of ["en", "ko"]) {
     const m = messages(loc).months;
     for (const n of MONTH_PAGES) {
-      for (const p of MONTH_STORY[n]) assert.ok(m[n].story[p.key], `${loc} month ${n} ${p.key}`);
+      const story = MONTH_STORY[n];
+      assert.ok(story, `month ${n} has a story`);
+      for (const p of story) assert.ok(m[n].story[p.key], `${loc} month ${n} ${p.key}`);
       for (const k of ["name", "flower", "korean", "lead", "storyTitle"]) assert.ok(m[n][k], `${loc} month ${n} ${k}`);
       // Every kind of card the month has needs its own line.
       for (const kind of monthKinds(n)) assert.ok(m[n].cards[kind], `${loc} month ${n} cards.${kind}`);

@@ -77,8 +77,9 @@ export function MatchingDemo() {
 
   function chooseHand(card: string) {
     const ms = playsOf(card);
-    if (ms.length === 1) play(ms[0].id);
-    else if (ms.length > 1) setPending(card);
+    const [only, ...more] = ms;
+    if (only && more.length === 0) play(only.id);
+    else if (only) setPending(card);
   }
 
   const lit = (id: string) =>

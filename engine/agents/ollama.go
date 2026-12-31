@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"time"
 
-	"hwatu-ai/view"
+	"github.com/devrei/hwatu-ai/engine/view"
 )
 
 // Message is one chat turn.

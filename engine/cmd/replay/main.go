@@ -16,8 +16,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/store"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/store"
 )
 
 func main() {

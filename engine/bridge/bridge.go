@@ -9,11 +9,11 @@ import (
 	"fmt"
 	"strings"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
-	"hwatu-ai/hwatu"
-	"hwatu-ai/table"
-	"hwatu-ai/view"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
+	"github.com/devrei/hwatu-ai/engine/table"
+	"github.com/devrei/hwatu-ai/engine/view"
 )
 
 // Card is one card with everything the rules page shows about it.
@@ -21,8 +21,8 @@ type Card struct {
 	ID        string `json:"id"`
 	Month     int    `json:"month"`
 	MonthName string `json:"monthName"`
-	Kind      string `json:"kind"`
-	Set       string `json:"set,omitempty"` // red poem, blue or grass, for ribbons
+	Kind      string `json:"kind" ts:"CardKind"`
+	Set       string `json:"set,omitempty" ts:"RibbonSet"` // red poem, blue or grass, for ribbons
 	Bird      bool   `json:"bird,omitempty"`
 	Rain      bool   `json:"rain,omitempty"`
 	Swing     bool   `json:"swing,omitempty"`
@@ -110,7 +110,8 @@ func ids(cards []hwatu.Card) []string {
 	return out
 }
 
-func seen(v game.View) Seen {
+// SeenOf is a player's view with cards as ids.
+func SeenOf(v game.View) Seen {
 	s := Seen{Hand: ids(v.Hand), Table: ids(v.Table), MyPile: ids(v.MyPile), TheirPile: ids(v.TheirPile),
 		TheirHandCount: v.TheirHandCount, DrawCount: v.DrawCount, MyScore: v.MyScore, TheirScore: v.TheirScore,
 		MyGos: v.MyGos, TheirGos: v.TheirGos}
@@ -124,7 +125,7 @@ func seen(v game.View) Seen {
 // may do, and everything that happened since their last move.
 type State struct {
 	Seed   uint64       `json:"seed"`
-	Seat   int          `json:"seat"`
+	Seat   int          `json:"seat" ts:"Seat"`
 	View   Seen         `json:"view"`
 	Moves  []Move       `json:"moves"`
 	Events []game.Event `json:"events"` // since the last call, the bot's moves included
@@ -174,7 +175,8 @@ func (g *Game) Tool(name string, args json.RawMessage) (json.RawMessage, error) 
 func (g *Game) state() State {
 	v, legal := g.t.Turn()
 	all := g.t.Events()
-	st := State{Seed: g.t.Seed, Seat: g.t.Seat(), View: seen(v), Moves: []Move{}, Events: all[g.seen:]}
+	st := State{Seed: g.t.Seed, Seat: g.t.Seat(), View: SeenOf(v), Moves: []Move{},
+		Events: append([]game.Event{}, all[g.seen:]...)} // [] rather than null when nothing happened
 	g.seen = len(all)
 	for i, m := range legal {
 		st.Moves = append(st.Moves, Move{ID: view.MoveID(i), Move: m, Text: view.MoveText(v, m)})

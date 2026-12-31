@@ -9,7 +9,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"hwatu-ai/store"
+	"github.com/devrei/hwatu-ai/engine/store"
 )
 
 // TestOverStdio builds the command and talks to it the way Claude Code

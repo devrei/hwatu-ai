@@ -9,8 +9,8 @@ import (
 	"slices"
 	"sync"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
 )
 
 // Table is one game in progress. A mutex guards it, because an MCP server

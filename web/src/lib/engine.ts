@@ -7,59 +7,9 @@
 // functions take and return JSON text; this file wraps them in typed calls.
 
 import { withBase } from "./base";
-import type { CardKind } from "./cards";
-import type { GameEvent, Move, Result } from "./replay";
+import type { DeckCard, GameState, Points, ShellReply } from "./engine.gen";
 
-export type DeckCard = {
-  id: string;
-  month: number;
-  monthName: string;
-  kind: CardKind;
-  set?: "red poem" | "blue" | "grass";
-  bird?: boolean;
-  rain?: boolean;
-  swing?: boolean;
-};
-
-export type Points = {
-  brights: number;
-  animals: number;
-  ribbons: number;
-  junk: number;
-  godori: number;
-  redPoem: number;
-  blue: number;
-  grass: number;
-  swingAsJunk: boolean;
-  total: number;
-};
-
-export type LegalMove = { id: string; move: Move; text: string };
-
-export type Seen = {
-  hand: string[];
-  table: string[];
-  myPile: string[];
-  theirPile: string[];
-  theirHandCount: number;
-  drawCount: number;
-  myScore: number;
-  theirScore: number;
-  myGos: number;
-  theirGos: number;
-  flipped?: string;
-};
-
-export type GameState = {
-  seed: number;
-  seat: number;
-  view: Seen;
-  moves: LegalMove[];
-  events: GameEvent[];
-  over: boolean;
-  winner?: string;
-  result?: Result;
-};
+export type { DeckCard, GameState, LegalMove, Points, Seen, ShellMove, ShellReply } from "./engine.gen";
 
 /** One game against the greedy bot. A page may hold several at once. */
 export type Game = {
@@ -70,10 +20,18 @@ export type Game = {
   end(): void;
 };
 
+/** A terminal session: the same commands as `go run ./cmd/hwatu`. */
+export type Shell = {
+  run(line: string): ShellReply;
+  /** Lets the engine forget the session. */
+  end(): void;
+};
+
 export type Engine = {
   deck(): DeckCard[];
   score(ids: string[]): Points;
   newGame(seed: number, goFirst: boolean): Game;
+  newShell(): Shell;
 };
 
 type Raw = {
@@ -82,6 +40,9 @@ type Raw = {
   newGame(seed: number, goFirst: boolean): string;
   play(game: number, id: string): string;
   endGame(game: number): string;
+  newShell(): string;
+  shell(shell: number, line: string): string;
+  endShell(shell: number): string;
 };
 
 declare global {
@@ -109,6 +70,13 @@ function wrap(raw: Raw): Engine {
         start: state,
         play: (id) => parse(raw.play(game, id)),
         end: () => void raw.endGame(game),
+      };
+    },
+    newShell: () => {
+      const { shell } = parse<{ shell: number }>(raw.newShell());
+      return {
+        run: (line) => parse(raw.shell(shell, line)),
+        end: () => void raw.endShell(shell),
       };
     },
   };

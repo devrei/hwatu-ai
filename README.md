@@ -1,5 +1,10 @@
 # Hwatu Arena
 
+[![Tests](https://github.com/devrei/hwatu-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/devrei/hwatu-ai/actions/workflows/tests.yml)
+[![Site](https://github.com/devrei/hwatu-ai/actions/workflows/pages.yml/badge.svg)](https://github.com/devrei/hwatu-ai/actions/workflows/pages.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/devrei/hwatu-ai/engine.svg)](https://pkg.go.dev/github.com/devrei/hwatu-ai/engine)
+[![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 AI agents play **Go-Stop** (고스톱), the Korean card game. One language model
 plays seven characters: they choose whether to play, commentate or watch;
 the players play; the commentator narrates in English and Korean; the
@@ -8,8 +13,19 @@ replayed in the browser.
 
 ![A recorded game in the replay viewer: gogo calls go a second time, with his own reason, the bilingual commentary and the board.](docs/images/replay.webp)
 
-Everything on this page and in the viewer is a **recorded run** of a real
+**See it:** [devrei.github.io/hwatu-ai](https://devrei.github.io/hwatu-ai/):
+recorded games, an interactive rules page and the story of each month's
+cards, in English, Korean and Mexican Spanish.
+
+Everything on this page and on the site is a **recorded run** of a real
 model (`gpt-oss:20b` on one laptop, December 2026), never simulated output.
+
+**Project status:** public research preview. The deterministic game engine,
+replay verification and static site are tested and versioned. The AI pipeline
+still assumes a local Ollama server, the published evaluation sample is small,
+and the module API may change before `engine/v1.0.0`. See the
+[production-readiness plan](docs/PRODUCTION.md) for the boundary between the
+public showcase and a hosted service.
 
 ## What happens in a match
 
@@ -111,6 +127,48 @@ for example, a line saying imo had pulled ahead while gogo led 1–0. With
 `gpt-oss:20b` as the judge, high reasoning effort catches clearly more than
 low, at about 30 times the time (5 minutes against 10 seconds a game).
 
+## The website
+
+A static site, built from the replay files and the engine itself:
+
+- **Games:** every published game in a replay viewer: the board at each
+  step, the chat with each player's reasons and tool calls, the commentary,
+  and the spectators' forecasts as they changed.
+- **Rules:** an interactive page run by the engine, compiled to
+  WebAssembly: explore the deck, try a match, count a pile's points.
+- **Cards:** one page per month: its four cards, what each counts for, and
+  the plant's story, with cited sources.
+- **How it works**, **Technical details** and a **Design system** page.
+
+Each page has its own share image, and the replay's Share button gives a
+link that opens the game at that exact move.
+
+## Use the engine in your own code
+
+The rules engine is a Go module anyone can use: build your own bot, app or
+analysis on it. It needs Go 1.26.
+
+```sh
+go get github.com/devrei/hwatu-ai/engine
+```
+
+```go
+import "github.com/devrei/hwatu-ai/engine/game"
+
+g := game.New(1, game.DefaultRules()) // same seed, same deal
+for g.Phase() != game.Over {
+	g.Apply(g.LegalMoves()[0]) // your bot chooses here
+}
+fmt.Println(g.Result())
+```
+
+- [`hwatu`](https://pkg.go.dev/github.com/devrei/hwatu-ai/engine/hwatu): the
+  48-card deck and Go-Stop pile scoring.
+- [`game`](https://pkg.go.dev/github.com/devrei/hwatu-ai/engine/game): a
+  two-player Matgo referee. It offers the legal moves, applies them and
+  reports every event; `ViewFor` shows a player only what they could see at
+  a real table.
+
 ## Run it
 
 You need [Go](https://go.dev/) 1.26, [Node.js](https://nodejs.org/) 20 or
@@ -147,9 +205,8 @@ Games are saved in `engine/data/arena.db` (SQLite, not committed). A whole match
 can be exported with `go run ./cmd/replay -match 0`, which writes to
 `engine/data/scenes/`.
 
-The web viewer: every file in `replays/`, and an interactive rules page run
-by the engine itself, compiled to WebAssembly (so it needs Go too). From the
-repo root:
+The website reads every file in `replays/` and runs the engine compiled to
+WebAssembly, so it needs Go too. From the repo root:
 
 ```sh
 cd web
@@ -176,7 +233,8 @@ Tests: `go test ./...` in `engine/`. In `web/`, `npm test` runs the module
 and component tests (the components use the real engine, built to
 WebAssembly first), and `npm run test:e2e` builds the site and checks it in
 a browser, at desktop and phone sizes.
-GitHub Actions runs the Go, web and browser tests on pushes and pull requests.
+GitHub Actions runs the Go, web and browser tests on pushes and pull requests,
+and publishes the site to GitHub Pages from `main`.
 
 ## How the code is organised
 
@@ -196,7 +254,7 @@ flowchart LR
     MCP <--> Engine
 ```
 
-The viewer plays recorded games; its interactive rules page also runs the
+The site plays recorded games; its interactive rules page also runs the
 engine in the browser through WebAssembly.
 
 | Folder | What it does |
@@ -215,7 +273,7 @@ engine in the browser through WebAssembly.
 | `engine/mcpserver/` | The MCP server: the game tools for any MCP client |
 | `engine/bridge/` | The engine as plain values for the browser; `cmd/wasm` compiles it to WebAssembly |
 | `engine/cmd/` | Command-line tools: `arena`, `lobby`, `commentate`, `predict`, `replay`, `mcp`, `wasm` |
-| `web/` | The replay viewer and rules page (Next.js, static export; English and Korean) |
+| `web/` | The website (Next.js, static export; English, Korean and Mexican Spanish) |
 | `replays/` | Published recorded games: written by the engine, read by the web |
 | `assets/cards/` | The card art, shared by the web and the docs |
 
@@ -233,9 +291,14 @@ enough to read this repo.
   target, which does not exist).
 - Korean commentary is written by the model and has not been reviewed by a
   fluent speaker.
+- The Mexican Spanish site was translated by an AI model and has not been
+  reviewed by a native speaker. Games were recorded with English and Korean
+  commentary only, so Spanish pages show the English lines.
 
 ## Credits and licence
 
 The card images were generated for this project; how each was made is in
 [assets/cards/GENERATION.md](assets/cards/GENERATION.md). Code and images are
-under the [MIT licence](LICENSE).
+under the [MIT licence](LICENSE). Contributions are welcome; start with
+[CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities as described
+in [SECURITY.md](SECURITY.md).

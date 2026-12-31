@@ -9,15 +9,15 @@ import (
 	"fmt"
 	"strings"
 
-	"hwatu-ai/game"
-	"hwatu-ai/hwatu"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/hwatu"
 )
 
 var monthNames = [13]string{"", "pine", "plum", "cherry", "black clover", "orchid", "peony",
 	"red clover", "pampas", "chrysanthemum", "maple", "paulownia", "rain"}
 
-// describe turns a card into words a model can reason about.
-func describe(c hwatu.Card) string {
+// Describe turns a card into words a model, or a person, can reason about.
+func Describe(c hwatu.Card) string {
 	extra := ""
 	switch {
 	case c.Bird:
@@ -42,7 +42,7 @@ func list(cards []hwatu.Card) string {
 	}
 	var b strings.Builder
 	for _, c := range cards {
-		b.WriteString("  - " + describe(c) + "\n")
+		b.WriteString("  - " + Describe(c) + "\n")
 	}
 	return b.String()
 }
@@ -75,7 +75,7 @@ func explain(v game.View, m game.Move) string {
 		return fmt.Sprintf("STOP: end the game now and win with %d points", v.MyScore)
 	case game.Take:
 		t, _ := hwatu.CardByID(m.Target)
-		return "take " + describe(t) + " with the flipped card"
+		return "take " + Describe(t) + " with the flipped card"
 	}
 	c, _ := hwatu.CardByID(m.Card)
 	var matches []string
@@ -85,9 +85,9 @@ func explain(v game.View, m game.Move) string {
 		}
 	}
 	if len(matches) == 0 {
-		return "play " + describe(c) + "; no match, it stays on the table"
+		return "play " + Describe(c) + "; no match, it stays on the table"
 	}
-	return "play " + describe(c) + "; captures " + strings.Join(matches, ", ")
+	return "play " + Describe(c) + "; captures " + strings.Join(matches, ", ")
 }
 
 // Situation describes what a player can see and lists the legal moves.
@@ -105,11 +105,38 @@ func Situation(v game.View, legal []game.Move) string {
 	b.WriteString("Your captured cards:\n" + list(v.MyPile))
 	b.WriteString("Opponent's captured cards:\n" + list(v.TheirPile))
 	if v.Flipped != nil {
-		b.WriteString("\nThe flipped card " + describe(*v.Flipped) + " matches two table cards. Choose one.\n")
+		b.WriteString("\nThe flipped card " + Describe(*v.Flipped) + " matches two table cards. Choose one.\n")
 	}
 	b.WriteString("\nLegal moves:\n")
 	for i, m := range legal {
 		fmt.Fprintf(&b, "  %s: %s\n", MoveID(i), explain(v, m))
 	}
 	return b.String()
+}
+
+// EventLine is one game event as a line, told from seat's side: the player
+// in seat is "you" and the other is called other.
+func EventLine(e game.Event, seat int, other string) string {
+	who := other
+	if e.Player == seat {
+		who = "you"
+	}
+	line := who + ": " + string(e.Kind)
+	if len(e.Cards) > 0 {
+		line += " " + strings.Join(e.Cards, ", ")
+	}
+	if e.Score > 0 {
+		line += fmt.Sprintf(" (score %d)", e.Score)
+	}
+	return line
+}
+
+// ResultText says how a finished game ended. winner is "you", the other
+// player's name, or "" for nagari.
+func ResultText(winner string, r game.Result) string {
+	if winner == "" {
+		return "Game over: nagari, nobody won."
+	}
+	return fmt.Sprintf("Game over: %s won %d points (base %d, gos %d, pi-bak %t, gwang-bak %t, go-bak %t).",
+		winner, r.Points, r.Base, r.Gos, r.PiBak, r.GwangBak, r.GoBak)
 }

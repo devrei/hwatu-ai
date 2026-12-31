@@ -1,9 +1,10 @@
 import "server-only";
 
 import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
-import { routing } from "@/i18n/routing";
+import { type Locale, routing } from "@/i18n/routing";
 import { BASE_PATH, withBase } from "@/lib/base";
 
 // Where the site is published. Share images and links must be full
@@ -12,7 +13,7 @@ import { BASE_PATH, withBase } from "@/lib/base";
 export const SITE_URL = process.env.SITE_URL ?? `https://devrei.github.io${BASE_PATH}`;
 
 /** Open Graph wants a language and a region. */
-const OG_LOCALE: Record<string, string> = { en: "en_GB", ko: "ko_KR", "es-MX": "es_MX" };
+const OG_LOCALE: Record<Locale, string> = { en: "en_GB", ko: "ko_KR", "es-MX": "es_MX" };
 
 /**
  * A page's title, description and share card. `path` is the page's address
@@ -44,7 +45,7 @@ export function pageMetadata(opts: {
       title,
       description,
       url,
-      locale: OG_LOCALE[locale],
+      locale: OG_LOCALE[hasLocale(routing.locales, locale) ? locale : routing.defaultLocale],
       alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       images: [image],
     },

@@ -1,67 +1,30 @@
-// The shape of a replay file written by `go run ./cmd/replay` (format hwatu-replay/1).
-// Field names follow the Go structs' JSON tags.
+// A replay file written by `go run ./cmd/replay` (format hwatu-replay/1), and
+// what the pages work out from one. The types themselves are generated from
+// the Go structs (engine.gen.ts), so they cannot drift from what Go writes.
 
-export type Move = { action: string; card?: string; target?: string };
+import { at } from "./at";
+import type { CommentaryLine, Frame, Prediction, Replay, Seat } from "./engine.gen";
 
-// A function call the model made during one attempt; result is the engine's
-// answer as JSON text (play_move, the move itself, has none).
-export type ToolCall = { name: string; args: Record<string, unknown>; result?: string };
+export type {
+  Action,
+  Attempt,
+  Commentary,
+  CommentaryLine,
+  Decision,
+  EventKind,
+  Frame,
+  GameEvent,
+  LobbyChoice,
+  Move,
+  Prediction,
+  Replay,
+  Result,
+  Seat,
+  ToolCall,
+} from "./engine.gen";
 
-export type Attempt = { reply: string; problem?: string; ms: number; tools?: ToolCall[] };
-
-export type Decision = {
-  seat: number;
-  eventSeq: number;
-  options: Move[];
-  chosen: Move;
-  legal: boolean;
-  why?: { model: string; reason: string; attempts: Attempt[] };
-};
-
-export type GameEvent = { turn: number; player: number; kind: string; cards?: string[]; score?: number };
-
-export type Frame = {
-  eventSeq: number;
-  turn: number;
-  hands: [string[], string[]];
-  table: string[];
-  piles: [string[], string[]];
-  drawCount: number;
-  scores: [number, number];
-  gos: [number, number];
-  flipped?: string;
-};
-
-export type LobbyChoice = { name: string; asked: string; given: string; reason: string; attempts: number; drafted: boolean };
-
-export type CommentaryLine = {
-  beat: string;
-  en: string;
-  ko: string;
-  eventSeq: number;
-  facts: string[];
-  status: "ok" | "rewritten" | "dropped";
-  problems?: string[];
-};
-
-export type Prediction = { spectator: string; eventSeq: number; winner: string; confidence: number; reason: string };
-
-export type Result = { winner: number; points: number; base: number; gos: number; piBak: boolean; gwangBak: boolean; goBak: boolean };
-
-export type Replay = {
-  format: string;
-  gameId: number;
-  recorded: string;
-  seats: [string, string];
-  result: Result;
-  illegal: [number, number];
-  lobby?: LobbyChoice[];
-  events: GameEvent[];
-  decisions: Decision[];
-  frames: Frame[];
-  commentary?: { commentator: string; model: string; judgeModel?: string; lines: CommentaryLine[] };
-  predictions?: Prediction[];
-};
+/** The other player. */
+export const other = (seat: Seat): Seat => (seat === 0 ? 1 : 0);
 
 /** "gogo (v2, gpt-oss:20b)" → "gogo". */
 export function shortName(seat: string): string {
@@ -88,7 +51,7 @@ export function replayFacts(r: Replay) {
   const names: [string, string] = [shortName(r.seats[0]), shortName(r.seats[1])];
   return {
     names,
-    winner: r.result.winner >= 0 ? names[r.result.winner] : null,
+    winner: r.result.winner === -1 ? null : names[r.result.winner],
     points: r.result.points,
     model: r.seats.map(modelOf).find(Boolean) ?? "",
     date: r.recorded.slice(0, 10),
@@ -111,8 +74,8 @@ export function reached(eventSeq: number, frame: Frame, isLast: boolean): boolea
 
 /** The cards that moved in a step: everything its events name. Step 0, the deal, moved none. */
 export function movedAt(r: Replay, step: number): Set<string> {
-  const from = step === 0 ? 0 : r.frames[step - 1].eventSeq;
-  return new Set(r.events.slice(from, r.frames[step].eventSeq).flatMap((e) => e.cards ?? []));
+  const from = step === 0 ? 0 : at(r.frames, step - 1).eventSeq;
+  return new Set(r.events.slice(from, at(r.frames, step).eventSeq).flatMap((e) => e.cards ?? []));
 }
 
 /**
@@ -121,7 +84,7 @@ export function movedAt(r: Replay, step: number): Set<string> {
  * the replay has reached, and the turn of that moment (null before the game).
  */
 export function forecastsAt(r: Replay, step: number): { predictions: Prediction[]; turn: number | null } {
-  const frame = r.frames[step];
+  const frame = at(r.frames, step);
   const isLast = step === r.frames.length - 1;
   const all = r.predictions ?? [];
   const moments = [...new Set(all.map((p) => p.eventSeq))].filter((s) => reached(s, frame, isLast));

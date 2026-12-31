@@ -15,17 +15,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: engine/go.mod
-      - uses: actions/setup-node@v4
+          cache-dependency-path: engine/go.sum
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -38,9 +36,19 @@ jobs:
         working-directory: web
         env:
           BASE_PATH: /${{ github.event.repository.name }}
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web/out
+
+  # A job of its own, as in GitHub's starter workflow: deploying in the job
+  # that uploaded sometimes looked for the site before it was registered.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

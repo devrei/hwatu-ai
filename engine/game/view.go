@@ -1,6 +1,6 @@
 package game
 
-import "hwatu-ai/hwatu"
+import "github.com/devrei/hwatu-ai/engine/hwatu"
 
 // View is everything one player may know. It never includes the opponent's
 // hand or the draw pile order, so no bot or AI agent can see hidden cards.

@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { expect, test } from "vitest";
 
+import { at } from "./at";
 import type { Replay } from "./replay";
 import { askedBefore } from "./tools";
 
@@ -12,7 +13,7 @@ const replay = JSON.parse(
 ) as Replay;
 
 test("reads score_if with the move it was asked about and the cards it would capture", () => {
-  const [first] = askedBefore(replay.decisions[0]);
+  const [first] = askedBefore(at(replay.decisions, 0));
   expect(first).toEqual({
     tool: "score_if",
     move: { action: "play", card: "02-junk-2" },
@@ -23,7 +24,7 @@ test("reads score_if with the move it was asked about and the cards it would cap
 });
 
 test("reads unseen_cards as the month and its unseen cards", () => {
-  expect(askedBefore(replay.decisions[8])).toContainEqual({ tool: "unseen_cards", month: 9, unseen: ["09-ribbon"] });
+  expect(askedBefore(at(replay.decisions, 8))).toContainEqual({ tool: "unseen_cards", month: 9, unseen: ["09-ribbon"] });
 });
 
 test("leaves out play_move, and the bot that asked nothing", () => {

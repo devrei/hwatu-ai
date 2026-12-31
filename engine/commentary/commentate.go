@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"hwatu-ai/agents"
-	"hwatu-ai/arena"
+	"github.com/devrei/hwatu-ai/engine/agents"
+	"github.com/devrei/hwatu-ai/engine/arena"
 )
 
 // Chatter is anything that can answer a chat, like agents.Ollama. Tests use a fake.

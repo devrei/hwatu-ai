@@ -1,14 +1,17 @@
 // Card names for screen readers and captions, in the viewer's language.
 // IDs look like "01-bright", "11-double-junk", "02-junk-1".
 
+import type { CardKind } from "./engine.gen";
+
+export type { CardKind } from "./engine.gen";
+
 const MONTHS_EN = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-const KIND_EN: Record<string, string> = { bright: "bright", animal: "animal", ribbon: "ribbon", junk: "junk", "double-junk": "double junk" };
+const KIND_EN: Record<CardKind, string> = { bright: "bright", animal: "animal", ribbon: "ribbon", junk: "junk", "double-junk": "double junk" };
 const MONTHS_ES = ["", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-const KIND_ES: Record<string, string> = { bright: "brillante", animal: "animal", ribbon: "listón", junk: "basura", "double-junk": "basura doble" };
-const KIND_KO: Record<string, string> = { bright: "광", animal: "열끗", ribbon: "띠", junk: "피", "double-junk": "쌍피" };
+const KIND_ES: Record<CardKind, string> = { bright: "brillante", animal: "animal", ribbon: "listón", junk: "basura", "double-junk": "basura doble" };
+const KIND_KO: Record<CardKind, string> = { bright: "광", animal: "열끗", ribbon: "띠", junk: "피", "double-junk": "쌍피" };
 
-export type CardKind = "bright" | "animal" | "ribbon" | "junk" | "double-junk";
 
 export function parseCard(id: string): { month: number; kind: CardKind } {
   const month = Number(id.slice(0, 2));

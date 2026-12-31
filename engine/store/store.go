@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"time"
 
-	"hwatu-ai/arena"
-	"hwatu-ai/game"
-	"hwatu-ai/lobby"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/game"
+	"github.com/devrei/hwatu-ai/engine/lobby"
 
 	_ "modernc.org/sqlite" // registers the "sqlite" driver; the blank name means "import for side effects only"
 )

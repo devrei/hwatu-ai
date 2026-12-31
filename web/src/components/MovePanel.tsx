@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import { cardName } from "@/lib/cards";
+import { at } from "@/lib/at";
 import type { Decision, Move, Replay } from "@/lib/replay";
 import { type Asked, askedBefore } from "@/lib/tools";
 
@@ -21,7 +22,7 @@ export function MovePanel({ replay, step, names }: { replay: Replay; step: numbe
   const [view, setView] = useState<View>("chat");
   const text = useMoveText(names);
   // Screen readers hear only the newest move, from one place, whichever view is shown.
-  const latest = step === 0 ? t("opening", { first: names[0] }) : text(replay.decisions[step - 1]);
+  const latest = step === 0 ? t("opening", { first: names[0] }) : text(at(replay.decisions, step - 1));
   return (
     <section className={panel.panel}>
       <p className="visually-hidden" aria-live="polite">
@@ -124,7 +125,7 @@ function MoveView({ replay, step, names }: { replay: Replay; step: number; names
   const t = useTranslations("move");
   const text = useMoveText(names);
   if (step === 0) return <p className={panel.text}>{t("opening", { first: names[0] })}</p>;
-  const d = replay.decisions[step - 1];
+  const d = at(replay.decisions, step - 1);
   const name = names[d.seat];
   const tries = d.why?.attempts ?? [];
   const refused = tries.filter((a) => a.problem).length;

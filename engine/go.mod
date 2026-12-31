@@ -1,6 +1,6 @@
-module hwatu-ai
+module github.com/devrei/hwatu-ai/engine
 
-go 1.26.0
+go 1.26.12
 
 require (
 	github.com/modelcontextprotocol/go-sdk v1.9.1

@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { BASE, expect, test } from "./fixtures";
 
 test.describe("landing page", () => {
   test("opens with the heading and the two ways in", async ({ page }) => {
@@ -6,7 +6,7 @@ test.describe("landing page", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Watch AI agents play Go-Stop");
     await page.getByRole("link", { name: "Watch a recorded game" }).click();
     await expect(page).toHaveURL(/#demo$/);
-    await expect(page.getByRole("link", { name: "Learn to play" })).toHaveAttribute("href", "/en/rules/");
+    await expect(page.getByRole("link", { name: "Learn to play" })).toHaveAttribute("href", `${BASE}/en/rules/`);
   });
 
   test("the demo steps with its keys only when it has focus", async ({ page }) => {
@@ -63,6 +63,12 @@ test.describe("themes", () => {
   });
 
   test("a chosen theme survives reloads and switching language", async ({ page }) => {
+    const scriptWarnings: string[] = [];
+    page.on("console", (message) => {
+      if (/encountered a script tag while rendering react component/i.test(message.text())) {
+        scriptWarnings.push(message.text());
+      }
+    });
     await page.goto("/en/");
     await page.getByLabel("Theme").selectOption("white");
     await page.reload();
@@ -71,6 +77,7 @@ test.describe("themes", () => {
     await expect(page).toHaveURL(/\/ko\/$/);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "white");
     await expect(page.getByLabel("테마")).toHaveValue("white");
+    expect(scriptWarnings).toEqual([]);
   });
 });
 

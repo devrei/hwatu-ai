@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useRef } from "react";
 
+import { at } from "@/lib/at";
 import { forecastsAt, movedAt, reached, type Replay, replayFacts, shownLines } from "@/lib/replay";
 
 import { Board } from "./Board";
@@ -12,6 +13,7 @@ import { LobbyPanel } from "./LobbyPanel";
 import { MovePanel } from "./MovePanel";
 import { PredictionsPanel } from "./PredictionsPanel";
 import { ResultBanner } from "./ResultBanner";
+
 import styles from "./ReplayViewer.module.css";
 import { ShareMove } from "./ShareMove";
 import { SPEEDS, usePlayback } from "./usePlayback";
@@ -35,7 +37,7 @@ export function ReplayViewer({ replay, id, embedded = false }: { replay: Replay;
   const root = useRef<HTMLElement>(null);
   const { step, go, isPlaying, togglePlay, speed, setSpeed } = usePlayback(last, embedded, root);
 
-  const frame = replay.frames[step];
+  const frame = at(replay.frames, step);
   const isLast = step === last;
   const lit = useMemo(() => movedAt(replay, step), [replay, step]);
   const lines = shownLines(replay).filter((l) => reached(l.eventSeq, frame, isLast));

@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"hwatu-ai/agents"
-	"hwatu-ai/arena"
-	"hwatu-ai/commentary"
+	"github.com/devrei/hwatu-ai/engine/agents"
+	"github.com/devrei/hwatu-ai/engine/arena"
+	"github.com/devrei/hwatu-ai/engine/commentary"
 )
 
 // Moment is a point in the game where spectators are asked.
