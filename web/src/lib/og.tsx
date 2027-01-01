@@ -32,32 +32,12 @@ export async function cardImage(id: string, width: number): Promise<string> {
   return `data:image/png;base64,${png.toString("base64")}`;
 }
 
-/**
- * The site's two typefaces, cut down to the letters the image uses. Google
- * Fonts serves TTF when the request does not ask for WOFF2, and `text=` keeps
- * the Korean face small.
- */
-async function googleFont(family: string, weight: number, text: string): Promise<ArrayBuffer> {
-  const url = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}&text=${encodeURIComponent(text)}`;
-  const css = await (await fetch(url)).text();
-  const src = /src: url\((.+?)\) format\('(?:truetype|opentype)'\)/.exec(css)?.[1];
-  if (!src) throw new Error(`No TTF for ${family} ${weight}`);
-  return (await fetch(src)).arrayBuffer();
-}
-
-export async function ogFonts(text: string) {
-  const letters = [...new Set(text + "0123456789·:-–—()% ")].join("");
-  const [regular, bold, display] = await Promise.all([
-    googleFont("Noto Sans KR", 400, letters),
-    googleFont("Noto Sans KR", 700, letters),
-    googleFont("Black Han Sans", 400, letters),
-  ]);
-  return [
-    { name: "Noto Sans KR", data: regular, weight: 400 as const, style: "normal" as const },
-    { name: "Noto Sans KR", data: bold, weight: 700 as const, style: "normal" as const },
-    { name: "Black Han Sans", data: display, weight: 400 as const, style: "normal" as const },
-  ];
-}
+const FONT_DIR = path.join(process.cwd(), "assets", "fonts");
+const fonts = [
+  { name: "Noto Sans KR", data: readFileSync(path.join(FONT_DIR, "NotoSansKR-Regular.otf")), weight: 400 as const, style: "normal" as const },
+  { name: "Noto Sans KR", data: readFileSync(path.join(FONT_DIR, "NotoSansKR-Bold.otf")), weight: 700 as const, style: "normal" as const },
+  { name: "Black Han Sans", data: readFileSync(path.join(FONT_DIR, "BlackHanSans-Regular.ttf")), weight: 400 as const, style: "normal" as const },
+];
 
 /** Every share image's frame: the brand at the top, a footnote at the bottom. */
 export function OgFrame({ children, foot }: { children: ReactNode; foot: string }) {
@@ -112,9 +92,9 @@ export function CardFan({ srcs, width }: { srcs: string[]; width: number }) {
   );
 }
 
-/** Draws a share image with the fonts its text needs. */
-export async function ogResponse(node: ReactElement, text: string): Promise<ImageResponse> {
-  return new ImageResponse(node, { ...OG_SIZE, fonts: await ogFonts(`화투Hwatu Arena${text}`) });
+/** Draws a share image using the bundled fonts. */
+export async function ogResponse(node: ReactElement): Promise<ImageResponse> {
+  return new ImageResponse(node, { ...OG_SIZE, fonts });
 }
 
 /** Text that wraps between words in Korean too, as on the site. */
@@ -126,7 +106,7 @@ export const WRAP = { wordBreak: "keep-all" as const };
  */
 export async function iconResponse(size: number, rounded: boolean): Promise<ImageResponse> {
   const c = ogColours();
-  const fonts = (await ogFonts("화")).filter((f) => f.name === "Black Han Sans");
+  const iconFonts = fonts.filter((f) => f.name === "Black Han Sans");
   return new ImageResponse(
     (
       <div
@@ -149,6 +129,6 @@ export async function iconResponse(size: number, rounded: boolean): Promise<Imag
         화
       </div>
     ),
-    { width: size, height: size, fonts },
+    { width: size, height: size, fonts: iconFonts },
   );
 }

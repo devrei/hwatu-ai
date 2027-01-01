@@ -37,6 +37,5 @@ export async function GET(_: Request, { params }: RouteContext<"/[locale]/replay
         <CardFan srcs={cards} width={132} />
       </div>
     </OgFrame>,
-    title + result + foot,
   );
 }

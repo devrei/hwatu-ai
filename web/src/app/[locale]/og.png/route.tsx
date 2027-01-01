@@ -29,6 +29,5 @@ export async function GET(_: Request, { params }: RouteContext<"/[locale]/og.png
         <CardFan srcs={cards} width={132} />
       </div>
     </OgFrame>,
-    kicker + heading + foot,
   );
 }
