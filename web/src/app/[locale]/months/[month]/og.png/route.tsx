@@ -39,6 +39,5 @@ export async function GET(_: Request, { params }: RouteContext<"/[locale]/months
         </div>
       </div>
     </OgFrame>,
-    name + flower + korean + foot,
   );
 }
